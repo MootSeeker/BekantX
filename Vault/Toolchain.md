@@ -97,6 +97,11 @@ Das Board Rev. 1 ist: Lauf mit 0.15-mm-Regeln (4 offen nach Freerouting) + `beka
 - `tools/docs/makerworld_pdf.py` (Python mit Pillow): bereitet die Bilder aus `Docs/bilder` auf (Renderings zugeschnitten, Fotos verkleinert, JPEG) und druckt `Docs/assembly-guide.html` nach `Docs/BekantX_Assembly_Guide.pdf`. Der Text ist die englische Fassung von `Docs/Montageanleitung.md`; beide gemeinsam pflegen.
 - `tools/docs/bom_pdf.py` (KiCad-Python): exportiert die Stückliste mit `kicad-cli sch export bom` (eine Zeile je Symbol), gleicht sie mit den Footprints der Platine ab (Referenzen, Werte, Footprints, DNP; Abbruch bei Abweichung), fasst gleiche MPN + Bauform zusammen und druckt `Docs/BekantX_Bill_of_Materials.pdf`.
 
+**Gehäusezeichnungen (2026-11-23)**, Ausgabe `Docs/Zeichnungen/` (PDF, SVG, DXF; Beschreibung dort in der README):
+- `CAD/src/make_drawings.py` (venv `bekantx-cad`, Edge für das PDF): fünf A3-Blätter (Zusammenbau, Gehäuse Ansichten, Gehäuse Schnitte, Deckel, Tastenmatte) aus dem Modell `bekantx_enclosure.py`. Bibliothek `drawing_kit.py` (Blatt, Ansicht mit Verdeckt-Linien-Entfernung über `project_to_viewport`, Bemassung, Schnitt-Schraffur, Ausschnitte); Inhalt je Blatt in `drawing_case.py`, `drawing_lid.py`, `drawing_keypad.py`, `drawing_assembly.py`. SVG und DXF entstehen aus denselben Primitiven. Schnittflächen: Teil an der Ebene kappen, Flächen in der Ebene schraffieren.
+- Bemassung nutzt Punkte aus dem Modell (Parameter und Geometrie), nicht getippte Zahlen. Stichprobe gegen die Festkörper (`is_inside`): 11 Masse stimmen.
+- Teilmenge neu erzeugen (`make_drawings.py lid`) schreibt nach `build/drawings/`, nur der volle Lauf nach `Docs/`. Ansicht der Armfläche: Block vorher an der Scharnierlinie abtrennen.
+
 **`build/` ist reiner Arbeitsraum** (git-ignoriert, alles neu erzeugbar). Am 2026-11-22 von 1.4 GB geleert; nichts davon wird gebraucht. Freerouting-JAR und JDK liegen in `~/tools`, nicht in `build/`.
 
 ## Schaltplan-Edits per Skript

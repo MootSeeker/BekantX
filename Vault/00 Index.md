@@ -24,6 +24,7 @@ Die normativen Specs bleiben in `Docs/`. Der Vault fasst zusammen, hält Entsche
 - `Docs/bekant-lin-protocol.md`
 - `Docs/Montageanleitung.md` (Zusammenbau, deutsch) und `Docs/BekantX_Assembly_Guide.pdf` (englisch, für MakerWorld)
 - `Docs/BekantX_Bill_of_Materials.pdf` – Stückliste
+- `Docs/Zeichnungen/` – bemasste Gehäusezeichnungen (PDF, SVG, DXF)
 - `Firmware/ESP32C3/BekantX/APPLICATION_PLAN.md`
 
 ## Repo-Struktur
