@@ -10,7 +10,7 @@ Tools: `Vault/Toolchain.md`. KiCad Python: `C:\Program Files\KiCad\10.0\bin\pyth
 ## Before drawing
 1. Requirements and pin budget: `Docs/`, `Firmware/ST/Bekanntx/Bekanntx.ioc` (pin source of truth), `Firmware/ESP32C3/BekantX/sdkconfig.defaults`. Run `component-selection` for new parts.
 2. Block diagram first (power tree, signal paths, connectors). Show it to the user for non-trivial changes.
-3. Existing structure: root sheet `mastersheet`, sub-sheets `microcontroller`, `powerSupply`, `wifi`, `Connector`, `hmi`. Add to the right sheet; do not restructure without agreement.
+3. Existing structure: root sheet `BekantX`, sub-sheets `microcontroller`, `powerSupply`, `wifi`, `Connector`, `hmi`. Add to the right sheet; do not restructure without agreement.
 
 ## Design rules
 - Power: every IC supply pin gets a 100 nF close to it plus bulk per rail; define the power tree with currents; add reverse-polarity and over-voltage protection on the desk-facing input; PWR_FLAG where ERC needs it.

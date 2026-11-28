@@ -33,3 +33,7 @@ Vault/.obsidian/
 # Python virtual environments
 .venv/
 venv/
+
+# Plugin output of kicad-jlcpcb-tools (regenerable); only project.db is versioned
+Pcb_Controller/jlcpcb/gerber/
+Pcb_Controller/jlcpcb/production_files/

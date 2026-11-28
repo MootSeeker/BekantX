@@ -24,4 +24,3 @@ Neu erzeugen:
 - ERC: 0 Fehler, 28 Warnungen (26 offene Leitungsenden, 1 einzelnes Label, 1 Symbol-Bibliotheks-Hinweis), nicht einzeln nachgeprüft.
 - LIN-Spannung, Versorgung und Pinbelegung des Tisch-Steckers sind `ASSUMPTION` und am echten Tisch nicht gemessen (siehe `Vault/Offene Punkte.md`).
 - Das PDF wurde nur stichprobenartig angesehen (Blatt 5), nicht Blatt für Blatt geprüft.
-- `Pcb_Controller/mastersheet.kicad_sch` gehört nicht zur Hierarchie und ist nicht im PDF.
