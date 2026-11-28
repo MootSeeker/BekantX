@@ -4,6 +4,15 @@
 	(generator_version "10.0")
 	(uuid "54485d63-a41f-49d2-8eed-1ccfc92ba0b5")
 	(paper "A4")
+	(title_block
+		(title "BekantX Controller - Connectors")
+		(date "2026-11-28")
+		(rev "A")
+		(company "Perillion Labs")
+		(comment 1 "BX-SCH-130")
+		(comment 2 "Primary STM32G0B1, secondary ESP32-C3 (optional)")
+		(comment 3 "LIN voltage and desk connector pinout: ASSUMPTION, unverified")
+	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
 			(pin_numbers
@@ -5581,7 +5590,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-CC0805KRX7R9BB104_C49678.pdf"
 			(at 190.5 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -5603,7 +5612,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B104KBCNNNC"
+		(property "MPN" "CC0805KRX7R9BB104"
 			(at 190.5 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -5614,7 +5623,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "YAGEO"
+			(at 190.5 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
 			(at 190.5 45.72 0)
 			(hide yes)
 			(show_name no)
@@ -5795,6 +5815,17 @@
 			)
 		)
 		(property "Manufacturer" "Korean Hroparts Elec"
+			(at 35.56 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C165948"
 			(at 35.56 43.18 0)
 			(hide yes)
 			(show_name no)
@@ -6111,6 +6142,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1779"
+			(at 106.68 33.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "5eb72dae-567f-4f78-a88a-15933fcacdc3")
 		)
@@ -6293,6 +6335,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C84375"
+			(at 69.85 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0deab98c-2f91-482e-997b-47a2a278b6cb")
 		)
@@ -6386,6 +6439,17 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 232.41 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28233"
 			(at 232.41 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -7461,6 +7525,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C24784"
+			(at 45.72 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "78690356-9880-4c51-aeda-51900caef317")
 		)
@@ -7555,6 +7630,17 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
+			(at 78.74 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C84375"
 			(at 78.74 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -7703,7 +7789,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2112151030_YAGEO-CC1206KKX7R0BB225_C577211.pdf"
 			(at 64.77 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -7725,7 +7811,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3216X7S2A225K160AB"
+		(property "MPN" "CC1206KKX7R0BB225"
 			(at 64.77 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -7736,7 +7822,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TDK"
+		(property "Manufacturer" "YAGEO"
+			(at 64.77 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C577211"
 			(at 64.77 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -7932,6 +8029,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C7519"
+			(at 95.25 43.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2b9f895e-8794-45eb-b35a-fc363495ddc6")
 		)
@@ -8005,7 +8113,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2304140030_Murata-Electronics-BLM21PG221SH1D_C88994.pdf"
 			(at 27.94 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -8027,7 +8135,7 @@
 				)
 			)
 		)
-		(property "MPN" "BLM21PG221SN1D"
+		(property "MPN" "BLM21PG221SH1D"
 			(at 27.94 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -8038,7 +8146,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Murata Electronics"
+			(at 27.94 72.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C88994"
 			(at 27.94 72.39 0)
 			(hide yes)
 			(show_name no)
@@ -8230,6 +8349,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C221660"
+			(at 118.11 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "aa790e76-2f3d-4547-88d3-1b41b683a511")
 		)
@@ -8327,6 +8457,17 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
+			(at 137.16 48.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C131998"
 			(at 137.16 48.26 0)
 			(hide yes)
 			(show_name no)
@@ -8617,7 +8758,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Littelfuse-0468001-NRHF_C45157.pdf"
 			(at 104.14 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -8639,7 +8780,7 @@
 				)
 			)
 		)
-		(property "MPN" "0468001.NR"
+		(property "MPN" "0468001.NRHF"
 			(at 104.14 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -8651,6 +8792,17 @@
 			)
 		)
 		(property "Manufacturer" "Littelfuse"
+			(at 104.14 124.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C45157"
 			(at 104.14 124.46 0)
 			(hide yes)
 			(show_name no)
@@ -8871,6 +9023,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C83325"
+			(at 115.57 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f4598346-60a2-4443-8731-881487fb638d")
 		)
@@ -9067,6 +9230,17 @@
 			)
 		)
 		(property "Manufacturer" "Nexperia"
+			(at 154.94 132.08 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C58901"
 			(at 154.94 132.08 0)
 			(hide yes)
 			(show_name no)

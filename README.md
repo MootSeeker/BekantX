@@ -92,6 +92,7 @@ flowchart TB
 | [BEKANT LIN protocol](Docs/bekant-lin-protocol.md) | What is known about the desk's LIN bus |
 | [Assembly guide](Docs/Montageanleitung.md) | Printing, keypad, display, board, lid and mounting under the desktop (German); English PDF: [BekantX_Assembly_Guide.pdf](Docs/BekantX_Assembly_Guide.pdf) |
 | [Bill of materials](Docs/BekantX_Bill_of_Materials.pdf) | 127 board placements (6 not populated) and the parts outside the PCB |
+| [Enclosure drawings](Docs/Zeichnungen/README.md) | Dimensioned 2D drawings of the enclosure (A3, German): assembly, case, lid, keypad; PDF and DXF |
 | [Renderings and photos](Docs/bilder/README.md) | Board and enclosure renders, photos of the printed case |
 | [`Docs/datasheets/`](Docs/datasheets) | Third-party datasheets (display, ESP32, LMR51610), see [LICENSES](LICENSES/README.md) |
 
@@ -144,7 +145,7 @@ All the work happens in [Claude Code](https://claude.com/claude-code) against th
 
 ```
 CAD/              enclosure exports (STEP/STL), board STEP, board interface; sources in CAD/src
-Docs/             requirements, architecture, protocols, assembly guide, bill of materials (PDF)
+Docs/             requirements, architecture, protocols, assembly guide, bill of materials (PDF), enclosure drawings
   bilder/         renderings and photos
   datasheets/     third-party datasheets
 Firmware/

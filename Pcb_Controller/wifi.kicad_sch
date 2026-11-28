@@ -4,6 +4,15 @@
 	(generator_version "10.0")
 	(uuid "de99c558-e791-456f-abfb-8e3f2df56c7b")
 	(paper "A4")
+	(title_block
+		(title "BekantX Controller - WiFi")
+		(date "2026-11-28")
+		(rev "A")
+		(company "Perillion Labs")
+		(comment 1 "BX-SCH-150")
+		(comment 2 "Primary STM32G0B1, secondary ESP32-C3 (optional)")
+		(comment 3 "LIN voltage and desk connector pinout: ASSUMPTION, unverified")
+	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
 			(pin_numbers
@@ -5727,7 +5736,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-CC0805KRX7R9BB104_C49678.pdf"
 			(at 165.1 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -5749,7 +5758,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B104KBCNNNC"
+		(property "MPN" "CC0805KRX7R9BB104"
 			(at 165.1 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -5760,7 +5769,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "YAGEO"
+			(at 165.1 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
 			(at 165.1 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -5862,6 +5882,17 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
+			(at 101.6 106.68 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C107702"
 			(at 101.6 106.68 0)
 			(hide yes)
 			(show_name no)
@@ -6052,6 +6083,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C84375"
+			(at 81.28 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "4a9df123-a160-44a8-8180-cc2718f1b8e5")
 		)
@@ -6111,7 +6153,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-CC0805KRX7R9BB104_C49678.pdf"
 			(at 177.8 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -6133,7 +6175,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B104KBCNNNC"
+		(property "MPN" "CC0805KRX7R9BB104"
 			(at 177.8 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -6144,7 +6186,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "YAGEO"
+			(at 177.8 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
 			(at 177.8 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -6334,6 +6387,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C84375"
+			(at 96.52 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "069ee853-5dd9-4966-8fdb-6b9f10b421a6")
 		)
@@ -6427,6 +6491,17 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 63.5 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C15850"
 			(at 63.5 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -6609,6 +6684,17 @@
 			)
 		)
 		(property "Manufacturer" "Espressif"
+			(at 135.89 91.44 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2838500"
 			(at 135.89 91.44 0)
 			(hide yes)
 			(show_name no)
@@ -6849,7 +6935,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21B105KBFNNNE_C28323.pdf"
 			(at 254 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -6871,7 +6957,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B105KAFNNNE"
+		(property "MPN" "CL21B105KBFNNNE"
 			(at 254 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -6883,6 +6969,17 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 254 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28323"
 			(at 254 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -6994,6 +7091,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C84375"
+			(at 88.9 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "d3595a26-d7e6-4fec-9086-4a1449195d21")
 		)
@@ -7053,7 +7161,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2410121611_Murata-Electronics-GJM1555C1H3R3BB01D_C76906.pdf"
 			(at 254 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -7075,7 +7183,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H3R3CA01D"
+		(property "MPN" "GJM1555C1H3R3BB01D"
 			(at 254 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -7086,7 +7194,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Murata Electronics"
+			(at 254 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C76906"
 			(at 254 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -7234,7 +7353,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2006011835_YAGEO-CC0805DRNPO9BN100_C519954.pdf"
 			(at 69.85 127 0)
 			(hide yes)
 			(show_name no)
@@ -7256,7 +7375,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21C100JBANNNC"
+		(property "MPN" "CC0805DRNPO9BN100"
 			(at 69.85 127 0)
 			(hide yes)
 			(show_name no)
@@ -7267,7 +7386,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "YAGEO"
+			(at 69.85 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C519954"
 			(at 69.85 127 0)
 			(hide yes)
 			(show_name no)
@@ -7380,6 +7510,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C114564"
+			(at 97.79 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "4258c7fe-990e-449e-b39e-866a5eebad74")
 		)
@@ -7440,7 +7581,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_C-K-PTS810SJG250SMTRLFS_C221895.pdf"
 			(at 229.87 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -7462,7 +7603,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTS810 SJM 250 SMTR LFS"
+		(property "MPN" "PTS810SJG250SMTRLFS"
 			(at 234.95 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -7474,6 +7615,17 @@
 			)
 		)
 		(property "Manufacturer" "C&K"
+			(at 234.95 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C221895"
 			(at 234.95 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -7743,6 +7895,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C179173"
+			(at 184.15 134.62 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "68a752e7-3036-4873-8841-1e923d5a3495")
 		)
@@ -7897,7 +8060,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Murata-Electronics-LQG15HS2N2S02D_C86061.pdf"
 			(at 241.3 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -7919,7 +8082,7 @@
 				)
 			)
 		)
-		(property "MPN" "LQP15MN2N2B02D"
+		(property "MPN" "LQG15HS2N2S02D"
 			(at 241.3 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -7930,7 +8093,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Murata Electronics"
+			(at 241.3 71.12 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C86061"
 			(at 241.3 71.12 0)
 			(hide yes)
 			(show_name no)
@@ -8000,7 +8174,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-CC0805KRX7R9BB104_C49678.pdf"
 			(at 190.5 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -8022,7 +8196,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B104KBCNNNC"
+		(property "MPN" "CC0805KRX7R9BB104"
 			(at 190.5 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -8033,7 +8207,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "YAGEO"
+			(at 190.5 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
 			(at 190.5 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -8103,7 +8288,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-CC0805KRX7R9BB104_C49678.pdf"
 			(at 101.6 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -8125,7 +8310,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B104KBCNNNC"
+		(property "MPN" "CC0805KRX7R9BB104"
 			(at 101.6 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -8136,7 +8321,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "YAGEO"
+			(at 101.6 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
 			(at 101.6 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -8313,7 +8509,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Murata-Electronics-LQG15HS2N0S02D_C18216.pdf"
 			(at 88.9 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -8335,7 +8531,7 @@
 				)
 			)
 		)
-		(property "MPN" "LQP15MN2N0B02D"
+		(property "MPN" "LQG15HS2N0S02D"
 			(at 88.9 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -8346,7 +8542,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Murata Electronics"
+			(at 88.9 38.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C18216"
 			(at 88.9 38.1 0)
 			(hide yes)
 			(show_name no)
@@ -8536,6 +8743,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C107702"
+			(at 184.15 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "25c79116-51d3-4d56-8afb-fb3ef3765cef")
 		)
@@ -8595,7 +8813,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-CC0805KRX7R9BB104_C49678.pdf"
 			(at 215.9 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -8617,7 +8835,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B104KBCNNNC"
+		(property "MPN" "CC0805KRX7R9BB104"
 			(at 215.9 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -8628,7 +8846,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "YAGEO"
+			(at 215.9 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
 			(at 215.9 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -8820,6 +9049,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C15850"
+			(at 203.2 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "f550083a-d350-4a97-bdcc-667b85eaf18f")
 		)
@@ -8923,6 +9163,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C15850"
+			(at 152.4 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "5551a8dd-5b71-4398-b719-830e1e5a0a98")
 		)
@@ -8982,7 +9233,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2006011835_YAGEO-CC0805DRNPO9BN100_C519954.pdf"
 			(at 95.25 127 0)
 			(hide yes)
 			(show_name no)
@@ -9004,7 +9255,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21C100JBANNNC"
+		(property "MPN" "CC0805DRNPO9BN100"
 			(at 95.25 127 0)
 			(hide yes)
 			(show_name no)
@@ -9015,7 +9266,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "YAGEO"
+			(at 95.25 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C519954"
 			(at 95.25 127 0)
 			(hide yes)
 			(show_name no)
@@ -9075,7 +9337,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "RF_Antenna:Johanson_2450AT18x100"
+		(property "Footprint" "BekantX:Johanson_2450AT18A0100_3.2x1.6mm"
 			(at 266.7 56.515 0)
 			(hide yes)
 			(show_name no)
@@ -9120,6 +9382,17 @@
 			)
 		)
 		(property "Manufacturer" "Johanson Technology"
+			(at 264.16 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C89334"
 			(at 264.16 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -9388,6 +9661,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C84375"
+			(at 254 120.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "1e034708-479b-4e56-bc78-e71e2970cbe7")
 		)
@@ -9525,7 +9809,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-CC0805KRX7R9BB104_C49678.pdf"
 			(at 76.2 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -9547,7 +9831,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B104KBCNNNC"
+		(property "MPN" "CC0805KRX7R9BB104"
 			(at 76.2 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -9558,7 +9842,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "YAGEO"
+			(at 76.2 44.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
 			(at 76.2 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -9660,6 +9955,17 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
+			(at 97.79 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C114564"
 			(at 97.79 90.17 0)
 			(hide yes)
 			(show_name no)
@@ -9886,7 +10192,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2410121611_Murata-Electronics-GJM1555C1H3R3BB01D_C76906.pdf"
 			(at 228.6 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -9908,7 +10214,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM1555C1H3R3CA01D"
+		(property "MPN" "GJM1555C1H3R3BB01D"
 			(at 228.6 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -9919,7 +10225,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata"
+		(property "Manufacturer" "Murata Electronics"
+			(at 228.6 80.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C76906"
 			(at 228.6 80.01 0)
 			(hide yes)
 			(show_name no)
@@ -10412,7 +10729,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-CC0805KRX7R9BB104_C49678.pdf"
 			(at 60.96 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -10434,7 +10751,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B104KBCNNNC"
+		(property "MPN" "CC0805KRX7R9BB104"
 			(at 60.96 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -10445,7 +10762,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Samsung Electro-Mechanics"
+		(property "Manufacturer" "YAGEO"
+			(at 60.96 177.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C49678"
 			(at 60.96 177.8 0)
 			(hide yes)
 			(show_name no)
@@ -10639,7 +10967,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_C-K-PTS810SJG250SMTRLFS_C221895.pdf"
 			(at 88.9 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -10661,7 +10989,7 @@
 				)
 			)
 		)
-		(property "MPN" "PTS810 SJM 250 SMTR LFS"
+		(property "MPN" "PTS810SJG250SMTRLFS"
 			(at 88.9 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -10673,6 +11001,17 @@
 			)
 		)
 		(property "Manufacturer" "C&K"
+			(at 88.9 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C221895"
 			(at 88.9 180.34 0)
 			(hide yes)
 			(show_name no)
@@ -10776,6 +11115,17 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
+			(at 88.9 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C95781"
 			(at 88.9 168.91 0)
 			(hide yes)
 			(show_name no)

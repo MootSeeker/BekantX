@@ -4,6 +4,15 @@
 	(generator_version "10.0")
 	(uuid "681e1901-0b00-4696-887f-33dc4bf0df85")
 	(paper "A4")
+	(title_block
+		(title "BekantX Controller - Power Supply")
+		(date "2026-11-28")
+		(rev "A")
+		(company "Perillion Labs")
+		(comment 1 "BX-SCH-110")
+		(comment 2 "Primary STM32G0B1, secondary ESP32-C3 (optional)")
+		(comment 3 "LIN voltage and desk connector pinout: ASSUMPTION, unverified")
+	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
 			(pin_numbers
@@ -3115,6 +3124,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C96346"
+			(at 100.33 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "f85a3729-c1d1-4359-bace-918a00ddbaa7")
 		)
@@ -3374,6 +3394,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C3193152"
+			(at 123.19 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "6"
 			(uuid "87030545-2ecd-459d-ab3c-a03c17da6370")
 		)
@@ -3500,6 +3531,17 @@
 			)
 		)
 		(property "Manufacturer" "Diodes Incorporated"
+			(at 228.6 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C24784"
 			(at 228.6 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -3770,6 +3812,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C24497"
+			(at 209.55 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "648068dd-6ca5-4737-a4d6-a223f8d3fb78")
 		)
@@ -4019,6 +4072,17 @@
 			)
 		)
 		(property "Manufacturer" "Bourns"
+			(at 163.83 54.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2044314"
 			(at 163.83 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -4290,6 +4354,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C84376"
+			(at 173.99 73.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "e52e4748-39c6-4c49-bd76-48a19bb7c9e4")
 		)
@@ -4384,6 +4459,17 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
+			(at 173.99 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C483012"
 			(at 173.99 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -4578,6 +4664,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C24784"
+			(at 154.94 69.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "e53f48c1-12b5-4ebd-ac10-fe312cfaf225")
 		)
@@ -4672,6 +4769,17 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 193.04 67.31 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C13585"
 			(at 193.04 67.31 0)
 			(hide yes)
 			(show_name no)
@@ -4822,7 +4930,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2112151030_YAGEO-CC1206KKX7R0BB225_C577211.pdf"
 			(at 91.44 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -4844,7 +4952,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3216X7S2A225K160AB"
+		(property "MPN" "CC1206KKX7R0BB225"
 			(at 91.44 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -4855,7 +4963,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TDK"
+		(property "Manufacturer" "YAGEO"
+			(at 91.44 60.96 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C577211"
 			(at 91.44 60.96 0)
 			(hide yes)
 			(show_name no)
@@ -4924,7 +5043,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21B104KCFNNNE_C28233.pdf"
 			(at 146.05 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -4946,7 +5065,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B104KBCNNNC"
+		(property "MPN" "CL21B104KCFNNNE"
 			(at 146.05 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -4958,6 +5077,17 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 146.05 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28233"
 			(at 146.05 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -5798,6 +5928,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C96346"
+			(at 100.33 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "7f35faec-d420-447b-909e-3105f78021b4")
 		)
@@ -5969,6 +6110,17 @@
 			)
 		)
 		(property "Manufacturer" "Texas Instruments"
+			(at 123.19 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C20539658"
 			(at 123.19 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -6251,6 +6403,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C12891"
+			(at 209.55 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "208dd245-e2bf-45ac-9a1a-678fee9b8cc2")
 		)
@@ -6421,6 +6584,17 @@
 			)
 		)
 		(property "Manufacturer" "Bourns"
+			(at 163.83 130.81 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2044314"
 			(at 163.83 130.81 0)
 			(hide yes)
 			(show_name no)
@@ -6692,6 +6866,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C273840"
+			(at 173.99 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "68faf39d-2a2f-41cd-bd6e-710553e72b23")
 		)
@@ -6752,7 +6937,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2205311830_UNI-ROYAL-Uniroyal-Elec-0805W8F6982T5E_C17803.pdf"
 			(at 173.99 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -6774,7 +6959,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0805FR-0769K8L"
+		(property "MPN" "0805W8F6982T5E"
 			(at 173.99 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -6785,7 +6970,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Yageo"
+		(property "Manufacturer" "UNI-ROYAL(Uniroyal Elec)"
+			(at 173.99 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17803"
 			(at 173.99 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -6890,6 +7086,17 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 193.04 143.51 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C12891"
 			(at 193.04 143.51 0)
 			(hide yes)
 			(show_name no)
@@ -7040,7 +7247,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2112151030_YAGEO-CC1206KKX7R0BB225_C577211.pdf"
 			(at 91.44 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -7062,7 +7269,7 @@
 				)
 			)
 		)
-		(property "MPN" "C3216X7S2A225K160AB"
+		(property "MPN" "CC1206KKX7R0BB225"
 			(at 91.44 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -7073,7 +7280,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "TDK"
+		(property "Manufacturer" "YAGEO"
+			(at 91.44 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C577211"
 			(at 91.44 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -7142,7 +7360,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21B104KCFNNNE_C28233.pdf"
 			(at 146.05 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -7164,7 +7382,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B104KBCNNNC"
+		(property "MPN" "CL21B104KCFNNNE"
 			(at 146.05 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -7176,6 +7394,17 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 146.05 125.73 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28233"
 			(at 146.05 125.73 0)
 			(hide yes)
 			(show_name no)
@@ -7501,7 +7730,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2202091030_Honor-Elec-VT1J220M0806_C2963055.pdf"
 			(at 55.88 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -7523,7 +7752,7 @@
 				)
 			)
 		)
-		(property "MPN" "EEE-FK1J220P"
+		(property "MPN" "VT1J220M0806"
 			(at 55.88 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -7534,7 +7763,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Panasonic"
+		(property "Manufacturer" "Honor Elec"
+			(at 55.88 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2963055"
 			(at 55.88 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -7822,6 +8062,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C28233"
+			(at 73.66 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "9e25706c-f1ee-4329-bbda-550fc3cdfc46")
 		)
@@ -8066,7 +8317,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2202091030_Honor-Elec-VT1J220M0806_C2963055.pdf"
 			(at 43.18 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -8088,7 +8339,7 @@
 				)
 			)
 		)
-		(property "MPN" "EEE-FK1J220P"
+		(property "MPN" "VT1J220M0806"
 			(at 43.18 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -8099,7 +8350,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Panasonic"
+		(property "Manufacturer" "Honor Elec"
+			(at 43.18 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2963055"
 			(at 43.18 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -8365,7 +8627,7 @@
 				)
 			)
 		)
-		(property "MPN" "EEE-FK1J220P"
+		(property "MPN" "VT1J220M0806"
 			(at 30.48 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -8376,7 +8638,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Panasonic"
+		(property "Manufacturer" "Honor Elec"
+			(at 30.48 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2963055"
 			(at 30.48 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -8620,7 +8893,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2202091030_Honor-Elec-VT1J220M0806_C2963055.pdf"
 			(at 17.78 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -8642,7 +8915,7 @@
 				)
 			)
 		)
-		(property "MPN" "EEE-FK1J220P"
+		(property "MPN" "VT1J220M0806"
 			(at 17.78 137.16 0)
 			(hide yes)
 			(show_name no)
@@ -8653,7 +8926,18 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Panasonic"
+		(property "Manufacturer" "Honor Elec"
+			(at 17.78 137.16 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2963055"
 			(at 17.78 137.16 0)
 			(hide yes)
 			(show_name no)
