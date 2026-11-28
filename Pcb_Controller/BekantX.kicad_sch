@@ -8,7 +8,7 @@
 		(title "BekantX Controller - Uebersicht (Root)")
 		(date "2026-11-28")
 		(rev "A")
-		(company "Perillion Labs")
+		(company "Brinilo Labs")
 		(comment 1 "BX-SCH-100")
 		(comment 2 "Primary STM32G0B1, secondary ESP32-C3 (optional)")
 		(comment 3 "LIN voltage and desk connector pinout: ASSUMPTION, unverified")
