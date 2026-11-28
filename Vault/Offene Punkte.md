@@ -143,9 +143,9 @@ Rev. 2 wurde gedruckt: der Deckel passte nicht (gefangen, wie vom Review vorherg
 
 ## PCB-Review 2026-11-28 (pcb-reviewer, PASS WITH NOTES, kein Blocker, kein Major)
 DRC mit Parität auf dem Stand von `main`: 0 Fehler, 0 offen, 0 Parität, 3 Warnungen (2 × Silk J1 an der Kante, 1 × Stummel FSPI_MISO). Passprüfung gegen Gehäuse bestanden (0 mm³, höchstes Teil Rückseite 6.29 mm). Antennen-Sperrfläche sauber. Nicht geprüft: SI/EMC/HF, Sperrfläche gegen die Datenblattfigur, Thermik, JLC-DFM, Feldvergleich Board/Schaltplan.
-- [ ] Minor: `CAD/BekantX_PCB.step` ist älter als der AE1-Tausch (2026-11-22); neu exportieren (`--user-origin 100x80mm`) und mit einem PR committen.
-- [ ] Minor: AE1-Kennungen uneinheitlich: Footprint/Beschreibung `2450AT18A0100002E`, Value `2450AT18A100`, MPN `2450AT18A100E` (alter Name; LCSC C89334 laut Vault nicht lieferbar). Value/MPN angleichen, Bezugsquelle klären.
-- [ ] Minor: Stummel `FSPI_MISO` auf B.Cu bei (113.55, 101.55), 0.55 mm, neben U2: löschen. Die Warnungen sind damit 2 statt 3.
+- [x] Minor: `CAD/BekantX_PCB.step` neu exportiert (2026-11-28, Branch `pcb/minor-fixes`), Passprüfung bestanden.
+- [~] Minor: AE1 Value und MPN auf `2450AT18A0100002E` gesetzt (Schaltplan und Board, 2026-11-28). **Offen:** LCSC `C89334` gehört zur alten Bezeichnung und ist nicht lieferbar; Value/MPN und LCSC passen daher in der BOM nicht zusammen. Bezugsquelle entscheiden (Johanson-Distributor, selbst einlöten), vor einer Bestellung BOM/CPL prüfen.
+- [x] Minor: Stummel `FSPI_MISO` gelöscht (2026-11-28); Netz bleibt verbunden. DRC mit Parität: 0 Fehler / 0 offen / 0 Parität, 2 Silk-Warnungen (J1). J2 Pad 6 trägt jetzt das Netz `unconnected-(J2-Pad6)` (nach dem Entfernen des `SWO`-Labels).
 - [ ] Minor: keine Passermarken; für Einzelplatinen-Bestückung ohne Schiene erwägen. Montagelöcher H1–H6 ohne Courtyard (harmlos).
 
 ## Firmware
