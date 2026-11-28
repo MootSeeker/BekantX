@@ -1,0 +1,211 @@
+(footprint "Johanson_2450AT18A0100_3.2x1.6mm"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Johanson 2450AT18A0100002E (legacy 2450AT18A100E) 2.4-2.5 GHz chip antenna, EIA 1206, land pattern per datasheet Rev 2.0 p. 3: pads 0.8 x 1.6 mm, 2.6 mm inner / 4.2 mm outer, pad 1 feed, pad 2 NC (must be soldered)")
+	(tags "antenna 2.4GHz Johanson")
+	(property "Reference" "REF**"
+		(at 0 -1.85 0)
+		(layer "F.SilkS")
+		(uuid "19aea051-053e-4439-ad52-730ac4793290")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Johanson_2450AT18A0100_3.2x1.6mm"
+		(at 0 1.85 0)
+		(layer "F.Fab")
+		(uuid "afa3e059-95da-404a-8d2d-cc9a80f77615")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.johansontechnology.com/docs/3828/Antenna-2450AT18A0100002E-Rev2.0.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "42a9dc34-6103-4a75-9497-b3e7d69641c2")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e934a5d6-1b58-4a66-b201-e625f789c42d")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -2.31 -1.16)
+		(end -2.31 1.16)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "0dfc6fe0-4678-4b03-bfb1-e90b62c6f156")
+	)
+	(fp_line
+		(start -2.31 1.16)
+		(end 1.6 1.16)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "b8f51e01-952d-493c-9749-eb0062cfb710")
+	)
+	(fp_line
+		(start 1.6 -1.16)
+		(end -2.31 -1.16)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "42a07912-52af-4a6e-a2bb-5d77f79d944f")
+	)
+	(fp_line
+		(start -2.3 -1.15)
+		(end 2.3 -1.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "4806d45e-5172-4b50-934c-a9626a5ea07c")
+	)
+	(fp_line
+		(start -2.3 1.15)
+		(end -2.3 -1.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "675fb317-8021-4529-8345-3972a78ecd2e")
+	)
+	(fp_line
+		(start 2.3 -1.15)
+		(end 2.3 1.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "52ceec1a-ce08-48b2-9405-781530faf138")
+	)
+	(fp_line
+		(start 2.3 1.15)
+		(end -2.3 1.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "bb952c4e-6cce-49d9-a8cc-2d5680d6c316")
+	)
+	(fp_line
+		(start -1.6 -0.4)
+		(end -1.6 0.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f175942e-388e-4466-a855-c24226bd4fd0")
+	)
+	(fp_line
+		(start -1.6 0.8)
+		(end 1.6 0.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "b7ccc822-fb3c-4e8e-9b0d-7a7dbc6fa4db")
+	)
+	(fp_line
+		(start -1.2 -0.8)
+		(end -1.6 -0.4)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "8924bbaa-1be9-40a4-abf6-38ac90aac0af")
+	)
+	(fp_line
+		(start 1.6 -0.8)
+		(end -1.2 -0.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "345c2ea3-fc4b-4ece-8f5c-3da3458f1e48")
+	)
+	(fp_line
+		(start 1.6 0.8)
+		(end 1.6 -0.8)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "62ea2843-4652-4b08-91bf-d9732497735b")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "cca52d65-e0ab-4e0a-93ab-bce44fbdbe07")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(pad "1" smd roundrect
+		(at -1.7 0)
+		(size 0.8 1.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.125)
+		(uuid "14bede36-8f47-4417-bed4-1245918b6ad0")
+	)
+	(pad "2" smd roundrect
+		(at 1.7 0)
+		(size 0.8 1.6)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.125)
+		(uuid "a8934a67-4d23-49ca-a310-6e93752ca6e1")
+	)
+	(embedded_fonts no)
+	(model "${KISYS3DMOD}/RF_Antenna.3dshapes/Johanson_2450AT18x100.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

@@ -2391,7 +2391,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21B104KCFNNNE_C28233.pdf"
 			(at 128.27 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -2413,7 +2413,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B104KBCNNNC"
+		(property "MPN" "CL21B104KCFNNNE"
 			(at 128.27 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -2425,6 +2425,17 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 128.27 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28233"
 			(at 128.27 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -2799,6 +2810,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C105577"
+			(at 62.23 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b9005704-5dfb-4f58-883d-a2837906a511")
 		)
@@ -3137,6 +3159,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C105577"
+			(at 138.43 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "3bff1ef7-0e42-47e6-8bc2-8aeb2ff3fbb4")
 		)
@@ -3303,7 +3336,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21B104KCFNNNE_C28233.pdf"
 			(at 52.07 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -3325,7 +3358,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B104KBCNNNC"
+		(property "MPN" "CL21B104KCFNNNE"
 			(at 52.07 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -3337,6 +3370,17 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 52.07 95.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28233"
 			(at 52.07 95.25 0)
 			(hide yes)
 			(show_name no)
@@ -3487,7 +3531,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21B104KCFNNNE_C28233.pdf"
 			(at 128.27 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -3509,7 +3553,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B104KBCNNNC"
+		(property "MPN" "CL21B104KCFNNNE"
 			(at 128.27 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -3521,6 +3565,17 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 128.27 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28233"
 			(at 128.27 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -3816,6 +3871,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C105577"
+			(at 62.23 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "13fb39dd-28b4-451d-8d4d-4c65681a0bd4")
 		)
@@ -3986,6 +4052,17 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
+			(at 138.43 88.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C105577"
 			(at 138.43 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -4293,7 +4370,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21B104KCFNNNE_C28233.pdf"
 			(at 52.07 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -4315,7 +4392,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B104KBCNNNC"
+		(property "MPN" "CL21B104KCFNNNE"
 			(at 52.07 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -4327,6 +4404,17 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 52.07 57.15 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28233"
 			(at 52.07 57.15 0)
 			(hide yes)
 			(show_name no)
@@ -4882,7 +4970,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21B104KCFNNNE_C28233.pdf"
 			(at 128.27 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -4904,7 +4992,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B104KBCNNNC"
+		(property "MPN" "CL21B104KCFNNNE"
 			(at 128.27 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -4916,6 +5004,17 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 128.27 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28233"
 			(at 128.27 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -5211,6 +5310,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C105577"
+			(at 62.23 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "324017b5-9554-4577-8d33-5e0971beacf2")
 		)
@@ -5351,7 +5461,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21B104KCFNNNE_C28233.pdf"
 			(at 52.07 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -5373,7 +5483,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B104KBCNNNC"
+		(property "MPN" "CL21B104KCFNNNE"
 			(at 52.07 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -5385,6 +5495,17 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 52.07 133.35 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28233"
 			(at 52.07 133.35 0)
 			(hide yes)
 			(show_name no)
@@ -5486,6 +5607,17 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
+			(at 138.43 127 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C105577"
 			(at 138.43 127 0)
 			(hide yes)
 			(show_name no)
@@ -5964,6 +6096,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C93157"
+			(at 50.8 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "67eee34c-8ab2-4677-845a-b46f77d0fc70")
 		)
@@ -6178,6 +6321,17 @@
 			)
 		)
 		(property "Manufacturer" "Omron"
+			(at 96.52 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C93157"
 			(at 96.52 171.45 0)
 			(hide yes)
 			(show_name no)
@@ -6412,6 +6566,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C93157"
+			(at 142.24 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6e06c3b2-322d-4e89-86c1-4a1cad634955")
 		)
@@ -6626,6 +6791,17 @@
 			)
 		)
 		(property "Manufacturer" "Omron"
+			(at 50.8 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C93157"
 			(at 50.8 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -6860,6 +7036,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C93157"
+			(at 96.52 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7cc2ae82-a40a-4755-bc1e-6b4bb4267a92")
 		)
@@ -7074,6 +7261,17 @@
 			)
 		)
 		(property "Manufacturer" "Omron"
+			(at 142.24 186.69 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C93157"
 			(at 142.24 186.69 0)
 			(hide yes)
 			(show_name no)
@@ -7321,6 +7519,17 @@
 			)
 		)
 		(property "Manufacturer" "Microchip"
+			(at 228.6 50.8 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C2066032"
 			(at 228.6 50.8 0)
 			(hide yes)
 			(show_name no)
@@ -7738,7 +7947,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21B104KCFNNNE_C28233.pdf"
 			(at 199.39 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -7760,7 +7969,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL21B104KBCNNNC"
+		(property "MPN" "CL21B104KCFNNNE"
 			(at 199.39 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -7772,6 +7981,17 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 199.39 49.53 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C28233"
 			(at 199.39 49.53 0)
 			(hide yes)
 			(show_name no)
@@ -8011,6 +8231,17 @@
 			)
 		)
 		(property "Manufacturer" "Hirose"
+			(at 261.62 116.84 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C596731"
 			(at 261.62 116.84 0)
 			(hide yes)
 			(show_name no)
@@ -8883,6 +9114,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1779"
+			(at 189.23 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0dd90198-0ad2-448e-b69d-38780a653f1b")
 		)
@@ -9150,6 +9392,17 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 198.12 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1779"
 			(at 198.12 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -9437,6 +9690,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C5378"
+			(at 208.28 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "8a1f53bb-8e2d-463b-8f98-ae363112ba5d")
 		)
@@ -9570,6 +9834,17 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 220.98 111.76 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C5378"
 			(at 220.98 111.76 0)
 			(hide yes)
 			(show_name no)
@@ -9723,6 +9998,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C273874"
+			(at 189.23 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a74935c9-70a3-4a55-91eb-2819b6c7356d")
 		)
@@ -9826,6 +10112,17 @@
 				)
 			)
 		)
+		(property "LCSC" "C1779"
+			(at 201.93 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "2016913e-8933-42fe-9c08-545352f2b9b4")
 		)
@@ -9919,6 +10216,17 @@
 			)
 		)
 		(property "Manufacturer" "Samsung Electro-Mechanics"
+			(at 214.63 139.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C1779"
 			(at 214.63 139.7 0)
 			(hide yes)
 			(show_name no)
@@ -10354,6 +10662,17 @@
 			)
 		)
 		(property "Manufacturer" "Yageo"
+			(at 241.3 146.05 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C84376"
 			(at 241.3 146.05 0)
 			(hide yes)
 			(show_name no)
