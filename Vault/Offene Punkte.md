@@ -128,6 +128,14 @@ Rev. 2 wurde gedruckt: der Deckel passte nicht (gefangen, wie vom Review vorherg
 - [ ] Zeichnungen bei Gehäuseänderung neu erzeugen (Rev. erhöhen); Blattnummern, Revision und Datum kommen aus dem Skript. Ansichten sind nach Beschriftung angeordnet, nicht streng nach Projektionsmethode (kein Projektionssymbol).
 - [ ] Lizenz der Zeichnungen: im Titelblock CERN-OHL-S-2.0 (Hardware, `Docs/Zeichnungen/` in `LICENSES/README.md` ergänzt); vom Nutzer bestätigen, falls CC-BY-SA gewollt ist.
 
+## Schaltplan-Dossier (Stand 2026-11-28)
+`Docs/Schaltplan/`, PDF mit `kicad-cli sch export pdf` aus `Pcb_Controller/BekantX.kicad_sch`; Blattnummer steht im Titelblock (Kommentar 1).
+- [ ] `schematic-reviewer` über die Titelblock-Änderung und das Dossier nicht gelaufen; Regel «fertig nach Review» ist offen (inhaltlich ändert sich am Schaltplan nichts, ERC unverändert).
+- [ ] PDF nur Blatt 5 angesehen, die übrigen Blätter nicht einzeln geprüft.
+- [ ] Dossier bei Schaltplanänderung neu erzeugen (Datum und Revision im Titelblock von Hand nachführen, Rev. A gesetzt).
+- [ ] `Pcb_Controller/mastersheet.kicad_sch` gehört nicht zur Hierarchie und hat keinen Titelblock; entfernen oder einbinden, Entscheid offen.
+- [ ] `Pcb_Controller/jlcpcb/`: nur `project.db` ist im Repo, `gerber/` und `production_files/` liegen untracked lokal; klären, ob sie ins Repo sollen.
+
 ## Firmware
 - [ ] ESP: SPI-Slave-Transport + Protokoll, Lease-/Safety-Filter, Deep Sleep
 - [ ] STM32: komplette Firmware (siehe [[Firmware STM32]])
