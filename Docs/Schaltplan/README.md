@@ -6,13 +6,13 @@ Schaltplan des Controllers als PDF, A4 quer, 6 Blätter, erzeugt aus den KiCad-Q
 | Blatt | Nr. | Datei | Inhalt |
 | --- | --- | --- | --- |
 | 1 | BX-SCH-100 | `BekantX.kicad_sch` | Übersicht (Root), Blattverbindungen |
-| 2 | BX-SCH-110 | `powerSupply.kicad_sch` | Spannungsversorgung |
+| 2 | BX-SCH-140 | `hmi.kicad_sch` | Tasten, OLED, EEPROM |
 | 3 | BX-SCH-120 | `microcontroller.kicad_sch` | STM32G0B1 (Primary), LIN, SPI zum Sekundär |
-| 4 | BX-SCH-130 | `Connector.kicad_sch` | Steckverbinder |
-| 5 | BX-SCH-140 | `hmi.kicad_sch` | Tasten, OLED, EEPROM |
-| 6 | BX-SCH-150 | `wifi.kicad_sch` | ESP32-C3 (Sekundär, optional) |
+| 4 | BX-SCH-150 | `wifi.kicad_sch` | ESP32-C3 (Sekundär, optional) |
+| 5 | BX-SCH-130 | `Connector.kicad_sch` | Steckverbinder |
+| 6 | BX-SCH-110 | `powerSupply.kicad_sch` | Spannungsversorgung |
 
-Die Nummer steht im Titelblock jedes Blattes (Kommentar 1). Die Reihenfolge im PDF ist die der KiCad-Hierarchie.
+Die Nummer steht im Titelblock jedes Blattes (Kommentar 1). Die Seitenreihenfolge im PDF gibt KiCad vor (laut Export oben); die Nummern BX-SCH-1x0 sind davon unabhängig.
 
 Neu erzeugen:
 
