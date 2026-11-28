@@ -91,11 +91,11 @@ Fertig geroutet, siehe [[Hardware]] (Abschnitt Layout) und [[Toolchain]] (Pipeli
 - [ ] **USB**: Full Speed, die Paare sind nicht gekoppelt und nicht impedanzkontrolliert geführt, Längenunterschied bis 10 mm (unkritisch bei 12 Mbit/s).
 - [ ] Freigabe von U20: `Net-(U20-~{SHDN})` 29 mm mit 4 Vias (Gleichspannung, unkritisch).
 - [ ] C40-Ersatz: Bauhöhe 6.5 mm max. stammt aus Distributor-Angaben, nicht aus dem Panasonic-Datenblatt.
-- [ ] Bezeichner stehen nur auf den Fab-Lagen; für die Handbestückung einen Bestückungsplan (PDF je Seite) und ein interaktives BOM exportieren (Skill `fab-export`). Polaritätsmarken von D1/D5, D3/D4/D20 und der Elkos im Bestückungsplan prüfen.
+- [~] Bezeichner stehen nur auf den Fab-Lagen; für die Handbestückung einen Bestückungsplan (PDF je Seite) und ein interaktives BOM exportieren (Skill `fab-export`). Polaritätsmarken von D1/D5, D3/D4/D20 und der Elkos im Bestückungsplan prüfen. **2026-11-28:** Bestückungsplan Ober-/Unterseite als PDF und BOM-CSV nach `build/assembly/` exportiert (nicht versioniert, Unterseite lesbar, Oberseite nur Tasten); interaktives BOM fehlt.
 - [ ] Keine Passermarken (für Handbestückung unnötig, für Bestückung beim Fertiger nachrüsten). Teardrops an Vias seit 2026-11-21 vorhanden.
 - [x] (abgelöst durch 6 Lagen, siehe unten) Lagenaufbau JLC04161H-7628 ist aus dem Gedächtnis eingetragen (0.2104 mm Prepreg, 1.065 mm Kern); beim Bestellen mit dem JLCPCB-Formular abgleichen.
 - [ ] Reproduzierbarkeit: Der Stand ist «Pipeline 2026-11-15 + `bekantx_manual.json`» und darauf «`bekantx_rework.py` + Nachrouter». Ein neuer Gesamtlauf mit der Platzierung nach dem Review wurde 2026-11-18 versucht: 10 offen nach Freerouting, am USB-Mux U8 auch mit Handkorrekturen nicht sauber lösbar. Die Board-Datei ist das Ergebnis, die Skripte dokumentieren den Weg. `bekantx_manual.json` gehört zum Lauf vom 2026-11-15.
-- [ ] `Pcb_Controller/3DxService.log` (3Dconnexion-Treiber) gehört in `.gitignore`.
+- [x] `Pcb_Controller/3DxService.log` steht in `.gitignore` (war schon erledigt, 2026-11-28 bestätigt).
 
 ## Gehäuse Rev. 3 (Stand 2026-11-14, Branch `cad/enclosure-single-pcb`)
 Rev. 2 wurde gedruckt: der Deckel passte nicht (gefangen, wie vom Review vorhergesagt). Rev. 3 ersetzt Rev. 2, siehe [[Hardware]].
@@ -134,12 +134,19 @@ Rev. 2 wurde gedruckt: der Deckel passte nicht (gefangen, wie vom Review vorherg
 - [ ] **Review 2026-11-28 (schematic-reviewer, PASS WITH NOTES, kein Blocker)**; nicht geprüft, weil Datenblatt fehlt: ESP32-C3 (in `Docs/datasheets/` liegt nur ESP32-S2), STM32G0B1, TLIN1027, LV2862, SK6812, Cree CLVBA-FKA.
   - [ ] Major: U20 LV2862 (+12 V für LIN-VSUP) ungeprüft. Bei USB-Betrieb (VCC ca. 4.5 V) liegt VSUP nach D70 bei ca. 4.1 V; Mindestversorgung des TLIN1027 prüfen. Datenblätter LV2862 und TLIN1027 nach `Docs/datasheets/` legen.
   - [ ] Major: OLED VDD2 = 3.3 V (Panel 3.6–4.5 V), dunkleres Display erwartet; am Prototyp prüfen.
-  - [ ] Minor: Label `SWO` isoliert (J2 Pin 6 nirgends angeschlossen), als NC markieren oder Label entfernen; kein 100-nF-Kondensator am VIN-Pin von U20; kein GND-Testpunkt; MPN/LCSC fehlen bei Y1, J10, J2, D1, D5, Testpunkten und DNP-Widerständen; Beschriftungen C49/C15 überlappen auf `powerSupply`.
+  - [x] Minor: Label `SWO` isoliert (J2 Pin 6 nirgends angeschlossen), als NC markieren oder Label entfernen; kein 100-nF-Kondensator am VIN-Pin von U20; kein GND-Testpunkt; MPN/LCSC fehlen bei Y1, J10, J2, D1, D5, Testpunkten und DNP-Widerständen; Beschriftungen C49/C15 überlappen auf `powerSupply`. **Erledigt 2026-11-28** (PR `chore/schematic-minor`): Label entfernt, J2 Pin 6 als NC, ERC 0 Fehler / 27 Warnungen. C49/C15-Überlappung bleibt.
   - [ ] Zusätzlich offen: F1-Wert «1A T» vs. flinke Sicherung und Einschaltstrom in 88 µF; 63-V-Elkos gegen 53.3 V TVS-Klemmung (15 % Abstand); D5 sehr Vf-empfindlich bei 3.3 V.
 - [x] PDF: alle 6 Seiten vom Reviewer angesehen; ich selbst nur Blatt 5.
 - [ ] Dossier bei Schaltplanänderung neu erzeugen (Datum und Revision im Titelblock von Hand nachführen, Rev. A gesetzt).
-- [ ] `Pcb_Controller/mastersheet.kicad_sch` gehört nicht zur Hierarchie und hat keinen Titelblock; entfernen oder einbinden, Entscheid offen.
-- [ ] `Pcb_Controller/jlcpcb/`: nur `project.db` ist im Repo, `gerber/` und `production_files/` liegen untracked lokal; klären, ob sie ins Repo sollen.
+- [x] `Pcb_Controller/mastersheet.kicad_sch` (leer, nicht in der Hierarchie) entfernt, Skill `schematic-design` nennt jetzt `BekantX` als Root (2026-11-28, PR `chore/repo-tidy`).
+- [x] `Pcb_Controller/jlcpcb/`: `gerber/` und `production_files/` ignoriert (regenerierbar), nur `project.db` bleibt im Repo (2026-11-28, PR `chore/repo-tidy`, Annahme, vom Nutzer nicht bestätigt).
+
+## PCB-Review 2026-11-28 (pcb-reviewer, PASS WITH NOTES, kein Blocker, kein Major)
+DRC mit Parität auf dem Stand von `main`: 0 Fehler, 0 offen, 0 Parität, 3 Warnungen (2 × Silk J1 an der Kante, 1 × Stummel FSPI_MISO). Passprüfung gegen Gehäuse bestanden (0 mm³, höchstes Teil Rückseite 6.29 mm). Antennen-Sperrfläche sauber. Nicht geprüft: SI/EMC/HF, Sperrfläche gegen die Datenblattfigur, Thermik, JLC-DFM, Feldvergleich Board/Schaltplan.
+- [ ] Minor: `CAD/BekantX_PCB.step` ist älter als der AE1-Tausch (2026-11-22); neu exportieren (`--user-origin 100x80mm`) und mit einem PR committen.
+- [ ] Minor: AE1-Kennungen uneinheitlich: Footprint/Beschreibung `2450AT18A0100002E`, Value `2450AT18A100`, MPN `2450AT18A100E` (alter Name; LCSC C89334 laut Vault nicht lieferbar). Value/MPN angleichen, Bezugsquelle klären.
+- [ ] Minor: Stummel `FSPI_MISO` auf B.Cu bei (113.55, 101.55), 0.55 mm, neben U2: löschen. Die Warnungen sind damit 2 statt 3.
+- [ ] Minor: keine Passermarken; für Einzelplatinen-Bestückung ohne Schiene erwägen. Montagelöcher H1–H6 ohne Courtyard (harmlos).
 
 ## Firmware
 - [ ] ESP: SPI-Slave-Transport + Protokoll, Lease-/Safety-Filter, Deep Sleep
