@@ -130,8 +130,13 @@ Rev. 2 wurde gedruckt: der Deckel passte nicht (gefangen, wie vom Review vorherg
 
 ## Schaltplan-Dossier (Stand 2026-11-28)
 `Docs/Schaltplan/`, PDF mit `kicad-cli sch export pdf` aus `Pcb_Controller/BekantX.kicad_sch`; Blattnummer steht im Titelblock (Kommentar 1).
-- [ ] `schematic-reviewer` über die Titelblock-Änderung und das Dossier nicht gelaufen; Regel «fertig nach Review» ist offen (inhaltlich ändert sich am Schaltplan nichts, ERC unverändert).
-- [ ] PDF nur Blatt 5 angesehen, die übrigen Blätter nicht einzeln geprüft.
+- [x] `schematic-reviewer` über die Titelblock-Änderung und das Dossier gelaufen (2026-11-28, PASS WITH NOTES), Befunde unten.
+- [ ] **Review 2026-11-28 (schematic-reviewer, PASS WITH NOTES, kein Blocker)**; nicht geprüft, weil Datenblatt fehlt: ESP32-C3 (in `Docs/datasheets/` liegt nur ESP32-S2), STM32G0B1, TLIN1027, LV2862, SK6812, Cree CLVBA-FKA.
+  - [ ] Major: U20 LV2862 (+12 V für LIN-VSUP) ungeprüft. Bei USB-Betrieb (VCC ca. 4.5 V) liegt VSUP nach D70 bei ca. 4.1 V; Mindestversorgung des TLIN1027 prüfen. Datenblätter LV2862 und TLIN1027 nach `Docs/datasheets/` legen.
+  - [ ] Major: OLED VDD2 = 3.3 V (Panel 3.6–4.5 V), dunkleres Display erwartet; am Prototyp prüfen.
+  - [ ] Minor: Label `SWO` isoliert (J2 Pin 6 nirgends angeschlossen), als NC markieren oder Label entfernen; kein 100-nF-Kondensator am VIN-Pin von U20; kein GND-Testpunkt; MPN/LCSC fehlen bei Y1, J10, J2, D1, D5, Testpunkten und DNP-Widerständen; Beschriftungen C49/C15 überlappen auf `powerSupply`.
+  - [ ] Zusätzlich offen: F1-Wert «1A T» vs. flinke Sicherung und Einschaltstrom in 88 µF; 63-V-Elkos gegen 53.3 V TVS-Klemmung (15 % Abstand); D5 sehr Vf-empfindlich bei 3.3 V.
+- [x] PDF: alle 6 Seiten vom Reviewer angesehen; ich selbst nur Blatt 5.
 - [ ] Dossier bei Schaltplanänderung neu erzeugen (Datum und Revision im Titelblock von Hand nachführen, Rev. A gesetzt).
 - [ ] `Pcb_Controller/mastersheet.kicad_sch` gehört nicht zur Hierarchie und hat keinen Titelblock; entfernen oder einbinden, Entscheid offen.
 - [ ] `Pcb_Controller/jlcpcb/`: nur `project.db` ist im Repo, `gerber/` und `production_files/` liegen untracked lokal; klären, ob sie ins Repo sollen.
