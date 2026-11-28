@@ -24,4 +24,3 @@ Neu erzeugen:
 - ERC: 0 Fehler, 27 Warnungen (26 winzige offene Leitungsenden unter 0.2 mm, 1 Symbol-Bibliotheks-Hinweis zur nicht eingerichteten Bibliothek «Lyft» für U7), nicht einzeln nachgeprüft. Das Label `SWO` ist entfernt, J2 Pin 6 ist als nicht angeschlossen markiert.
 - LIN-Spannung, Versorgung und Pinbelegung des Tisch-Steckers sind `ASSUMPTION` und am echten Tisch nicht gemessen (siehe `Vault/Offene Punkte.md`).
 - Das PDF wurde nur stichprobenartig angesehen (Blatt 5), nicht Blatt für Blatt geprüft.
-- `Pcb_Controller/mastersheet.kicad_sch` gehört nicht zur Hierarchie und ist nicht im PDF.
