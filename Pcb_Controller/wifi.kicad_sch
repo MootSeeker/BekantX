@@ -10235,7 +10235,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "2450AT18A100"
+		(property "Value" "2450AT18A0100002E"
 			(at 270.51 59.69 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10279,7 +10279,7 @@
 				)
 			)
 		)
-		(property "MPN" "2450AT18A100E"
+		(property "MPN" "2450AT18A0100002E"
 			(at 264.16 60.96 0)
 			(hide yes)
 			(show_name no)
