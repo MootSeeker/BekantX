@@ -4,6 +4,15 @@
 	(generator_version "10.0")
 	(uuid "9ba31aeb-4faa-4d22-8331-c35d5a563879")
 	(paper "A4")
+	(title_block
+		(title "BekantX Controller - HMI")
+		(date "2026-11-28")
+		(rev "A")
+		(company "Perillion Labs")
+		(comment 1 "BX-SCH-140")
+		(comment 2 "Primary STM32G0B1, secondary ESP32-C3 (optional)")
+		(comment 3 "LIN voltage and desk connector pinout: ASSUMPTION, unverified")
+	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
 			(pin_numbers

@@ -5,10 +5,13 @@
 	(uuid "3102d4aa-3e52-4c94-9248-6f9890a5b267")
 	(paper "A4")
 	(title_block
-		(title "BekantX")
-		(date "2026-04-17")
+		(title "BekantX Controller - Uebersicht (Root)")
+		(date "2026-11-28")
 		(rev "A")
 		(company "Perillion Labs")
+		(comment 1 "BX-SCH-100")
+		(comment 2 "Primary STM32G0B1, secondary ESP32-C3 (optional)")
+		(comment 3 "LIN voltage and desk connector pinout: ASSUMPTION, unverified")
 	)
 	(lib_symbols)
 	(sheet

@@ -4,6 +4,15 @@
 	(generator_version "10.0")
 	(uuid "de99c558-e791-456f-abfb-8e3f2df56c7b")
 	(paper "A4")
+	(title_block
+		(title "BekantX Controller - WiFi")
+		(date "2026-11-28")
+		(rev "A")
+		(company "Perillion Labs")
+		(comment 1 "BX-SCH-150")
+		(comment 2 "Primary STM32G0B1, secondary ESP32-C3 (optional)")
+		(comment 3 "LIN voltage and desk connector pinout: ASSUMPTION, unverified")
+	)
 	(lib_symbols
 		(symbol "Connector:TestPoint"
 			(pin_numbers
