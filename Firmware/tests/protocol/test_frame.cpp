@@ -4,6 +4,7 @@
 #include <doctest/doctest.h>
 
 #include <algorithm>
+#include <iterator>
 #include <cstring>
 #include <memory>
 #include <vector>
@@ -82,8 +83,7 @@ TEST_CASE("hand-written frames from the primary") {
     CheckFrame(accepted, {0xA5, 0x01, 0x20, 0x00, 0x44, 0x01, 0x23, 0x04, 0x94, 0x11, 0x00, 0x00, 0x12, 0xE4});
 
     Frame event = MakeFrame(FrameType::kEvent, 0, static_cast<uint8_t>(EventCode::kCollisionDetected), 0);
-    event.len = 2;  // u16 fault_code = 1, section 13.2
-    event.payload[0] = 0x01;
+    Put(event, EventPayload{1});
     CheckFrame(event, {0xA5, 0x01, 0x30, 0x00, 0x00, 0x22, 0x00, 0x02, 0x01, 0x00, 0xE9, 0x42});
 
     CheckFrame(MakeFrame(FrameType::kIdle, 0, static_cast<uint8_t>(Status::kIdle), 0),
@@ -130,6 +130,20 @@ TEST_CASE("every decode result") {
     CHECK(with(10, 0x95) == DecodeResult::kBadCrc);
     CHECK(with(14, 0x56) == DecodeResult::kBadCrc);
     CHECK(with(15, 0x73) == DecodeResult::kBadCrc);
+
+    // The frame alone, with the padding of a transaction, and with one wrong bit in each padding byte.
+    for (size_t size = kMoveTo.size(); size <= kTransactionSize; ++size) {
+        CAPTURE(size);
+        std::vector<uint8_t> padded = kMoveTo;
+        padded.resize(size, 0x00);
+        CHECK(DecodeExact(padded) == DecodeResult::kOk);
+        if (size == kMoveTo.size()) continue;
+        padded.back() = 0x01;
+        CHECK(DecodeExact(padded) == DecodeResult::kBadPadding);
+        padded.back() = 0x80;
+        padded.resize(kTransactionSize, 0x00);
+        CHECK(DecodeExact(padded) == DecodeResult::kBadPadding);
+    }
 
     // One byte more than the protocol allows, in a buffer that holds it and with a CRC that fits.
     std::vector<uint8_t> too_long(65, 0x00);

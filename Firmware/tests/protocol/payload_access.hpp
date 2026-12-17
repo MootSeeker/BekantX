@@ -31,6 +31,7 @@ template <int N, typename T, typename Next> T Build(Next&& next) {
 // Calls fn(T{}, std::integral_constant<int, member count>) for every payload type.
 template <typename Fn> void ForEachPayload(Fn&& fn) {
     const auto one = [&fn](auto value, auto count) { fn(value, count); };
+    one(EventPayload{}, std::integral_constant<int, 1>{});
     one(PingPayload{}, std::integral_constant<int, 1>{});
     one(ProtocolInfo{}, std::integral_constant<int, 5>{});
     one(StatusSummary{}, std::integral_constant<int, 8>{});
@@ -58,7 +59,7 @@ template <typename Fn> void ForEachPayload(Fn&& fn) {
     one(MemoryRecallRequest{}, std::integral_constant<int, 2>{});
     one(MemoryRecallResponse{}, std::integral_constant<int, 2>{});
 }
-inline constexpr int kPayloadTypes = 26;
+inline constexpr int kPayloadTypes = 27;
 
 // A frame no decoder would produce, to see whether a failed call touched its output.
 inline Frame Sentinel() {
