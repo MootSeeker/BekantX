@@ -54,6 +54,7 @@ Hardware note: the board routes one optional line `FSPI_INT` (primary PB5, open-
 - the primary removes its frame from the queue only after a complete 64-byte transaction
 - an incomplete transaction is discarded without side effects and counted as a transport error
 - the secondary leaves at least `2 ms` between two transactions
+- a frame followed by padding bytes other than `0x00` is invalid and treated like a CRC error
 - a first received byte other than `0xA5` means "no frame", for example when the primary is off
 
 ## 3. Link Model
@@ -134,7 +135,7 @@ Every request except `POLL` shall use a non-zero sequence number.
 ### 5.2 Poll Frame
 
 - TYPE: `0x11`
-- CODE: `CMD_POLL`
+- CODE: `CMD_POLL` (`0x00`)
 - ARG: `0x00`
 - LEN: `0`
 
@@ -146,6 +147,7 @@ The secondary controller uses `POLL` to retrieve the next queued response or eve
 - CODE: status code
 - ARG: echoed command opcode for which this response was generated
 - SEQ: copied from the originating request
+- LEN: `0` for every error status (`0x10` and above)
 
 ### 5.4 Event Frame
 
@@ -257,19 +259,19 @@ Commands requiring a valid lease:
 | `0x01` | `STATUS_ACCEPTED` | Request accepted and execution started |
 | `0x02` | `STATUS_PENDING` | Request accepted but result not yet final |
 | `0x03` | `STATUS_IDLE` | No response or event pending |
-| `0x04` | `STATUS_REPLAYED` | Cached response replayed for duplicate request |
+| `0x04` | `STATUS_REPLAYED` | Reserved. A duplicate request is answered with the cached response unchanged |
 
 ### 9.2 Error Status Codes
 
 | Code | Name | Meaning |
 | --- | --- | --- |
-| `0x10` | `STATUS_INVALID_OPCODE` | Unknown command |
+| `0x10` | `STATUS_INVALID_OPCODE` | Opcode not defined in this document |
 | `0x11` | `STATUS_INVALID_LENGTH` | Payload length invalid |
 | `0x12` | `STATUS_INVALID_STATE` | Command not allowed in current state |
 | `0x13` | `STATUS_ACCESS_DENIED` | Command denied by policy or ownership rules |
 | `0x14` | `STATUS_BUSY` | Controller temporarily busy |
 | `0x15` | `STATUS_RANGE_ERROR` | Numeric value out of range |
-| `0x16` | `STATUS_UNSUPPORTED` | Command recognized but not implemented |
+| `0x16` | `STATUS_UNSUPPORTED` | Opcode defined, but not implemented on this controller |
 | `0x17` | `STATUS_SAFETY_REJECTED` | Command blocked for safety reasons |
 | `0x18` | `STATUS_FAULT_ACTIVE` | Active fault prevents execution |
 | `0x19` | `STATUS_LEASE_REQUIRED` | Command requires valid lease |
@@ -665,7 +667,8 @@ The primary controller shall:
 
 - breaking frame-layout changes require a protocol major-version change
 - new commands may be added without changing the frame layout
-- unsupported but well-formed commands shall return `STATUS_UNSUPPORTED`
+- defined but unimplemented commands return `STATUS_UNSUPPORTED`, undefined opcodes return `STATUS_INVALID_OPCODE`; both without side effects
+- the length of a request payload must match the opcode exactly, otherwise `STATUS_INVALID_LENGTH`
 - both controllers shall validate the reported protocol version during startup
 
 ## 18. Open Protocol Details

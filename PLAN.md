@@ -120,8 +120,8 @@ Alle Befehle laufen über ein Skript, das in Paket V entsteht. `CHECK` steht fü
 | A1 LIN-Master und Tischsimulator | A | V | in Arbeit |
 | A2 Bewegung und Sicherheit | A | A1 | offen |
 | A3 Bedienung: Tasten und Anzeige | A | A2 | offen |
-| B1 Protokoll-Codec | B | V | in Arbeit |
-| B2 Link-Server und Speicher | B | B1 | offen |
+| B1 Protokoll-Codec | B | V | **fertig** |
+| B2 Link-Server und Speicher | B | B1 | in Arbeit |
 | B3 STM32-Zielsystem | B | A3, B2 | offen |
 | C1 MQTT und Home Assistant | C | V | in Arbeit |
 | C2 Link zum STM32 | C | B1, C1 | offen |

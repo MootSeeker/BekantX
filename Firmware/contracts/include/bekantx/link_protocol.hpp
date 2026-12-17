@@ -126,6 +126,7 @@ struct Frame {
 
 // --- Payloads. Field order = wire order, all integers little-endian. ------------------------------
 
+struct EventPayload { uint16_t fault_code; };                             // every event
 struct PingPayload { uint32_t nonce; };                                   // request and response
 struct ProtocolInfo { uint8_t major; uint8_t minor; uint8_t max_frame_size; uint8_t caps0; uint8_t caps1; };  // + 2 reserved bytes on the wire
 struct StatusSummary {
@@ -172,6 +173,7 @@ struct MemoryRecallResponse { uint8_t slot_index; int32_t accepted_target_positi
 
 // Wire sizes in bytes (also the only accepted LEN values).
 template <typename T> inline constexpr uint8_t kWireSize = 0;
+template <> inline constexpr uint8_t kWireSize<EventPayload> = 2;
 template <> inline constexpr uint8_t kWireSize<PingPayload> = 4;
 template <> inline constexpr uint8_t kWireSize<ProtocolInfo> = 7;
 template <> inline constexpr uint8_t kWireSize<StatusSummary> = 16;
