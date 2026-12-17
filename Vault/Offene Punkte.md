@@ -156,7 +156,7 @@ DRC mit Parität auf dem Stand von `main`: 0 Fehler, 0 offen, 0 Parität, 3 Warn
 ## Firmware
 - [ ] ESP: SPI-Master-Transport + Protokoll, Lease (Paket C2)
 - [ ] ESP: Es gibt **keinen Weg zurück ins Portal**, wenn WLAN-Daten gespeichert sind (z. B. nach einem Routerwechsel); heute muss der Flash gelöscht werden. Entscheiden: Boot-Taste halten oder Tastenkombination über den STM32?
-- [ ] ESP: MQTT ohne TLS; Firmware-Update über das Netz braucht eine zweite App-Partition (heute `SINGLE_APP_LARGE`).
+- [ ] ESP: MQTT ohne TLS; Firmware-Update über das Netz braucht eine zweite App-Partition (heute `SINGLE_APP_LARGE`). Platz wäre da: Auf der Platine sitzen 4 MB Flash (W25Q32), die App braucht rund 1 MB.
 - [ ] STM32: komplette Firmware (siehe [[Firmware STM32]])
 - [ ] LIN-Captures am echten Tisch (Baudrate, Startup, Nodes 1/16/17)
 - [ ] Am Tisch prüfen (aus Paket A1, 2026-12-17): Ist Node 8 wirklich der linke Motor? Gelingt die Startsequenz, wenn nur der STM32 neu startet und der Tisch Strom behält? Was bewirken die Befehle `0xBF` und `0xFF` mechanisch? Antwortet ausser den zwei Motoren noch etwas auf den Scan? **Stoppt der Tisch von selbst, wenn die LIN-Befehle ausbleiben?**
