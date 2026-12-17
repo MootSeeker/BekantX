@@ -131,6 +131,15 @@ TEST_CASE("every decode result") {
     CHECK(with(14, 0x56) == DecodeResult::kBadCrc);
     CHECK(with(15, 0x73) == DecodeResult::kBadCrc);
 
+    // One byte more than the protocol allows, in a buffer that holds it and with a CRC that fits.
+    std::vector<uint8_t> too_long(65, 0x00);
+    std::copy(kMoveTo.begin(), kMoveTo.begin() + 7, too_long.begin());
+    too_long[7] = 55;
+    const uint16_t crc = Crc16(too_long.data(), 63);
+    too_long[63] = static_cast<uint8_t>(crc & 0xFF);
+    too_long[64] = static_cast<uint8_t>(crc >> 8);
+    CHECK(DecodeExact(too_long) == DecodeResult::kBadLength);
+
     // Only the five documented types, also when the CRC fits.
     for (int type = 0; type <= 255; ++type) {
         CAPTURE(type);
