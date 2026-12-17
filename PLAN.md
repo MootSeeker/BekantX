@@ -116,7 +116,7 @@ Alle Befehle laufen über ein Skript, das in Paket V entsteht. `CHECK` steht fü
 
 | Paket | Wer | Braucht | Status |
 | --- | --- | --- | --- |
-| V Vorbereitung und Schnittstellen | Lead | Freigabe | **fertig**, mit Ausnahme (siehe V) |
+| V Vorbereitung und Schnittstellen | Lead | Freigabe | **fertig** |
 | A1 LIN-Master und Tischsimulator | A | V | **fertig** |
 | A2 Bewegung und Sicherheit | A | A1 | in Arbeit |
 | A3 Bedienung: Tasten und Anzeige | A | A2 | offen |
@@ -135,7 +135,7 @@ Werkzeuge installieren, Schnittstellen aus Abschnitt 6 anlegen, Build-Gerüst un
 in `Spec.md` und Vault eintragen. `Spec.md`, `PLAN.md` und die Vault-Notizen committen.
 
 - [x] `CHECK host` baut das Gerüst und läuft mit einem Beispieltest grün
-- [ ] `CHECK esp` baut den heutigen Stand der ESP-Firmware für den ESP32-C3 (Ausgangslage). **Nicht erfüllt:** Der Stand von `main` baut mit ESP-IDF 6 nicht, `esp_deep_sleep_enable_gpio_wakeup` gibt es dort nicht mehr. Behebung in C1
+- [x] `CHECK esp` baut die ESP-Firmware für den ESP32-C3. Der Stand von `main` baute mit ESP-IDF 6 nicht, seit C1 baut sie ohne Warnungen aus unserem Code
 - [x] `CHECK lint` läuft über alle Schnittstellen ohne Befund
 - [x] Alle Opcodes, Status- und Eventcodes der Protokoll-Spec stehen in `link_protocol.hpp` (20, 19 und 8, per Skript verglichen)
 
