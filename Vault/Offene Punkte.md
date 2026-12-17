@@ -157,6 +157,7 @@ DRC mit Parität auf dem Stand von `main`: 0 Fehler, 0 offen, 0 Parität, 3 Warn
 - [ ] ESP: SPI-Slave-Transport + Protokoll, Lease-/Safety-Filter, Deep Sleep
 - [ ] STM32: komplette Firmware (siehe [[Firmware STM32]])
 - [ ] LIN-Captures am echten Tisch (Baudrate, Startup, Nodes 1/16/17)
+- [ ] Am Tisch prüfen (aus Paket A1, 2026-12-17): Ist Node 8 wirklich der linke Motor? Gelingt die Startsequenz, wenn nur der STM32 neu startet und der Tisch Strom behält? Was bewirken die Befehle `0xBF` und `0xFF` mechanisch? Antwortet ausser den zwei Motoren noch etwas auf den Scan? **Stoppt der Tisch von selbst, wenn die LIN-Befehle ausbleiben?**
 - [ ] Kollisions-Schwellen, Positionsmodell (Rohwerte → 0.1 mm)
 - [ ] OTA/Update-Pfad beider Controller
 - [ ] MQTT: Auth/TLS-Konzept (NFR-008)
