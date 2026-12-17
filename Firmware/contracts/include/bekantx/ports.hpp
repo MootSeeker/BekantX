@@ -18,7 +18,9 @@ class ILinPort {
 public:
     virtual ~ILinPort() = default;
     // Sends break, sync 0x55 and then `data` (protected identifier, optional data bytes, checksum).
-    // Discards bytes received earlier. Returns false if a transmission is still running.
+    // Discards bytes received earlier. Returns false only while a transmission is still running. A
+    // shorted or dead bus must not block: the transmission ends and TakeBusError() reports it, so the
+    // desk controller can show a fault instead of running into the watchdog.
     virtual bool Send(const uint8_t* data, size_t len) = 0;
     // Returns and removes the bytes a slave has sent since the last Send(). The port strips the echo
     // of our own transmission (the transceiver reads the bus back).

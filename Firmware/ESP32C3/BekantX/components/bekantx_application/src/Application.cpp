@@ -19,8 +19,6 @@ extern "C" {
 namespace {
 constexpr const char *TAG = "bkx_app";
 
-constexpr int      LED_GPIO            = 10;
-constexpr uint16_t LED_COUNT           = 8;
 constexpr uint32_t LED_RMT_RESOLUTION  = 10000000;  /* 10 MHz */
 constexpr uint32_t LED_TICK_INTERVAL   = 16;         /* ~60 Hz */
 }
@@ -41,8 +39,8 @@ void BekantXApplication::Run()
     /* Initialize LED subsystem */
     static drivers::LedDriver led;
     LedTransportConfig led_cfg = {
-        .gpio_num         = LED_GPIO,
-        .num_leds         = LED_COUNT,
+        .gpio_num         = CONFIG_BEKANTX_LED_GPIO,
+        .num_leds         = CONFIG_BEKANTX_LED_COUNT,
         .rmt_resolution_hz = LED_RMT_RESOLUTION,
     };
     esp_err_t ret = led.Init(led_cfg);
@@ -55,16 +53,19 @@ void BekantXApplication::Run()
 
     status.SetStatus(DeviceStatus::kBooting);
 
-    /* Initialise and start the Wi-Fi manager — spawns its own FreeRTOS task */
+    /* Initialise the Wi-Fi manager, which also sets up NVS and the event loop */
     static mqtt::MqttCredentialStore mqtt_cred_store;
     static WifiManager wifi;
     wifi.Init(status, &mqtt_cred_store);
-    wifi.Start();
 
-    /* Initialise and start the MQTT service — connects when Wi-Fi is up */
+    /* The MQTT service connects when Wi-Fi is up. It starts first, so it cannot miss that event.
+     * Until the link to the STM32 calls OnDeskReport(), the desk stays "offline" and commands are
+     * discarded. */
     static mqtt::MqttService mqtt;
     mqtt.Init(mqtt_cred_store);
     mqtt.Start();
+
+    wifi.Start();
 
     /* LED animation loop — runs in the main task context */
     while (true) {

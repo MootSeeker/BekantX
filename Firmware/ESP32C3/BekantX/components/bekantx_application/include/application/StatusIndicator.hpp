@@ -34,7 +34,6 @@ namespace application
         kWifiPortal,  /* SoftAP provisioning portal active — awaiting credentials */
         kError,
         kOta,
-        kSleep,
         kNone = 0xFF,  /* Sentinel — unset default, never passed to _apply_pattern */
     };
 

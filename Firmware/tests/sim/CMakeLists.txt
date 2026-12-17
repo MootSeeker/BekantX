@@ -1,0 +1,3 @@
+add_library(bekantx_desk_sim STATIC src/simulated_desk.cpp)
+target_include_directories(bekantx_desk_sim PUBLIC include)
+target_link_libraries(bekantx_desk_sim PUBLIC bekantx_contracts bekantx_lin)

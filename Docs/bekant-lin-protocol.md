@@ -77,6 +77,7 @@ Two checksum variants are used:
 
 - classic checksum: sum over data bytes only, inverted at the end
 - enhanced checksum: sum over PID and data bytes, inverted at the end
+- both sums use end-around carry: whenever the sum exceeds `0xFF`, `255` is subtracted
 
 Observed rule in the reverse-engineered implementations:
 
@@ -259,6 +260,8 @@ Known registers:
 | `0x0B` | lower limit low byte | high |
 | `0x0C` | upper limit high byte | high |
 | `0x0D` | upper limit low byte | high |
+
+The answer to a register read is `[register] [value] ...` (8 data bytes, from the `lyft_mk2` source): the first byte repeats the register, the second carries its value.
 
 During startup, the controller reads these registers in order and reconstructs the usable range for each discovered motor.
 

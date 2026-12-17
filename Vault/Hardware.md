@@ -68,7 +68,7 @@ CubeMX `Firmware/ST/Bekanntx/Bekanntx.ioc`: **STM32G0B1KBUx**, alle 32 Pins sind
 Hinweise für die Firmware (nicht verifiziert): PA8/PA9/PA10 liegen im UCPD-Umfeld des G0 (Dead-Battery-Pull-downs über `SYSCFG` abschalten); PC14/PC15 sind schwache Pins, deshalb nur Tasteneingänge. `FSPI_INT` hängt am ESP-Strapping-Pin GPIO9 (Pull-up R6): der STM32 darf die Leitung während eines ESP-Resets nicht tief ziehen. Die SPI2- und GPIO-Einträge im `.ioc` sind von Hand ergänzt und noch nicht in CubeMX geöffnet worden.
 
 ## ESP32-C3 (Secondary)
-Dev auf ESP32-S2-Saola (Datenblätter in `Docs/`), Zielhardware ESP32-C3. Wake-GPIO per Kconfig = GPIO 9, WS2812 als Status-LED.
+Dev auf ESP32-S2-Saola (Datenblätter in `Docs/`), Zielhardware ESP32-C3. kein Deep Sleep (GPIO 9 kann den C3 nicht wecken), WS2812 als Status-LED.
 
 ## Gehäuse
 **Rev. 3 (2026-11-14, Branch `cad/enclosure-single-pcb`):** parametrisch in build123d, Quelle `CAD/src/bekantx_enclosure.py` (alle Masse im Block `Params`). Exporte: `CAD/BekantX_Case_r3`, `BekantX_Lid_r3`, `BekantX_Keypad_r3` (je STEP + STL). Rev. 3 ersetzt Rev. 2 und ist die Stil-Referenz. Die alten `BekantX_Case.stl` / `BekantX_Lid.stl` sind seit 2026-11-19 nur noch im Git-Tag `archive/pre-cleanup`.

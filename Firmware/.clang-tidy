@@ -12,4 +12,4 @@ Checks: >
   performance-*,
   -performance-enum-size
 WarningsAsErrors: '*'
-HeaderFilterRegex: 'Firmware/(contracts|common|ST/core)/'
+HeaderFilterRegex: 'Firmware/(contracts|common|ST/core|ESP32C3/BekantX/components/bekantx_(mqtt|link))/'

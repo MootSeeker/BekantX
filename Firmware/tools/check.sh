@@ -37,7 +37,11 @@ lint() {
     if [ ${#dirs[@]} -gt 0 ]; then
         while IFS= read -r f; do files+=("$f"); done < <(find "${dirs[@]}" -name '*.cpp' | sort)
     fi
-    while IFS= read -r f; do files+=("$f"); done < <(find "$FW/ESP32C3/BekantX/components/bekantx_link" -path '*core*' -name '*.cpp' 2>/dev/null | sort)
+    # Of the ESP firmware only what also compiles on the PC. bekantx_link keeps that part in src/core.
+    for f in "$FW"/ESP32C3/BekantX/components/bekantx_mqtt/src/Mqtt{CommandHandler,StatePublisher,Discovery}.cpp \
+             "$FW"/ESP32C3/BekantX/components/bekantx_link/src/core/*.cpp; do
+        [ -f "$f" ] && files+=("$f")
+    done
     echo "clang-tidy: ${#files[@]} files"
     clang-tidy -p "$BUILD/host" --quiet --extra-arg=-Wno-unknown-warning-option "${files[@]}"
     local cpp=("$FW/contracts")
