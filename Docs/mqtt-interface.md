@@ -33,10 +33,13 @@ ESP32-C3 publishes `offline`. It never publishes a state that the STM32 has not 
 | `clear_faults` | - | acknowledges and clears recorded faults |
 
 Invalid JSON, unknown actions, missing or out-of-range fields, non-integer numbers and messages longer than 255 bytes
-are rejected without any effect. A message that arrives in several fragments is rejected as a whole. Motion commands
-received while the link to the STM32 is down are discarded, not queued.
+are rejected without any effect. A message that arrives in several fragments is rejected as a whole. Commands other than
+`stop` received while the link to the STM32 is down are discarded, not queued. A command that could not be forwarded within one second is dropped as
+well, `stop` excepted. An identical command within 500 ms counts as a repetition.
 
-If Wi-Fi or MQTT is lost during a remote motion, the ESP32-C3 sends `STOP` to the STM32 and releases the lease.
+If Wi-Fi or MQTT is lost during a remote motion, the ESP32-C3 sends `STOP` to the STM32 and releases the lease. A broker
+that goes silent without closing the connection is only noticed through the MQTT keepalive (10 s by default); until then the
+motion continues to its target or the limit.
 
 ## 3. State
 
@@ -46,7 +49,7 @@ If Wi-Fi or MQTT is lost during a remote motion, the ESP32-C3 sends `STOP` to th
 
 | Field | Values |
 | --- | --- |
-| `state` | `idle`, `moving_up`, `moving_down`, `calibrating`, `error` |
+| `state` | `idle`, `moving_up`, `moving_down`, `calibrating`, `error`. Braking and the start-up of the STM32 count as `idle` |
 | `height_cm` | height above the floor with one decimal, `null` if the position is not valid |
 | `position_pct` | 0 to 100, `null` if the position is not valid |
 | `preset` | 1 to 4 if the desk stands within the tolerance of a memory position, otherwise 0 |
@@ -54,7 +57,8 @@ If Wi-Fi or MQTT is lost during a remote motion, the ESP32-C3 sends `STOP` to th
 | `fault` | `none`, `obstruction`, `motor_error`, `drift`, `lin_lost`, `startup_failed`, `storage_invalid`, `position_invalid`, `internal`; the lowest active bit wins, then the lowest recorded one |
 | `presets` | which memory positions are in use |
 
-The state is published on every change, at most every 500 ms during a motion and at least every 60 s.
+The state is published on every change and at least every 60 s. Changes of the position alone are published at most every
+500 ms; start, end and faults at once.
 
 ## 4. Home Assistant Discovery
 

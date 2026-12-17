@@ -1,7 +1,7 @@
 # Offene Punkte
 
 ## Inkonsistenzen in den Docs
-- [ ] SPI: `inter-controller-protocol.md` (kein IRQ, Frame `0xA5…`) vs. `APPLICATION_PLAN.md` (IRQ-GPIO, anderer Header). Eine kanonische Quelle festlegen → Spec gewinnt, Plan anpassen? Oder IRQ nachrüsten (Sleep-Wake braucht ohnehin Wake-Pin).
+- [x] SPI: `inter-controller-protocol.md` gilt (ESP = Master, kein IRQ), siehe [[Entscheidungen]] (2026-12-17). `APPLICATION_PLAN.md` wird mit Paket C2 angepasst.
 - [ ] `architecture.md` nennt HA-Modell (MQTT/native/custom) als offen, Code nutzt MQTT.
 - [x] Firmware-`README.md` ersetzt (2026-11-19), war das FTM-Beispiel.
 - [ ] Ordnername `Bekanntx` (doppeltes n) in `Firmware/ST/`.
@@ -23,7 +23,7 @@ Erledigt: HMI integriert, eine Rail `+3V3`, LPUART gekreuzt, CS_N-Pull-up, `FSPI
 - [ ] **OLED-Stecker**: gezeichnet ist Hirose FH12-16S-0.5SH(55) (0.5 mm, Kontakte unten) mit KiCad-Footprint. Der EastRising-Stecker ER-CON16HB-1 hat ein eigenes Landmuster. Pin-1-Seite und Lage des FPC (Kontakte unten) im Layout prüfen, sonst ist die Belegung gespiegelt.
 - [ ] IREF-Widerstand R44 = 309k nach Referenzschaltung ("about 310k"); Helligkeit/Strom am Prototyp einstellen (auch per Kommando 82h intern wählbar).
 - [ ] `.ioc` in CubeMX öffnen und die von Hand geänderten Einträge prüfen: SPI2 (TX-only Master), GPIO-Labels, SPI1 als **Slave** mit Hardware-NSS.
-- [ ] **ESP-Firmware anpassen**: `LED_GPIO` steht in `Application.cpp` fest auf 10; auf der Platine ist GPIO10 = `FSPI_NCS`, die LED hängt an **GPIO8** (`LED_DIN`). Pin als Kconfig-Option führen.
+- [x] **ESP-Firmware angepasst** (Branch `feature/firmware-v1`, noch nicht auf `main`): LED-Pin und -Anzahl sind Kconfig-Optionen, Standard GPIO8 und 1 LED.
 - [ ] **ASSUMPTION Tisch-Schnittstelle**: J10 (3-Pin-Stiftleiste VDESK/GND/LIN, kein MPN), Eingangsspannung, LIN-Pegel und `VSUP` = +12 V sind nicht am Tisch gemessen. Die Schutzbeschaltung ist für bis 33 V Dauerspannung ausgelegt (TVS SMBJ33CA).
 - [ ] PESD1LIN (D7): Ausrichtung (Pin 2 an LIN) aus der Pin-Tabelle abgeleitet, das Applikationsbild im Datenblatt konnte nicht abgerufen werden.
 - [ ] Status-LED SK6812MINI (D1) läuft an 3.3 V, das Datenblatt nennt je nach Ausgabe 3.5 bzw. 3.7 V als Minimum (Review: 3.5–5.5 V, VIH 3.4 V). Am Prototyp prüfen oder Typ mit 3.3-V-Freigabe wählen.
@@ -37,7 +37,7 @@ Erledigt: HMI integriert, eine Rail `+3V3`, LPUART gekreuzt, CS_N-Pull-up, `FSPI
   - [x] Behoben mit R45 (10k an +3V3); Firmware muss PB6 beim Init hoch setzen. Befund: `LIN_TX` ohne Pull-up: TLIN1027 hat keinen Dominant-Timeout, TXD hat internen Pull-down. Im Reset des STM32 bleibt der Bus dominant. Pull-up ca. 10k an +3V3, PB6 beim Init hoch (bestand schon auf main, sicherheitsrelevant).
   - [ ] SK6812MINI an 3.3 V ausserhalb der Spezifikation (siehe oben).
   - [x] Behoben (`.ioc`: PB5 Open-Drain, Startpegel high; in CubeMX noch nicht geöffnet). Befund: PB5 (`FSPI_INT`) war Push-Pull/low. GPIO9 low beim ESP-Reset = Download-Modus, und SW9 wirkt gegen Push-Pull-high nicht. Auf Open-Drain oder hochohmig stellen.
-  - [ ] Firmware: `LED_GPIO` = 10 in `Application.cpp` (eigener Firmware-PR). Erledigt: Hardware-Hinweis zu `FSPI_INT` in `Docs/inter-controller-protocol.md`.
+  - [x] Firmware: `LED_GPIO` korrigiert (siehe oben). Hardware-Hinweis zu `FSPI_INT` steht in `Docs/inter-controller-protocol.md`.
   - [x] Behoben: Netze heissen jetzt `FSPI_MISO` (PA6 ↔ GPIO2/FSPIQ) und `FSPI_MOSI` (PA7 ↔ GPIO7/FSPID) und sind entsprechend verdrahtet. Befund: ESP-IOMUX: `FSPI_DI` (STM MISO) liegt auf GPIO7 (Default MOSI), `FSPI_DO` auf GPIO2 (Default MISO). Geht nur über die GPIO-Matrix; in Kconfig/Protokoll dokumentieren, Netze umbenennen (schon auf main so).
   - [x] U9: C49 (100 nF 100 V) an VIN ergänzt; L4/L20 SRN6045TA-220M: Isat 3.3 A, Irms 2.3 A (Distributor-Angabe) gegen max. 1.95 A Stromgrenze.
   - [ ] USB-only: +12 V regelt nicht, J10 dann nicht an den Tisch; C40 (100 µF) über dem USB-Einschaltstrom-Limit.
@@ -154,7 +154,9 @@ DRC mit Parität auf dem Stand von `main`: 0 Fehler, 0 offen, 0 Parität, 3 Warn
 - [ ] `Spec.md`: Kriterien 7–9 und die Reihenfolge der Meilensteine M1–M5 sind ein Vorschlag, vom Nutzer zu bestätigen. Die Toleranz für Memory-Positionen (VC-003) ist nirgends festgelegt.
 
 ## Firmware
-- [ ] ESP: SPI-Slave-Transport + Protokoll, Lease-/Safety-Filter, Deep Sleep
+- [ ] ESP: SPI-Master-Transport + Protokoll, Lease (Paket C2)
+- [ ] ESP: Es gibt **keinen Weg zurück ins Portal**, wenn WLAN-Daten gespeichert sind (z. B. nach einem Routerwechsel); heute muss der Flash gelöscht werden. Entscheiden: Boot-Taste halten oder Tastenkombination über den STM32?
+- [ ] ESP: MQTT ohne TLS; Firmware-Update über das Netz braucht eine zweite App-Partition (heute `SINGLE_APP_LARGE`).
 - [ ] STM32: komplette Firmware (siehe [[Firmware STM32]])
 - [ ] LIN-Captures am echten Tisch (Baudrate, Startup, Nodes 1/16/17)
 - [ ] Am Tisch prüfen (aus Paket A1, 2026-12-17): Ist Node 8 wirklich der linke Motor? Gelingt die Startsequenz, wenn nur der STM32 neu startet und der Tisch Strom behält? Was bewirken die Befehle `0xBF` und `0xFF` mechanisch? Antwortet ausser den zwei Motoren noch etwas auf den Scan? **Stoppt der Tisch von selbst, wenn die LIN-Befehle ausbleiben?**

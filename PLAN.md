@@ -123,8 +123,8 @@ Alle Befehle laufen über ein Skript, das in Paket V entsteht. `CHECK` steht fü
 | B1 Protokoll-Codec | B | V | **fertig** |
 | B2 Link-Server und Speicher | B | B1 | in Arbeit |
 | B3 STM32-Zielsystem | B | A3, B2 | offen |
-| C1 MQTT und Home Assistant | C | V | in Arbeit |
-| C2 Link zum STM32 | C | B1, C1 | offen |
+| C1 MQTT und Home Assistant | C | V | **fertig** |
+| C2 Link zum STM32 | C | B1, C1 | in Arbeit |
 | C3 Tests über beide Controller | C | A2, B2, C2 | offen |
 | R Review und Gesamtprüfung | Reviewer, Lead | B3, C3 | offen |
 | D Doku und Vault | Lead | R | offen |
@@ -144,9 +144,9 @@ in `Spec.md` und Vault eintragen. `Spec.md`, `PLAN.md` und die Vault-Notizen com
 Prüfsummen, Kennungen, Startsequenz und zyklischer Ablauf nach `Docs/bekant-lin-protocol.md`. Dazu ein simulierter
 Tisch mit zwei Motoren, Limits und einschaltbaren Störungen.
 
-- [ ] `CHECK host lin` ist grün
-- [ ] Referenzwert: Knoten `0x3D` ergibt die Kennung `0x7D`
-- [ ] Tests für falsche Prüfsumme, fehlende Antwort, keinen gefundenen Knoten und unbekannten Motorzustand
+- [x] `CHECK host lin` ist grün
+- [x] Referenzwert: Knoten `0x3D` ergibt die Kennung `0x7D`
+- [x] Tests für falsche Prüfsumme, fehlende Antwort, keinen gefundenen Knoten und unbekannten Motorzustand
 
 ### A2: Bewegung und Sicherheit
 
@@ -172,10 +172,10 @@ für das Display CH1115 mit um 180° gedrehtem Bild.
 
 Kodieren, Dekodieren und CRC. Beide Firmwares verwenden denselben Code.
 
-- [ ] `CHECK host protocol` ist grün
-- [ ] CRC-Referenzwert: `123456789` ergibt `0x29B1`
-- [ ] Kodieren und Dekodieren jedes Befehls ergibt wieder den Ausgangswert
-- [ ] 100 000 zufällige und verfälschte Frames: kein Absturz, kein Speicherfehler (ASan/UBSan)
+- [x] `CHECK host protocol` ist grün
+- [x] CRC-Referenzwert: `123456789` ergibt `0x29B1`
+- [x] Kodieren und Dekodieren jedes Befehls ergibt wieder den Ausgangswert
+- [x] 100 000 zufällige und verfälschte Frames: kein Absturz, kein Speicherfehler (ASan/UBSan)
 
 ### B2: Link-Server und Speicher
 
@@ -201,10 +201,10 @@ Start, Takt, Treiber (LIN, SPI-Slave, EEPROM, Display, Tasten, RGB-LED), Watchdo
 
 Befunde aus Abschnitt 3 beheben, Memory-Tasten und Fehlerstatus ergänzen, Schlafverhalten klären.
 
-- [ ] `CHECK host secondary` und `CHECK esp` sind grün
-- [ ] Ein Stopp kommt auch bei voller Warteschlange und als Wiederholung an
-- [ ] Gespeicherte, ungültige und zu lange Nachrichten lösen nichts aus
-- [ ] Die Discovery-Daten enthalten Cover, vier Memory-Tasten, Höhe und Fehlerstatus
+- [x] `CHECK host secondary` und `CHECK esp` sind grün
+- [x] Ein Stopp kommt auch bei voller Warteschlange und als Wiederholung an
+- [x] Gespeicherte, ungültige und zu lange Nachrichten lösen nichts aus
+- [x] Die Discovery-Daten enthalten Cover, vier Memory-Tasten, Höhe und Fehlerstatus
 
 ### C2: Link zum STM32
 
@@ -290,3 +290,4 @@ Die Hersteller-Pakete liegen ausserhalb des Repos. Die Versionen stehen im Prüf
 | 2026-12-17 | Plan erstellt |
 | 2026-12-17 | Plan vom Nutzer freigegeben, Phase 2 begonnen |
 | 2026-12-17 | Paket V fertig: Werkzeuge in WSL, Schnittstellen, Build-Gerüst, Protokoll-Spec ergänzt, `Docs/mqtt-interface.md` neu. Die LYFT-Quellen liefern 5-ms-Raster, 100 ms Zyklus, rund 100 Schritte pro Zentimeter (nicht selbst gemessen) |
+| 2026-12-17 | B1, A1 und C1 zusammengeführt. B1 fand eine Lücke: Ein gekipptes Bit im Längenfeld kann die CRC-Prüfung überstehen, deshalb müssen Füllbytes jetzt null sein. C1 fand, dass Home Assistant mit der alten Discovery keine gültigen Cover-Befehle gesendet hätte |
