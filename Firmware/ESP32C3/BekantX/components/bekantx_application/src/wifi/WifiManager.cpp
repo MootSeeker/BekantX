@@ -9,7 +9,6 @@ extern "C" {
 #include "esp_log.h"
 #include "esp_wifi.h"
 #include "esp_event.h"
-#include "esp_sleep.h"
 #include "nvs_flash.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -19,9 +18,14 @@ extern "C" {
 
 namespace {
 constexpr const char *TAG = "bkx_wifi";
+constexpr UBaseType_t EVENT_QUEUE_DEPTH = 8;
 
-/* Exponential backoff table (ms) indexed by attempt index 0-4 */
-constexpr uint32_t BACKOFF_MS[5] = { 1000, 2000, 4000, 8000, 16000 };
+void _post(QueueHandle_t queue, const wifi_mgr_event_t& evt)
+{
+    if (xQueueSend(queue, &evt, 0) != pdTRUE) {
+        ESP_LOGE(TAG, "Event queue full, event %d lost", static_cast<int>(evt.type));
+    }
+}
 }
 
 namespace application {
@@ -38,10 +42,10 @@ void WifiManager::_wifi_event_handler(void *arg, esp_event_base_t /*base*/,
 
     if (id == WIFI_EVENT_STA_START) {
         evt.type = WIFI_MGR_EVT_STA_STARTED;
-        xQueueSend(self->event_queue_, &evt, 0);
+        _post(self->event_queue_, evt);
     } else if (id == WIFI_EVENT_STA_DISCONNECTED) {
         evt.type = WIFI_MGR_EVT_DISCONNECTED;
-        xQueueSend(self->event_queue_, &evt, 0);
+        _post(self->event_queue_, evt);
     }
 }
 
@@ -51,7 +55,7 @@ void WifiManager::_ip_event_handler(void *arg, esp_event_base_t /*base*/,
     WifiManager *self = static_cast<WifiManager *>(arg);
     wifi_mgr_event_t evt = {};
     evt.type = WIFI_MGR_EVT_GOT_IP;
-    xQueueSend(self->event_queue_, &evt, 0);
+    _post(self->event_queue_, evt);
 }
 
 /* ------------------------------------------------------------------ */
@@ -63,7 +67,7 @@ void WifiManager::Init(StatusIndicator& status,
 {
     status_     = &status;
     mqtt_store_ = mqtt_store;
-    event_queue_ = xQueueCreate(4, sizeof(wifi_mgr_event_t));
+    event_queue_ = xQueueCreate(EVENT_QUEUE_DEPTH, sizeof(wifi_mgr_event_t));
 
     /* NVS — erase on corruption (first boot or partition mismatch) */
     esp_err_t err = nvs_flash_init();
@@ -126,29 +130,26 @@ void WifiManager::_run_task()
     WifiCredentials creds = {};
 
     if (!force_portal_ && store_.Load(creds)) {
-        creds_loaded_ = true;
-        _enter_connecting(creds);
+        _enter_connecting(creds, true);
     } else {
-        creds_loaded_ = false;
         force_portal_ = false;
         _enter_portal();
     }
 
     wifi_mgr_event_t evt = {};
     while (true) {
-        /* Use a finite timeout while connecting so we can detect hangs */
-        TickType_t wait = (state_ == State::kConnecting)
-            ? pdMS_TO_TICKS(CONFIG_WIFI_MGR_CONNECT_TIMEOUT_MS)
-            : portMAX_DELAY;
+        const TickType_t wait = (state_ == State::kConnecting) ? _phase_remaining() : portMAX_DELAY;
 
-        if (xQueueReceive(event_queue_, &evt, wait) == pdFALSE) {
-            /* Timeout while connecting counts as a failed attempt */
-            if (state_ == State::kConnecting) {
-                ESP_LOGW(TAG, "Connect timeout (attempt %d)", connect_attempts_ + 1);
-                _on_connect_failure();
-            }
-        } else {
+        if (xQueueReceive(event_queue_, &evt, wait) == pdTRUE) {
             _dispatch_event(evt);
+        } else if (state_ == State::kConnecting && _phase_remaining() == 0) {
+            if (attempt_running_) {
+                ESP_LOGW(TAG, "Connect timeout");
+                esp_wifi_disconnect();  /* its event arrives during the backoff and is ignored there */
+                _on_connect_failure();
+            } else {
+                _start_attempt();
+            }
         }
     }
 }
@@ -162,19 +163,17 @@ void WifiManager::_dispatch_event(const wifi_mgr_event_t& evt)
     switch (state_) {
 
     case State::kConnecting:
-        if (evt.type == WIFI_MGR_EVT_STA_STARTED) {
+        if (evt.type == WIFI_MGR_EVT_GOT_IP) {
+            _on_connected();
+
+        } else if (evt.type == WIFI_MGR_EVT_STA_STARTED && attempt_running_) {
             /* Fresh wifi_start — now safe to connect */
             ESP_LOGI(TAG, "STA started, connecting to '%s'", current_creds_.ssid);
-            esp_wifi_connect();
+            if (esp_wifi_connect() != ESP_OK) {
+                _on_connect_failure();
+            }
 
-        } else if (evt.type == WIFI_MGR_EVT_GOT_IP) {
-            ESP_LOGI(TAG, "Connected to '%s'", current_creds_.ssid);
-            connect_attempts_ = 0;
-            state_ = State::kConnected;
-            public_state_.store(WifiState::kConnected);
-            if (status_) { status_->SetStatus(DeviceStatus::kConnected); }
-
-        } else if (evt.type == WIFI_MGR_EVT_DISCONNECTED) {
+        } else if (evt.type == WIFI_MGR_EVT_DISCONNECTED && attempt_running_) {
             _on_connect_failure();
         }
         break;
@@ -182,12 +181,11 @@ void WifiManager::_dispatch_event(const wifi_mgr_event_t& evt)
     case State::kConnected:
         if (evt.type == WIFI_MGR_EVT_DISCONNECTED) {
             ESP_LOGW(TAG, "Disconnected, reconnecting");
-            connect_attempts_ = 0;
             state_ = State::kConnecting;
             public_state_.store(WifiState::kConnecting);
             if (status_) { status_->SetStatus(DeviceStatus::kConnecting); }
-            /* WiFi is already started in STA mode — reconnect directly */
-            esp_wifi_connect();
+            retry_.Reset(creds_proven_);
+            _start_attempt();
         }
         break;
 
@@ -196,8 +194,6 @@ void WifiManager::_dispatch_event(const wifi_mgr_event_t& evt)
             WifiCredentials new_creds = {};
             snprintf(new_creds.ssid,     sizeof(new_creds.ssid),     "%s", evt.ssid);
             snprintf(new_creds.password, sizeof(new_creds.password), "%s", evt.password);
-
-            store_.Save(new_creds);
 
             /* Save MQTT credentials if provided */
             if (mqtt_store_ && evt.mqtt_uri[0] != '\0') {
@@ -208,9 +204,10 @@ void WifiManager::_dispatch_event(const wifi_mgr_event_t& evt)
                 mqtt_store_->Save(mqtt_creds);
             }
 
-            creds_loaded_ = true;
             _stop_portal();
-            _enter_connecting(new_creds);
+            /* Stored only once they have worked. Otherwise a typo would be retried forever, with no way
+             * back to the portal. */
+            _enter_connecting(new_creds, false);
         }
         /* All other events ignored while in portal mode */
         break;
@@ -224,9 +221,10 @@ void WifiManager::_dispatch_event(const wifi_mgr_event_t& evt)
 /*  State transitions                                                   */
 /* ------------------------------------------------------------------ */
 
-void WifiManager::_enter_connecting(const WifiCredentials& creds)
+void WifiManager::_enter_connecting(const WifiCredentials& creds, bool proven)
 {
     memcpy(&current_creds_, &creds, sizeof(WifiCredentials));
+    creds_proven_ = proven;
     state_ = State::kConnecting;
     public_state_.store(WifiState::kConnecting);
     if (status_) { status_->SetStatus(DeviceStatus::kConnecting); }
@@ -236,7 +234,23 @@ void WifiManager::_enter_connecting(const WifiCredentials& creds)
         esp_wifi_stop();
         wifi_started_ = false;
     }
+    retry_.Reset(proven);
+    _start_attempt();
+}
 
+void WifiManager::_start_attempt()
+{
+    _begin_phase(true, CONFIG_WIFI_MGR_CONNECT_TIMEOUT_MS);
+    /* After a start, WIFI_EVENT_STA_START → _dispatch_event → esp_wifi_connect() */
+    const esp_err_t err = wifi_started_ ? esp_wifi_connect() : _start_station();
+    if (err != ESP_OK) {
+        ESP_LOGE(TAG, "Starting the connection failed: %s", esp_err_to_name(err));
+        _on_connect_failure();
+    }
+}
+
+esp_err_t WifiManager::_start_station()
+{
     wifi_config_t sta_cfg = {};
     /*
      * wifi_sta_config_t fields are fixed-size uint8_t arrays (32 / 64 bytes).
@@ -244,15 +258,41 @@ void WifiManager::_enter_connecting(const WifiCredentials& creds)
      * remainder with zeros which is the expected format.
      */
     strncpy(reinterpret_cast<char *>(sta_cfg.sta.ssid),
-            creds.ssid, sizeof(sta_cfg.sta.ssid));
+            current_creds_.ssid, sizeof(sta_cfg.sta.ssid));
     strncpy(reinterpret_cast<char *>(sta_cfg.sta.password),
-            creds.password, sizeof(sta_cfg.sta.password));
+            current_creds_.password, sizeof(sta_cfg.sta.password));
 
-    ESP_ERROR_CHECK(esp_wifi_set_mode(WIFI_MODE_STA));
-    ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_STA, &sta_cfg));
-    ESP_ERROR_CHECK(esp_wifi_start());
-    wifi_started_ = true;
-    /* WIFI_EVENT_STA_START → _dispatch_event → esp_wifi_connect() */
+    esp_err_t err = esp_wifi_set_mode(WIFI_MODE_STA);
+    if (err == ESP_OK) { err = esp_wifi_set_config(WIFI_IF_STA, &sta_cfg); }
+    if (err == ESP_OK) { err = esp_wifi_start(); }
+    wifi_started_ = (err == ESP_OK);
+    return err;
+}
+
+void WifiManager::_on_connected()
+{
+    ESP_LOGI(TAG, "Connected to '%s'", current_creds_.ssid);
+    if (!creds_proven_) {
+        store_.Save(current_creds_);
+        creds_proven_ = true;
+    }
+    attempt_running_ = false;
+    state_ = State::kConnected;
+    public_state_.store(WifiState::kConnected);
+    if (status_) { status_->SetStatus(DeviceStatus::kConnected); }
+}
+
+void WifiManager::_begin_phase(bool attempt, uint32_t duration_ms)
+{
+    attempt_running_ = attempt;
+    phase_start_     = xTaskGetTickCount();
+    phase_ticks_     = pdMS_TO_TICKS(duration_ms);
+}
+
+TickType_t WifiManager::_phase_remaining() const
+{
+    const TickType_t elapsed = xTaskGetTickCount() - phase_start_;
+    return elapsed < phase_ticks_ ? phase_ticks_ - elapsed : 0;
 }
 
 void WifiManager::_enter_portal()
@@ -300,34 +340,19 @@ void WifiManager::_stop_portal()
 
 void WifiManager::_on_connect_failure()
 {
-    connect_attempts_++;
-    ESP_LOGW(TAG, "Connect failed (%d/%d)",
-             connect_attempts_, CONFIG_WIFI_MGR_MAX_CONNECT_ATTEMPTS);
-
-    if (connect_attempts_ >= CONFIG_WIFI_MGR_MAX_CONNECT_ATTEMPTS) {
+    const WifiRetryPolicy::Decision next = retry_.OnFailure();
+    if (next.open_portal) {
+        ESP_LOGE(TAG, "The new credentials do not work, returning to the provisioning portal");
+        attempt_running_ = false;
         if (wifi_started_) {
             esp_wifi_stop();
             wifi_started_ = false;
         }
-        connect_attempts_ = 0;
-
-#if CONFIG_BEKANTX_SLEEP_ENABLED
-        if (creds_loaded_) {
-            ESP_LOGE(TAG, "Max attempts reached with stored credentials, entering deep sleep");
-            _enter_deep_sleep();
-            /* Does not return */
-        }
-#endif
-        ESP_LOGE(TAG, "Max attempts reached, switching to provisioning portal");
         _enter_portal();
-    } else {
-        /* Exponential backoff: 1 s, 2 s, 4 s, 8 s, 16 s */
-        int idx = (connect_attempts_ - 1 < 5) ? (connect_attempts_ - 1) : 4;
-        uint32_t delay_ms = BACKOFF_MS[idx];
-        ESP_LOGI(TAG, "Retrying in %" PRIu32 " ms", delay_ms);
-        vTaskDelay(pdMS_TO_TICKS(delay_ms));
-        esp_wifi_connect();
+        return;
     }
+    ESP_LOGW(TAG, "Connect failed, retrying in %" PRIu32 " ms", next.delay_ms);
+    _begin_phase(false, next.delay_ms);
 }
 
 void WifiManager::_configure_softap()
@@ -349,35 +374,6 @@ void WifiManager::_configure_softap()
 
     ESP_ERROR_CHECK(esp_wifi_set_config(WIFI_IF_AP, &ap_cfg));
     ESP_LOGI(TAG, "SoftAP SSID: '%s'", ap_cfg.ap.ssid);
-}
-
-void WifiManager::_enter_deep_sleep()
-{
-#if CONFIG_BEKANTX_SLEEP_ENABLED
-    if (status_) { status_->SetStatus(DeviceStatus::kSleep); }
-    /* Brief delay so LED state change is visible before power-down */
-    vTaskDelay(pdMS_TO_TICKS(500));
-
-    const int wake_gpio  = CONFIG_BEKANTX_SLEEP_WAKE_GPIO;
-    const int wake_level = CONFIG_BEKANTX_SLEEP_WAKE_LEVEL;
-
-    ESP_LOGI(TAG, "Configuring GPIO %d (level %d) as deep-sleep wake source",
-             wake_gpio, wake_level);
-
-#if CONFIG_IDF_TARGET_ESP32C3 || CONFIG_IDF_TARGET_ESP32C6 || CONFIG_IDF_TARGET_ESP32H2
-    /* C3/C6/H2: GPIO wakeup */
-    const uint64_t pin_mask = (1ULL << wake_gpio);
-    esp_deep_sleep_enable_gpio_wakeup(pin_mask,
-        wake_level ? ESP_GPIO_WAKEUP_GPIO_HIGH : ESP_GPIO_WAKEUP_GPIO_LOW);
-#else
-    /* ESP32/S2/S3: EXT0 wakeup */
-    esp_sleep_enable_ext0_wakeup((gpio_num_t)wake_gpio, wake_level);
-#endif
-
-    ESP_LOGI(TAG, "Entering deep sleep — press button to wake");
-    esp_deep_sleep_start();
-    /* Does not return.  On wake the ESP reboots through app_main. */
-#endif
 }
 
 }  // namespace application

@@ -140,13 +140,6 @@ void StatusIndicator::_apply_pattern(DeviceStatus status)
             break;
         }
 
-        // A solid off light indicates that the device is in sleep mode.
-        case DeviceStatus::kSleep:
-        {
-            animator_.Stop();
-            break;
-        }
-
         // The kNone status is a sentinel value used to indicate an unset default status and should never be passed to this method.
         case DeviceStatus::kNone:
         default: 

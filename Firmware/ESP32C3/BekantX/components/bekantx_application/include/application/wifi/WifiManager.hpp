@@ -10,6 +10,7 @@
 #include "esp_http_server.h"
 
 #include "application/wifi/WifiCredentialStore.hpp"
+#include "application/wifi/WifiRetryPolicy.hpp"
 #include "libs/provisioning/wifi_mgr_event.h"
 
 namespace mqtt { class MqttCredentialStore; }
@@ -32,15 +33,17 @@ enum class WifiState : uint8_t {
  *
  * State machine:
  *   Boot → load NVS credentials
- *     ├─ found: kConnecting (up to MAX_ATTEMPTS, exponential backoff)
- *     │    ├─ success: kConnected (reconnects automatically on drop)
- *     │    └─ all attempts failed: kPortal
+ *     ├─ found: kConnecting (retries without limit, bounded backoff)
+ *     │    └─ success: kConnected (reconnects automatically on drop)
  *     └─ not found: kPortal
  *          └─ user saves credentials via web page: kConnecting
+ *               ├─ success: credentials are stored in NVS, kConnected
+ *               └─ MAX_ATTEMPTS failed: kPortal
  *
  * All Wi-Fi and IP events are posted to an internal FreeRTOS queue;
  * the WifiManager task is the only consumer.
  * The provisioning HTTP handler also posts to the same queue.
+ * The task never sleeps outside of the queue, so events are handled during a backoff as well.
  */
 class WifiManager {
 public:
@@ -80,11 +83,17 @@ private:
     void        _run_task();
 
     /* State transitions */
-    void _enter_connecting(const WifiCredentials& creds);
+    void _enter_connecting(const WifiCredentials& creds, bool proven);
     void _enter_portal();
     void _stop_portal();
-    void _on_connect_failure();
-    void _enter_deep_sleep();
+
+    /* Connection attempts, only in State::kConnecting */
+    void      _start_attempt();
+    esp_err_t _start_station();
+    void      _on_connected();
+    void      _on_connect_failure();
+    void      _begin_phase(bool attempt, uint32_t duration_ms);
+    TickType_t _phase_remaining() const;
 
     /* Event dispatcher */
     void _dispatch_event(const wifi_mgr_event_t& evt);
@@ -112,9 +121,13 @@ private:
     bool             wifi_started_ = false;
 
     State            state_             = State::kConnecting;
-    int              connect_attempts_  = 0;
     std::atomic<bool> force_portal_{false};
-    bool             creds_loaded_      = false; /**< true when NVS had credentials at boot */
+
+    WifiRetryPolicy  retry_{CONFIG_WIFI_MGR_MAX_CONNECT_ATTEMPTS};
+    bool             attempt_running_   = false; /**< kConnecting: true = attempt, false = backoff */
+    TickType_t       phase_start_       = 0;
+    TickType_t       phase_ticks_       = 0;
+    bool             creds_proven_      = false; /**< current_creds_ worked before and are in NVS */
 
     WifiCredentialStore store_;
     WifiCredentials     current_creds_  = {};
