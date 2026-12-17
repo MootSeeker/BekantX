@@ -148,6 +148,11 @@ DRC mit Parität auf dem Stand von `main`: 0 Fehler, 0 offen, 0 Parität, 3 Warn
 - [x] Minor: Stummel `FSPI_MISO` gelöscht (2026-11-28); Netz bleibt verbunden. DRC mit Parität: 0 Fehler / 0 offen / 0 Parität, 2 Silk-Warnungen (J1). J2 Pad 6 trägt jetzt das Netz `unconnected-(J2-Pad6)` (nach dem Entfernen des `SWO`-Labels).
 - [ ] Minor: keine Passermarken; für Einzelplatinen-Bestückung ohne Schiene erwägen. Montagelöcher H1–H6 ohne Courtyard (harmlos).
 
+## Befunde vom 2026-12-17 (beim Schreiben von `Spec.md`)
+- [ ] **DRC auf `main`: 1 Fehler** (KiCad 10.0.8, mit Parität): GND-Via bei (108.75, 88.93) in der Sperrfläche «QR code» (`items_not_allowed`). Via und Sperrfläche sind seit PR #5 im Board; warum frühere Läufe 0 Fehler meldeten, ist nicht geklärt. Elektrisch harmlos, Via verschieben oder löschen. Dazu 4 Warnungen: 2 × Silk J1 (bekannt), 2 × `lib_footprint_mismatch` an U1/U2 (neu).
+- [ ] README veraltet: ERC «28 old warnings» (jetzt 27), DRC «0 errors» (jetzt 1), «no supplier part numbers yet» (LCSC an 117 von 127 Symbolen).
+- [ ] `Spec.md`: Kriterien 7–9 und die Reihenfolge der Meilensteine M1–M5 sind ein Vorschlag, vom Nutzer zu bestätigen. Die Toleranz für Memory-Positionen (VC-003) ist nirgends festgelegt.
+
 ## Firmware
 - [ ] ESP: SPI-Slave-Transport + Protokoll, Lease-/Safety-Filter, Deep Sleep
 - [ ] STM32: komplette Firmware (siehe [[Firmware STM32]])

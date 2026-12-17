@@ -18,6 +18,7 @@ Die normativen Specs bleiben in `Docs/`. Der Vault fasst zusammen, hält Entsche
 - [[Changelog Vault]]
 
 ## Specs im Repo
+- `Spec.md` – Projektziel, Fertig-Kriterien, Meilensteine (Anforderungen im Detail: `Docs/description.md`)
 - `Docs/description.md` – Requirements (AR/FR/SR/NFR/IF/VC)
 - `Docs/architecture.md`
 - `Docs/inter-controller-protocol.md`
