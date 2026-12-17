@@ -40,8 +40,8 @@ Spec und Protokoll lassen diese Punkte offen. Ohne Einwand setze ich sie so um:
    sind gesperrt (FR-009).
 5. **Hindernis:** Der Tisch stoppt sofort und speichert den Fehler. Er fährt nicht von selbst zurück.
 6. **ESP-Schlafmodus wird standardmässig ausgeschaltet.** Heute geht der ESP nach fünf erfolglosen WLAN-Versuchen in
-   den Tiefschlaf, Weckpin ist GPIO 9. Nach meinem Wissen kann der ESP32-C3 daraus nur über GPIO 0 bis 5 aufwachen; er
-   bliebe dann nach einem Router-Ausfall bis zum Aus- und Einstecken weg. Paket C1 prüft das in der ESP-IDF-Dokumentation.
+   den Tiefschlaf, Weckpin ist GPIO 9. Der ESP32-C3 kann daraus nur über GPIO 0 bis 5 aufwachen (bestätigt in der
+   ESP-IDF). Er bliebe nach einem Router-Ausfall bis zum Aus- und Einstecken weg.
 7. **STM32-Code ohne CubeMX.** Die Initialisierung wird von Hand auf Basis der ST-HAL geschrieben. Die `.ioc` bleibt die
    Quelle der Pinbelegung; ein Skript vergleicht beide.
 
@@ -116,14 +116,14 @@ Alle Befehle laufen über ein Skript, das in Paket V entsteht. `CHECK` steht fü
 
 | Paket | Wer | Braucht | Status |
 | --- | --- | --- | --- |
-| V Vorbereitung und Schnittstellen | Lead | Freigabe | offen |
-| A1 LIN-Master und Tischsimulator | A | V | offen |
+| V Vorbereitung und Schnittstellen | Lead | Freigabe | **fertig**, mit Ausnahme (siehe V) |
+| A1 LIN-Master und Tischsimulator | A | V | in Arbeit |
 | A2 Bewegung und Sicherheit | A | A1 | offen |
 | A3 Bedienung: Tasten und Anzeige | A | A2 | offen |
-| B1 Protokoll-Codec | B | V | offen |
+| B1 Protokoll-Codec | B | V | in Arbeit |
 | B2 Link-Server und Speicher | B | B1 | offen |
 | B3 STM32-Zielsystem | B | A3, B2 | offen |
-| C1 MQTT und Home Assistant | C | V | offen |
+| C1 MQTT und Home Assistant | C | V | in Arbeit |
 | C2 Link zum STM32 | C | B1, C1 | offen |
 | C3 Tests über beide Controller | C | A2, B2, C2 | offen |
 | R Review und Gesamtprüfung | Reviewer, Lead | B3, C3 | offen |
@@ -134,10 +134,10 @@ Alle Befehle laufen über ein Skript, das in Paket V entsteht. `CHECK` steht fü
 Werkzeuge installieren, Schnittstellen aus Abschnitt 6 anlegen, Build-Gerüst und Prüfskript schreiben. Deine Entscheide
 in `Spec.md` und Vault eintragen. `Spec.md`, `PLAN.md` und die Vault-Notizen committen.
 
-- [ ] `CHECK host` baut das Gerüst und läuft mit einem Beispieltest grün
-- [ ] `CHECK esp` baut den heutigen Stand der ESP-Firmware für den ESP32-C3 (Ausgangslage)
-- [ ] `CHECK lint` läuft über alle Schnittstellen ohne Befund
-- [ ] Alle Opcodes, Status- und Eventcodes der Protokoll-Spec stehen in `link_protocol.hpp`
+- [x] `CHECK host` baut das Gerüst und läuft mit einem Beispieltest grün
+- [ ] `CHECK esp` baut den heutigen Stand der ESP-Firmware für den ESP32-C3 (Ausgangslage). **Nicht erfüllt:** Der Stand von `main` baut mit ESP-IDF 6 nicht, `esp_deep_sleep_enable_gpio_wakeup` gibt es dort nicht mehr. Behebung in C1
+- [x] `CHECK lint` läuft über alle Schnittstellen ohne Befund
+- [x] Alle Opcodes, Status- und Eventcodes der Protokoll-Spec stehen in `link_protocol.hpp` (20, 19 und 8, per Skript verglichen)
 
 ### A1: LIN-Master und Tischsimulator
 
@@ -289,3 +289,4 @@ Die Hersteller-Pakete liegen ausserhalb des Repos. Die Versionen stehen im Prüf
 | --- | --- |
 | 2026-12-17 | Plan erstellt |
 | 2026-12-17 | Plan vom Nutzer freigegeben, Phase 2 begonnen |
+| 2026-12-17 | Paket V fertig: Werkzeuge in WSL, Schnittstellen, Build-Gerüst, Protokoll-Spec ergänzt, `Docs/mqtt-interface.md` neu. Die LYFT-Quellen liefern 5-ms-Raster, 100 ms Zyklus, rund 100 Schritte pro Zentimeter (nicht selbst gemessen) |

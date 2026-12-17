@@ -60,7 +60,7 @@ These hold for every design decision:
 | # | Criterion | Based on |
 | --- | --- | --- |
 | 1 | The desk initialises and moves up, down and stops from the buttons, with the ESP32-C3 not fitted or disabled | VC-001, VC-002 |
-| 2 | Memory positions can be stored and are reached repeatably within the defined tolerance | VC-003 |
+| 2 | Memory positions can be stored and are reached repeatably within ± 10 mm | VC-003 |
 | 3 | An obstruction stops the movement and leaves a diagnostic record | VC-004 |
 | 4 | Resetting or disconnecting the ESP32-C3 during a movement never leaves the desk moving uncontrolled | VC-005 |
 | 5 | Home Assistant shows the desk state and can send move, stop and memory commands | VC-006 |
@@ -80,7 +80,7 @@ Criteria 1 to 6 carry over the acceptance criteria of `Docs/description.md`. Cri
 
 | Area | State |
 | --- | --- |
-| Requirements, architecture, protocols | Written; some contradictions are still open (section 9) |
+| Requirements, architecture, protocols | Written |
 | Schematic | Complete and reviewed; ERC: 0 errors, 27 warnings |
 | PCB | Fully routed and reviewed, **not manufactured**; DRC: 1 error (a GND via in the QR code keep-out area), 4 warnings, 0 unconnected, 0 parity issues |
 | Enclosure r3 | Test print in PLA fits; not yet tried with an assembled board, final PETG print pending |
@@ -112,9 +112,8 @@ parallel.
 | LIN protocol | Known only from public reverse engineering; desk revisions may differ | M1, M3 |
 | Parts without a settled source or type | Front LEDs (D1, D5), antenna, crystal, flash and desk connector | M2 |
 | Display connector, antenna tuning, display supply | Can only be confirmed on the prototype | M2 |
-| Position tolerance | No value defined, so criterion 2 cannot be tested yet | M3 |
+| Position tolerance | Set to ± 10 mm on 2026-12-17; to be confirmed on the real desk | M3 |
 | Obstruction detection thresholds | Must be found on the real desk | M3 |
-| Link between the controllers | `Docs/inter-controller-protocol.md` and the ESP32-C3 `APPLICATION_PLAN.md` describe different frames and interrupt use | M4 |
 | Access protection for MQTT | A concept for authentication and encryption is missing (NFR-008) | M4 |
 | Firmware update path | Not defined for either controller (NFR-010) | M5 |
 

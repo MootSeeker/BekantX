@@ -163,6 +163,30 @@ The `lyft_mk2` desk controller uses a repeating burst schedule that looks like t
 
 The public code continues counting beyond step `11`, but no further active bus traffic is defined there. This suggests an intentional idle gap before the burst restarts.
 
+### 7.1 Timing Used by LYFT mk2
+
+Taken from the public `lyft_mk2` source (MIT licence), not measured by us:
+
+- one slot lasts `5 ms`; a runtime cycle has 20 slots (`100 ms`), slots 11 to 19 are idle
+- during startup a diagnostic request follows 3 slots after the last reception, and the read of the answer 2 slots after the request
+- nodes `1` and `16` do not answer; their reads time out
+
+### 7.2 Command Sequence Used by LYFT mk2
+
+| Phase | Command to node `18` | Position field |
+| --- | --- | --- |
+| idle | `0xFC`, every cycle | current position |
+| before any motion | `0xC4`, one cycle | current position |
+| moving up | `0x86`, every cycle | lower of both motor positions |
+| moving down | `0x85`, every cycle | higher of both motor positions |
+| closer than 140 steps to the target | `0x87`, three cycles | target position |
+| end of motion | `0x84`, one cycle, then idle | current position |
+| calibration | `0xC4` once, then `0xBD` until both motors report `0x01`, then `0xBC` once | `0`, at the end the higher position |
+| after startup, a motor reports `0xA5` | `0xBF`, until the state changes | `0xFFF6` |
+| after startup, a motor reports `0x25` | `0xFF`, until the state changes | `0xFFF6` |
+
+If a motor reports `0x62` (blocked), `lyft_mk2` stops and drives back briefly. BekantX only stops.
+
 ## 8. Startup and Discovery Protocol
 
 The startup phase uses diagnostic traffic over nodes `0x3C` and `0x3D` with `8` data bytes per diagnostic payload.
@@ -304,6 +328,8 @@ Observed characteristics from the earlier LYFT project:
 - the motor step values appear to lie roughly in the range `162` to `6537`
 - these values represent actuator position, not a user-facing height unit
 - user-facing height must be derived from a separate conversion model
+
+The first LYFT project uses `100` steps per centimetre with raw `0` at about `60 cm` above the floor. BekantX uses this as its initial assumption (`desk::DeskConfig`).
 
 For BekantX, these raw position values should be treated as the authoritative desk coordinate system on the LIN side.
 
