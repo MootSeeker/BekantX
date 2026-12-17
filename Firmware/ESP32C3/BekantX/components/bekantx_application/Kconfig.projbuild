@@ -1,12 +1,13 @@
 menu "BekantX WiFi Manager"
 
     config WIFI_MGR_MAX_CONNECT_ATTEMPTS
-        int "Maximum STA connect attempts before fallback to portal"
+        int "Connect attempts with new credentials before returning to the portal"
         range 1 20
         default 5
         help
-            Number of failed connection attempts before the device switches
-            to provisioning portal mode.
+            Applies only to credentials that were just entered in the portal and
+            have never worked. Credentials that did work are stored and retried
+            without limit, so the device recovers from any router outage.
 
     config WIFI_MGR_CONNECT_TIMEOUT_MS
         int "Per-attempt connect timeout in milliseconds"
@@ -43,5 +44,22 @@ menu "BekantX WiFi Manager"
         help
             Dedicated NVS namespace used to store the SSID and password.
             Credentials are never logged to serial output.
+
+endmenu
+
+menu "BekantX Status LED"
+
+    config BEKANTX_LED_GPIO
+        int "GPIO of the WS2812/SK6812 data line"
+        range 0 21
+        default 8
+        help
+            GPIO 8 is LED_DIN on the controller board. GPIO 10 is the chip
+            select to the STM32 there, do not use it.
+
+    config BEKANTX_LED_COUNT
+        int "Number of LEDs in the chain"
+        range 1 256
+        default 1
 
 endmenu
