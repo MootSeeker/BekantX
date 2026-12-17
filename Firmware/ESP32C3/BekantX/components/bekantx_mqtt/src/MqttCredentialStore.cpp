@@ -42,7 +42,8 @@ bool MqttCredentialStore::Load(mqtt_credentials_t& out) {
     nvs_close(handle);
 
     if (ok) {
-        ESP_LOGI(TAG, "Loaded MQTT credentials for broker: '%s'", out.broker_uri);
+        /* Not the URI: it may contain the user name and password. */
+        ESP_LOGI(TAG, "Loaded MQTT credentials");
     }
     return ok;
 }
@@ -62,7 +63,7 @@ bool MqttCredentialStore::Save(const mqtt_credentials_t& creds) {
     nvs_close(handle);
 
     if (ok) {
-        ESP_LOGI(TAG, "MQTT credentials saved for broker: '%s'", creds.broker_uri);
+        ESP_LOGI(TAG, "MQTT credentials saved");
     } else {
         ESP_LOGE(TAG, "Failed to save MQTT credentials");
     }
