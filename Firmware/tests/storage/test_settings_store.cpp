@@ -431,6 +431,19 @@ TEST_CASE("failed writes are repeated a limited number of times") {
         CHECK(store.WriteFailed());
         CHECK(eeprom.start_calls == SettingsStore::kMaxWriteAttempts);
     }
+    SUBCASE("a page that never ends, then a later change works again") {
+        store.Write(0, 5);
+        Run(store, clock, 3);
+        REQUIRE(eeprom.start_calls > 0);
+        eeprom.stuck = true;
+        Run(store, clock);
+        CHECK(store.WriteFailed());
+        eeprom.stuck = false;
+        store.Write(0, 6);
+        Run(store, clock);
+        CHECK_FALSE(store.WriteFailed());
+        CHECK(Reload(eeprom.mem).slots[0] == 6);
+    }
     SUBCASE("a store that hangs in the middle and recovers") {
         store.Write(0, 5);
         Run(store, clock, 3);
