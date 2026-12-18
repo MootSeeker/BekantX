@@ -55,5 +55,7 @@
 | 2026-12-17 | STM32-Firmware von Hand auf der ST-HAL, ohne CubeMX-Code; `.ioc` bleibt Quelle der Pinbelegung und wird per Skript verglichen | CubeMX ist nicht per Skript nutzbar; mit dem Plan freigegeben |
 | 2026-12-17 | Build und Tests laufen in WSL-Ubuntu über `Firmware/tools/check.sh` (STM32CubeG0 v1.6.3, ESP-IDF v6.0.3, doctest) | Auf Windows ist kein Compiler installiert |
 | 2026-12-18 | Firmware in **kleinen Schritten**: ein Coder-Agent (Sonnet), Leser-Agents (Haiku), gemeinsames [[Team-Briefing Firmware]]; der Nutzer entscheidet das Verhalten vorab und sieht den Diff vor dem Commit | Parallele Umsetzer haben das Kontingent zu schnell verbraucht; der Nutzer will direkter mitentwickeln |
+| 2026-12-18 | Gegenrichtung während der Fahrt: **nur Stopp**, für die neue Richtung muss neu gedrückt werden | Entscheid des Nutzers; keine Bewegung startet von selbst |
+| 2026-12-18 | Jeder Stopp vom ESP32 **hält immer an**, auch eine Fahrt mit den Tasten und auch bei Grund «Netz weg» | Entscheid des Nutzers, einfachste Regel. Folge: Ein defektes Netz kann die Tastenbedienung unterbrechen |
 
 Neue Einträge hier ergänzen. Zurück: [[00 Index]]

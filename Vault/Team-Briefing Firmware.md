@@ -16,7 +16,7 @@ Gemeinsames Wissen für alle Agents, die an der Firmware arbeiten. **Zuerst lese
 | `ST/core/lin/` | `LinMaster`: Startsequenz und Zyklus, urteilt nicht über Motordaten | fertig |
 | `ST/core/link/` | `LinkServer`: SPI-Befehle, Lease, Duplikate, Events | fertig |
 | `ST/core/storage/` | `SettingsStore`: Memory-Positionen im EEPROM | fertig |
-| `ST/core/desk/` | `DeskController`: Bewegung und Sicherheit | **offen**, Entwurf auf `feature/fw-desk-logic` |
+| `ST/core/desk/` | `DeskController`: Hoch, Runter, Stopp, Limits, Vorrang lokal. Es fehlen Fehlererkennung, Zielfahrt, Kalibrierung | **in Arbeit**, Entwurf der fehlenden Teile auf `feature/fw-desk-logic` |
 | `ST/core/hmi/`, `ST/target/` | Bedienung; Hardware, Takt, Treiber | offen |
 | `ESP32C3/BekantX/components/bekantx_mqtt/` | Befehle, Zustand, Discovery | fertig |
 | `ESP32C3/BekantX/components/bekantx_link/` | SPI-Master, `LinkClient` | **offen**, Entwurf auf `feature/fw-secondary` |
@@ -40,6 +40,8 @@ Entwürfe sind ungeprüft. Lesen mit `git show feature/fw-desk-logic:Firmware/ST
 ## Regeln für die Bewegung
 - Stopp gilt immer und braucht keine Lease. Er wird nie verworfen und nie als Duplikat gefiltert.
 - Hoch/Runter läuft nur, solange die Haltezeit erneuert wird (`RefreshHold`). Der Controller erzwingt das selbst.
+- Gegenrichtung während der Fahrt hält nur an; gefahren wird erst nach neuem Tastendruck.
+- Ein Stopp vom ESP32 hält auch eine lokale Fahrt an, egal aus welchem Grund.
 - Lokal geht vor Fern. Ohne gültige Position gibt es nur lokalen Handbetrieb.
 - Hindernis: sofort Stopp und Fehlereintrag, keine automatische Gegenfahrt. Nach einem Neustart nie eine alte Fahrt fortsetzen.
 - Ziel ± 10 mm. Positionen: `int32` in 0,1 mm über dem unteren Limit.
@@ -57,6 +59,8 @@ Entwürfe sind ungeprüft. Lesen mit `git show feature/fw-desk-logic:Firmware/ST
 - Die Länge muss genau zum Opcode passen: Die CRC allein erkennt ein gekipptes Längenbit nicht sicher.
 
 ## Fallen
+- `SimulatedDesk` stempelt einen Befehl erst, wenn der Frame fertig ist. Tests auf «nächster Befehl nach Stopp» brauchen rund 8 ms Toleranz.
+- Die Position hinkt einen Zyklus nach, Bremsen dauert etwa einen weiteren. Deshalb bremst der Controller um den Weg mehrerer Zyklen früher als `limit_margin_raw`.
 - doctest: Ein `return` in der ersten `SUBCASE` überspringt alle weiteren still.
 - ESP32-C3: GPIO 10 = SPI-CS zum STM32, GPIO 8 = LED, GPIO 9 = Boot-Pin, nicht konfigurieren. 4 MB Flash.
 - `sdkconfig`, Zugangsdaten und `Pcb_Controller/BekantX.kicad_pro` nie committen.

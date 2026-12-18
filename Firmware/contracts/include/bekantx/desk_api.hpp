@@ -47,7 +47,7 @@ using FaultCode = uint16_t;
 enum class Result : uint8_t {
     kAccepted,
     kAlreadyThere,   // MoveTo within the tolerance: no motion, treated as success
-    kNotReady,       // boot, startup or calibration running
+    kNotReady,       // boot, startup, calibration running, or the desk is still braking
     kRestricted,     // needs a valid position
     kFaultActive,
     kOutOfRange,
@@ -86,6 +86,8 @@ public:
 
     // Continuous motion. It runs until Stop(), a limit, a fault, or until `hold_ms` elapse without
     // RefreshHold(source). The controller enforces the hold itself, so a dead caller stops the desk.
+    // A request against the running direction only stops the desk and returns kNotReady: the desk never
+    // reverses on its own, the caller needs a new key press or command after the standstill.
     virtual Result MoveUp(Source source, uint32_t hold_ms) = 0;
     virtual Result MoveDown(Source source, uint32_t hold_ms) = 0;
 
@@ -97,7 +99,8 @@ public:
     // Extends the hold to now + hold_ms. Ignored if the running motion belongs to another source.
     virtual void RefreshHold(Source source, uint32_t hold_ms) = 0;
 
-    // Always allowed, in every state and from every source. Returns true if something was moving.
+    // Always allowed, in every state, from every source and for every reason: a remote stop also ends
+    // a local motion. Returns true if something was moving.
     virtual bool Stop(Source source, StopReason reason) = 0;
 
     // Local key activity: while set, remote motion commands are refused and remote motion is stopped.
