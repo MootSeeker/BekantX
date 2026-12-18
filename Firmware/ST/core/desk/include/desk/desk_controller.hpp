@@ -42,7 +42,19 @@ private:
     void OnMotorData();
     void UpdateSystem();
     void SetMotion(MotionState motion);
-    void Push(DeskEventType type);
+    void Push(DeskEventType type, uint16_t code = 0);
+
+    // Fault bookkeeping. Raise() stops nothing by itself; callers stop a motion where needed.
+    void Raise(uint16_t bit);
+    void Clear(uint16_t bit);
+    void EvaluateLin();
+    void EvaluateMotorFaults(bool may_stop);
+    void EvaluateMotion();
+    void Obstruct();
+    bool BlockedAt(size_t index) const;
+    void Refuse(bool drift);
+    void ReleaseRefusal();
+    int32_t Drift() const { return MaxRaw() - MinRaw(); }
     bool Moving() const { return motion_ == MotionState::kMovingUp || motion_ == MotionState::kMovingDown; }
 
     int32_t MinRaw() const;
@@ -66,6 +78,23 @@ private:
     bool local_override_ = false;
     uint32_t hold_deadline_ = 0;
     uint16_t latched_faults_ = 0;
+    uint16_t active_faults_ = 0;
+    FaultCode last_fault_ = 0;
+    bool data_was_good_ = false;
+    bool startup_failed_ = false;
+
+    // Per motion, set when a motion starts.
+    uint32_t motion_start_ = 0;
+    std::array<bool, 2> blocked_stale_{};  // this motor already reported kBlocked when the motion started
+    bool progress_armed_ = false;
+    std::array<int32_t, 2> progress_ref_{};
+    std::array<uint32_t, 2> progress_time_{};
+    int32_t drift_start_ = 0;         // left/right difference at the start of the motion
+    int32_t ack_ref_ = 0;             // mean position at the start, to see that the desk really moved away
+    // Only ONE direction is refused (1 up, 2 down), so keys alone can always free a desk jammed both ways.
+    uint8_t refused_ = 0;             // 0 none; the latest direction that was stopped by a fault
+    bool refused_by_drift_ = false;   // the refusal also waits for the drift to end
+    bool moved_away_ = false;         // the desk really moved the other way since the refusal
     uint32_t seen_data_count_ = 0;
     int32_t last_mean_raw_ = 0;  // at the last cycle with both answers correct
     int32_t travel_raw_ = 0;     // estimated travel per cycle

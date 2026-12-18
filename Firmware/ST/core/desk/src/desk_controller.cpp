@@ -54,6 +54,9 @@ void DeskController::Tick() {
         BeginStop(false);
     }
     master_.Tick();
+    if (master_.CurrentPhase() == lin::Phase::kStartup || master_.CurrentPhase() == lin::Phase::kRetryWait) {
+        data_ok_ = false;  // the master dropped all motor data when it restarted
+    }
 
     const lin::Phase phase = master_.CurrentPhase();
     if (motion_ != MotionState::kIdle && phase != lin::Phase::kRunning && phase != lin::Phase::kReleasing) {
@@ -78,6 +81,7 @@ void DeskController::Tick() {
         seen_data_count_ = master_.MotorDataCount();
         OnMotorData();
     }
+    EvaluateLin();
     UpdateSystem();
 }
 
@@ -100,12 +104,16 @@ void DeskController::OnMotorData() {
     data_ok_ = left.has_data && right.has_data && left.missed <= config_.max_missed_cycles &&
                right.missed <= config_.max_missed_cycles;
 
+    EvaluateMotorFaults(true);
+    if (Moving()) {
+        EvaluateMotion();
+    }
     if (Moving() && !data_ok_) {
         BeginStop(false);  // the motion is dropped for good; kStopping ends only with data again
         return;
     }
     if (motion_ == MotionState::kStopping) {
-        // Anything but a moving state counts as standstill here; judging faulty states is the next step.
+        // Anything but a moving state counts as standstill here.
         if (stop_sent_ && data_ok_ && left.valid && right.valid && !IsRunning(left.state) &&
             !IsRunning(right.state)) {
             SetMotion(MotionState::kIdle);
@@ -133,8 +141,9 @@ void DeskController::OnMotorData() {
 void DeskController::UpdateSystem() {
     SystemState next = SystemState::kBoot;
     if (started_) {
-        // Data lost shows as kStartup until the next step maps it to a fault.
-        if (master_.CurrentPhase() != lin::Phase::kRunning || !data_ok_) {
+        if ((active_faults_ & kBlockingFaults) != 0) {
+            next = SystemState::kFault;
+        } else if (master_.CurrentPhase() != lin::Phase::kRunning || !data_ok_) {
             next = SystemState::kStartup;
         } else {
             next = LimitsValid() ? SystemState::kReady : SystemState::kRestricted;
@@ -149,6 +158,9 @@ void DeskController::UpdateSystem() {
 // --- Requests -------------------------------------------------------------------------------------------
 
 Result DeskController::Move(MotionState direction, Source source, uint32_t hold_ms) {
+    if ((active_faults_ & kBlockingFaults) != 0) {
+        return Result::kFaultActive;
+    }
     if (motion_ == MotionState::kStopping) {
         return Result::kNotReady;
     }
@@ -164,6 +176,14 @@ Result DeskController::Move(MotionState direction, Source source, uint32_t hold_
     }
     const uint32_t now = clock_.NowMs();
     const bool up = direction == MotionState::kMovingUp;
+    if (motion_ == MotionState::kIdle) {
+        // The direction stopped by the latest obstruction or drift stays refused for everybody. Remote motion waits until the
+        // obstruction or the drift is acknowledged or gone.
+        if (refused_ == (up ? 1U : 2U) ||
+            (!local && (active_faults_ & (kFaultObstruction | kFaultDrift)) != 0)) {
+            return Result::kFaultActive;
+        }
+    }
     if (motion_ != MotionState::kIdle) {
         if (motion_ != direction) {
             BeginStop(false);  // never reverse on our own
@@ -180,6 +200,14 @@ Result DeskController::Move(MotionState direction, Source source, uint32_t hold_
         return Result::kNotReady;
     }
     announcing_ = true;
+    motion_start_ = now;
+    // A motor that still reports kBlocked at standstill would stop the opposite motion at once, so its
+    // old report is ignored until it goes away or start_grace_ms passed (judged per motor, so a new report
+    // of the other side counts at once). Otherwise the desk could not be freed.
+    blocked_stale_ = {BlockedAt(0), BlockedAt(1)};
+    progress_armed_ = false;
+    drift_start_ = Drift();
+    ack_ref_ = (MinRaw() + MaxRaw()) / 2;
     announce_base_ = master_.LastSent().count;
     source_ = source;
     hold_deadline_ = now + hold_ms;
@@ -217,12 +245,185 @@ void DeskController::SetLocalOverride(bool active) {
 }
 
 uint16_t DeskController::ClearFaults(uint16_t mask) {
-    latched_faults_ = static_cast<uint16_t>(latched_faults_ & ~mask);
+    const uint16_t acknowledged = static_cast<uint16_t>(mask & active_faults_ & ~kBlockingFaults);
+    for (uint32_t bit = 1; bit <= 0x8000U; bit <<= 1) {
+        if ((acknowledged & bit) != 0) {
+            Clear(static_cast<uint16_t>(bit));
+        }
+    }
+    // A blocking fault whose condition still exists stays latched.
+    latched_faults_ = static_cast<uint16_t>((latched_faults_ & ~mask) | (active_faults_ & kBlockingFaults));
+    if ((acknowledged & kFaultDrift) != 0) {
+        EvaluateMotorFaults(false);  // still too far apart: raised again
+    }
+    // A refusal after a drift stop is only freed when the drift no longer exists.
+    if ((mask & (kFaultObstruction | kFaultDrift)) != 0 && !(refused_by_drift_ && (active_faults_ & kFaultDrift) != 0)) {
+        refused_ = 0;
+    }
     return latched_faults_;
 }
 
 void DeskController::ReportFault(uint16_t fault_bit) {
+    Raise(fault_bit);
     latched_faults_ = static_cast<uint16_t>(latched_faults_ | fault_bit);
+    if ((fault_bit & kBlockingFaults) != 0) {
+        BeginStop(false);
+    }
+}
+
+// --- Faults ---------------------------------------------------------------------------------------------
+
+void DeskController::Raise(uint16_t bit) {
+    if ((active_faults_ & bit) != 0) {
+        return;  // an active fault is reported once
+    }
+    active_faults_ = static_cast<uint16_t>(active_faults_ | bit);
+    latched_faults_ = static_cast<uint16_t>(latched_faults_ | bit);
+    uint16_t code = 0;
+    for (uint32_t b = bit; b != 0; b >>= 1) {
+        ++code;  // bit number + 1
+    }
+    last_fault_ = code;
+    Push(bit == kFaultObstruction ? DeskEventType::kObstruction : DeskEventType::kFaultRaised, code);
+}
+
+void DeskController::Clear(uint16_t bit) {
+    if ((active_faults_ & bit) == 0) {
+        return;
+    }
+    active_faults_ = static_cast<uint16_t>(active_faults_ & ~bit);
+    uint16_t code = 0;
+    for (uint32_t b = bit; b != 0; b >>= 1) {
+        ++code;
+    }
+    Push(DeskEventType::kFaultCleared, code);
+}
+
+void DeskController::EvaluateLin() {
+    const lin::Phase phase = master_.CurrentPhase();
+    if (phase == lin::Phase::kRetryWait) {
+        startup_failed_ = true;
+    } else if (phase == lin::Phase::kReleasing || phase == lin::Phase::kRunning) {
+        startup_failed_ = false;
+    }
+    if (startup_failed_) {
+        Raise(kFaultStartup);
+        BeginStop(false);
+    } else {
+        Clear(kFaultStartup);
+    }
+    if (data_ok_) {
+        data_was_good_ = true;
+        Clear(kFaultLinLost);
+    } else if (data_was_good_) {
+        Raise(kFaultLinLost);
+        BeginStop(false);
+    }
+}
+
+// Motor error and drift, judged once per cycle from the motors whose answer is correct.
+void DeskController::EvaluateMotorFaults(bool may_stop) {
+    const lin::MotorStatus& left = master_.Motor(Side::kLeft);
+    const lin::MotorStatus& right = master_.Motor(Side::kRight);
+    const bool both = left.valid && right.valid;
+
+    bool bad = false;
+    for (const lin::MotorStatus* m : {&left, &right}) {
+        bad = bad || (m->valid && (m->state == MotorState::kError || m->state == MotorState::kUnknown));
+    }
+    if (bad) {
+        Raise(kFaultMotorError);
+        if (may_stop) {
+            BeginStop(false);
+        }
+    } else if (both) {
+        Clear(kFaultMotorError);
+    }
+
+    if (!both) {
+        return;
+    }
+    const int32_t drift = Drift();
+    if (drift > config_.max_drift_raw) {
+        const bool fresh = (active_faults_ & kFaultDrift) == 0;
+        Raise(kFaultDrift);
+        // A local motion that started with the fault active may level the desk, but not make it worse.
+        // A stop by drift refuses that direction, like an obstruction: pressing on would add drift.
+        if (may_stop && Moving() && (fresh || drift > drift_start_ + config_.drift_growth_raw)) {
+            Refuse(true);
+            BeginStop(false);
+        }
+    } else {
+        Clear(kFaultDrift);
+        ReleaseRefusal();
+    }
+}
+
+bool DeskController::BlockedAt(size_t index) const {
+    const lin::MotorStatus& m = master_.Motor(index == 0 ? Side::kLeft : Side::kRight);
+    return m.valid && m.state == MotorState::kBlocked;
+}
+
+// Refuses the direction of the running motion, replacing an earlier refusal: with only one direction
+// refused, the keys alone can always free a desk that is jammed both ways.
+void DeskController::Refuse(bool drift) {
+    refused_ = motion_ == MotionState::kMovingUp ? 1U : 2U;
+    refused_by_drift_ = drift;
+    moved_away_ = false;
+}
+
+// The refusal ends when the desk really moved the other way and, after a drift stop, the drift is gone.
+void DeskController::ReleaseRefusal() {
+    if (refused_ != 0 && moved_away_ && !(refused_by_drift_ && (active_faults_ & kFaultDrift) != 0)) {
+        refused_ = 0;
+        moved_away_ = false;
+        Clear(kFaultObstruction);
+    }
+}
+
+void DeskController::Obstruct() {
+    Refuse(false);
+    Raise(kFaultObstruction);
+    BeginStop(false);  // no reversal: that needs a new key press
+}
+
+// Obstruction detection and its acknowledgement, once per cycle while a motion runs.
+void DeskController::EvaluateMotion() {
+    const uint32_t now = clock_.NowMs();
+    const bool graced = Expired(now, motion_start_ + config_.start_grace_ms);
+    for (size_t i = 0; i < 2; ++i) {
+        if (!BlockedAt(i) && master_.Motor(i == 0 ? Side::kLeft : Side::kRight).valid) {
+            blocked_stale_[i] = false;  // the old report is gone: a new one counts at once
+        } else if (BlockedAt(i) && (!blocked_stale_[i] || graced)) {
+            Obstruct();
+            return;
+        }
+    }
+    if (graced) {
+        for (size_t i = 0; i < 2; ++i) {
+            const lin::MotorStatus& m = master_.Motor(i == 0 ? Side::kLeft : Side::kRight);
+            if (!m.valid) {
+                continue;
+            }
+            const int32_t pos = m.position;
+            if (!progress_armed_ || std::abs(pos - progress_ref_[i]) >= config_.progress_min_raw) {
+                progress_ref_[i] = pos;
+                progress_time_[i] = now;
+            } else if (Expired(now, progress_time_[i] + config_.progress_timeout_ms)) {
+                Obstruct();  // one stuck motor is enough, also while the other still moves
+                return;
+            }
+        }
+        progress_armed_ = true;
+    }
+    const bool up = motion_ == MotionState::kMovingUp;
+    if (refused_ != 0 && refused_ != (up ? 1U : 2U)) {
+        const int32_t mean = (MinRaw() + MaxRaw()) / 2;
+        if ((up ? mean - ack_ref_ : ack_ref_ - mean) >= config_.progress_min_raw) {
+            moved_away_ = true;
+            ReleaseRefusal();
+        }
+    }
 }
 
 // --- State and events -----------------------------------------------------------------------------------
@@ -238,13 +439,14 @@ void DeskController::SetMotion(MotionState motion) {
     Push(DeskEventType::kStateChanged);
 }
 
-void DeskController::Push(DeskEventType type) {
+void DeskController::Push(DeskEventType type, uint16_t code) {
     if (event_count_ == kEventCapacity) {  // full: drop the oldest
         event_head_ = (event_head_ + 1) % kEventCapacity;
         --event_count_;
     }
     DeskEvent event;
     event.type = type;
+    event.fault_code = code;
     events_[(event_head_ + event_count_) % kEventCapacity] = event;
     ++event_count_;
 }
@@ -264,7 +466,9 @@ Snapshot DeskController::GetSnapshot() const {
     s.system = system_;
     s.motion = motion_;
     s.motion_source = source_;
+    s.active_faults = active_faults_;
     s.latched_faults = latched_faults_;
+    s.last_fault = last_fault_;
     s.local_override = local_override_;
     const bool valid = data_ok_ && LimitsValid();
     s.calibration = valid ? CalibrationState::kValid : CalibrationState::kUnknown;

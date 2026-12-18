@@ -25,6 +25,8 @@ struct DeskConfig {
     int32_t progress_min_raw = 5;           // ASSUMPTION: smallest change that counts as progress
     uint32_t start_grace_ms = 800;          // ASSUMPTION: motors may need this long to start
     int32_t max_drift_raw = 150;            // ASSUMPTION: left/right difference (15 mm)
+    int32_t drift_growth_raw = 20;          // ASSUMPTION: a local motion started with too much drift stops when
+                                            // the difference grows by more than this (2 mm)
     uint8_t max_missed_cycles = 3;          // motor answers missing in a row before kFaultLinLost
     uint32_t motion_timeout_ms = 60000;     // longest single motion
     uint32_t calibration_timeout_ms = 90000;

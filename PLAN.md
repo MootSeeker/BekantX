@@ -111,7 +111,7 @@ Alle Befehle laufen über ein Skript, das in Paket V entsteht. `CHECK` steht fü
 | --- | --- | --- | --- |
 | V Vorbereitung und Schnittstellen | Lead | Freigabe | **fertig** |
 | A1 LIN-Master und Tischsimulator | A | V | **fertig** |
-| A2 Bewegung und Sicherheit | A | A1 | in Arbeit: Schritt 1 (Hoch, Runter, Stopp) **fertig**, es folgt der Hindernisschutz |
+| A2 Bewegung und Sicherheit | A | A1 | in Arbeit: Schritte 1 (Hoch, Runter, Stopp) und 2 (Hindernis, Motorfehler, Schieflage) **fertig**, es folgen seltene Fehlerfälle, Zielfahrt, Kalibrierung |
 | A3 Bedienung: Tasten und Anzeige | A | A2 | offen |
 | B1 Protokoll-Codec | B | V | **fertig** |
 | B2 Link-Server und Speicher | B | B1 | **fertig** |

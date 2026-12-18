@@ -233,7 +233,7 @@ TEST_CASE("desk: missing motor answers end the motion and it does not resume") {
     rig.sim.Faults(Side::kRight).no_answer = true;
     rig.RunHeld(Source::kLocal, 1000);
     CHECK(rig.Motion() != MotionState::kMovingUp);
-    CHECK(rig.ctl.MoveUp(Source::kLocal, kHold) == Result::kNotReady);
+    CHECK(rig.ctl.MoveUp(Source::kLocal, kHold) == Result::kFaultActive);  // kFaultLinLost blocks
     rig.sim.Faults(Side::kRight).no_answer = false;
     rig.RunHeld(Source::kLocal, 2000);  // data is back and the key is still pressed
     CHECK_FALSE(rig.sim.Moving());

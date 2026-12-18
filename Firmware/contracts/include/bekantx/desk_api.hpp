@@ -31,6 +31,10 @@ inline constexpr uint8_t kLimitLower = 1u << 1;
 // Fault bits. "Blocking" faults forbid every motion while their condition lasts.
 // The others stop the running motion, then forbid automatic and remote motion until they are
 // acknowledged: by a new local key press that starts a motion, or by ClearFaults().
+// After a stop by obstruction or drift the direction of that motion stays refused (kFaultActive), also
+// for local keys, until the desk has really moved the other way (and is level again after drift) or
+// ClearFaults() was called and the condition is gone. Never both directions: the keys alone must
+// always be able to free the desk.
 inline constexpr uint16_t kFaultObstruction = 1u << 0;  // motor reports blocked, or no progress
 inline constexpr uint16_t kFaultMotorError = 1u << 1;   // motor state 0x65 or unknown (blocking)
 inline constexpr uint16_t kFaultDrift = 1u << 2;        // left/right difference too large

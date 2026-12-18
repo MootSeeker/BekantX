@@ -15,8 +15,8 @@ struct DeskRig {
     sim::SimulatedDesk sim;
     desk::DeskController ctl;
 
-    explicit DeskRig(uint32_t start_ms = 0, const sim::SimConfig& cfg = {})
-        : clock(start_ms), sim(clock, cfg), ctl(sim, clock) {}
+    explicit DeskRig(uint32_t start_ms = 0, const sim::SimConfig& cfg = {}, const desk::DeskConfig& dcfg = {})
+        : clock(start_ms), sim(clock, cfg), ctl(sim, clock, dcfg) {}
 
     void Run(uint32_t ms) {
         sim::RunFor(clock, ms, [this] { ctl.Tick(); });

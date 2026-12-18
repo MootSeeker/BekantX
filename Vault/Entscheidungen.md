@@ -57,5 +57,8 @@
 | 2026-12-18 | Firmware in **kleinen Schritten**: ein Coder-Agent (Sonnet), Leser-Agents (Haiku), gemeinsames [[Team-Briefing Firmware]]; der Nutzer entscheidet das Verhalten vorab und sieht den Diff vor dem Commit | Parallele Umsetzer haben das Kontingent zu schnell verbraucht; der Nutzer will direkter mitentwickeln |
 | 2026-12-18 | Gegenrichtung während der Fahrt: **nur Stopp**, für die neue Richtung muss neu gedrückt werden | Entscheid des Nutzers; keine Bewegung startet von selbst |
 | 2026-12-18 | Jeder Stopp vom ESP32 **hält immer an**, auch eine Fahrt mit den Tasten und auch bei Grund «Netz weg» | Entscheid des Nutzers, einfachste Regel. Folge: Ein defektes Netz kann die Tastenbedienung unterbrechen |
+| 2026-12-18 | Nach einem Hindernis ist zuerst **nur die Gegenrichtung** erlaubt, bis sich der Tisch wirklich wegbewegt hat oder der Fehler gelöscht wurde | Entscheid des Nutzers; verhindert erneutes Drücken gegen das Hindernis |
+| 2026-12-18 | Schieflage: Stopp ab **15 mm** Unterschied, bis am echten Tisch gemessen ist | Entscheid des Nutzers |
+| 2026-12-18 | Motorfehler oder unbekannter Motorzustand: **gesperrt, auch für die Tasten**, solange der Motor ihn meldet | Entscheid des Nutzers |
 
 Neue Einträge hier ergänzen. Zurück: [[00 Index]]
