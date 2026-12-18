@@ -58,36 +58,29 @@ Spec und Protokoll lassen diese Punkte offen. Ohne Einwand setze ich sie so um:
 | Das Protokoll legt Fehlerbits, Zustandswerte und die Länge einer SPI-Übertragung nicht fest | Ich lege sie vorab fest | V |
 | Node.js ist auf Windows nicht auffindbar, die Hooks in `.claude/hooks/` brauchen es | Die Git-Regeln stehen deshalb ausdrücklich in jedem Briefing | alle |
 
-## 4. Team
+## 4. Team und Arbeitsweise (seit 2026-12-18)
 
-Drei Umsetzer und ein Reviewer. Drei, weil es drei Bereiche mit wenig Berührung gibt: Tischlogik, STM32-Plattform und
-ESP32. Zwei Umsetzer wären möglich, der STM32-Teil wäre dann aber für einen zu gross.
+Die erste Fassung mit drei parallelen Umsetzern hat das Kontingent zu schnell verbraucht, und der Nutzer sah Ergebnisse
+erst am Ende grosser Pakete. Neu gilt:
 
-| Rolle | Bereich | Branch |
+| Rolle | Modell | Aufgabe |
 | --- | --- | --- |
-| Lead (ich) | Schnittstellen, Build-Gerüst, Doku, Zusammenführen; kein Feature-Code | `feature/firmware-v1` |
-| A «Tischlogik» | LIN, Bewegung, Sicherheit, Bedienung, Tischsimulator | `feature/fw-desk-logic` |
-| B «Plattform» | Protokoll-Codec, Link-Server, Speicher, STM32-Hardware | `feature/fw-primary-platform` |
-| C «Netzwerk» | ESP32-Firmware, Tests über beide Controller | `feature/fw-secondary` |
-| Reviewer | Prüfung gegen die Spec, nur Read/Grep/Glob | kein Schreibzugriff |
+| Lead | Hauptsession | Schritte schneiden, Verhalten mit dem Nutzer klären, Schnittstellen, Ergebnis prüfen, committen |
+| `firmware-coder` | Sonnet | schreibt genau einen Schritt mit Tests, höchstens etwa 300 Zeilen; immer nur einer gleichzeitig |
+| `reader` | Haiku | liest Dokumente, Code, Logs und Befehlsausgaben und antwortet kurz mit Fundstellen |
 
-Jeder Umsetzer arbeitet in einem eigenen Git-Worktree. Ich führe fertige Pakete lokal in `feature/firmware-v1` zusammen.
-Nach GitHub oder `main` geht nichts ohne deine Freigabe.
+1. Der Lead beschreibt das Verhalten des nächsten Schritts und die offenen Fragen. Der Nutzer entscheidet.
+2. Ein `firmware-coder` setzt den Schritt direkt auf `feature/firmware-v1` um, ohne Commit.
+3. Der Lead prüft und zeigt Diff und Testergebnis. Committet wird nach dem Okay des Nutzers.
+4. Pro Schritt laufen nur die betroffenen Tests, die Gesamtprüfung und ein Review einmal am Ende.
 
-## 5. Datei-Ownership
+Gemeinsames Wissen steht in `Vault/Team-Briefing Firmware.md`. Alle Agents lesen zuerst nur diese Notiz. Nach GitHub oder
+`main` geht nichts ohne Freigabe.
 
-Was hier nicht steht, ist für alle tabu, insbesondere `Pcb_Controller/`, `CAD/` und `tools/`.
+## 5. Tabu für Agents
 
-| Besitzer | Dateien und Ordner |
-| --- | --- |
-| Lead | `PLAN.md`, `Spec.md`, `README.md`, `Docs/`, `Vault/`, `.claude/agents/spec-reviewer.md` |
-| Lead | `Firmware/contracts/` (alle gemeinsamen Schnittstellen), `Firmware/tools/`, `Firmware/tests/CMakeLists.txt`, `Firmware/.clang-tidy` |
-| A | `Firmware/ST/core/lin/`, `Firmware/ST/core/desk/`, `Firmware/ST/core/hmi/` |
-| A | `Firmware/tests/lin/`, `Firmware/tests/desk/`, `Firmware/tests/hmi/`, `Firmware/tests/sim/` |
-| B | `Firmware/common/`, `Firmware/ST/core/link/`, `Firmware/ST/core/storage/`, `Firmware/ST/target/` |
-| B | `Firmware/tests/protocol/`, `Firmware/tests/link/`, `Firmware/tests/storage/` |
-| C | `Firmware/ESP32C3/`, `Firmware/tests/secondary/`, `Firmware/tests/e2e/` |
-| niemand | `Firmware/ST/Bekanntx/Bekanntx.ioc` bleibt unverändert; nötige Korrekturen gehen an mich |
+`Pcb_Controller/`, `CAD/`, `tools/` und `Firmware/ST/Bekanntx/Bekanntx.ioc`. `Firmware/contracts/`, `Firmware/tools/`, `Docs/`,
+`Vault/` und dieser Plan gehören dem Lead.
 
 ## 6. Gemeinsame Schnittstellen
 
@@ -118,13 +111,13 @@ Alle Befehle laufen über ein Skript, das in Paket V entsteht. `CHECK` steht fü
 | --- | --- | --- | --- |
 | V Vorbereitung und Schnittstellen | Lead | Freigabe | **fertig** |
 | A1 LIN-Master und Tischsimulator | A | V | **fertig** |
-| A2 Bewegung und Sicherheit | A | A1 | in Arbeit |
+| A2 Bewegung und Sicherheit | A | A1 | Entwurf, wird in kleinen Schritten neu aufgebaut |
 | A3 Bedienung: Tasten und Anzeige | A | A2 | offen |
 | B1 Protokoll-Codec | B | V | **fertig** |
-| B2 Link-Server und Speicher | B | B1 | in Arbeit |
+| B2 Link-Server und Speicher | B | B1 | **fertig** |
 | B3 STM32-Zielsystem | B | A3, B2 | offen |
 | C1 MQTT und Home Assistant | C | V | **fertig** |
-| C2 Link zum STM32 | C | B1, C1 | in Arbeit |
+| C2 Link zum STM32 | C | B1, C1 | Entwurf, zurückgestellt |
 | C3 Tests über beide Controller | C | A2, B2, C2 | offen |
 | R Review und Gesamtprüfung | Reviewer, Lead | B3, C3 | offen |
 | D Doku und Vault | Lead | R | offen |
@@ -240,24 +233,16 @@ ESP-Logik, Link-Server, Tischsteuerung und simulierter Tisch laufen zusammen in 
 - [ ] Architektur, Protokoll, README und Vault stimmen mit dem Code überein
 - [ ] Neue Notiz `Vault/Verifikation.md`: je VC-Nummer, was simuliert ist und was am Tisch noch zu prüfen ist
 
-## 8. Ablauf
+## 8. Reihenfolge
 
-```mermaid
-flowchart LR
-    V --> A1 --> A2 --> A3 --> B3 --> R --> D
-    V --> B1 --> B2 --> B3
-    V --> C1 --> C2 --> C3 --> R
-    B1 --> C2
-    A2 --> C3
-    B2 --> C3
-```
+1. A2 in kleinen Schritten: Hoch/Runter/Stopp, Überwachung und Fehler, Zielfahrt, Kalibrierung
+2. B3: lauffähige STM32-Firmware für erste Versuche auf der Platine. Ist die Platine schon da, kommt eine Firmware, die am LIN nur mithört, zuerst
+3. A3: Tasten und Display
+4. C2 und C3: Verbindung zum ESP32
+5. R und D: Gesamtprüfung, Review, Doku
 
-Parallel laufen zuerst A1, B1 und C1, danach A2, B2 und C2, danach A3 und C3. B3 folgt auf A3. Abhängige Pakete
-starten erst, wenn ich das vorherige geprüft und zusammengeführt habe.
-
-**Regeln für alle Umsetzer:** nur eigene Dateien ändern, Schnittstellen nur über mich, kleine Commits nach Conventional
-Commits auf dem eigenen Branch, kein Push. Die Rückmeldung enthält Ergebnis, Testausgabe und offene Punkte. Scheitert
-jemand zweimal am selben Problem, schneide ich das Paket neu zu oder frage dich.
+Die Entwürfe von A2 (`feature/fw-desk-logic`, `59e067e`) und C2 (`feature/fw-secondary`, `85b0e76`) sind ungeprüft. Sie dienen als
+Vorlage und werden nie als Ganzes übernommen. Die Branches `feature/fw-*` sind sonst erledigt.
 
 ## 9. Werkzeuge
 
@@ -291,3 +276,4 @@ Die Hersteller-Pakete liegen ausserhalb des Repos. Die Versionen stehen im Prüf
 | 2026-12-17 | Plan vom Nutzer freigegeben, Phase 2 begonnen |
 | 2026-12-17 | Paket V fertig: Werkzeuge in WSL, Schnittstellen, Build-Gerüst, Protokoll-Spec ergänzt, `Docs/mqtt-interface.md` neu. Die LYFT-Quellen liefern 5-ms-Raster, 100 ms Zyklus, rund 100 Schritte pro Zentimeter (nicht selbst gemessen) |
 | 2026-12-17 | B1, A1 und C1 zusammengeführt. B1 fand eine Lücke: Ein gekipptes Bit im Längenfeld kann die CRC-Prüfung überstehen, deshalb müssen Füllbytes jetzt null sein. C1 fand, dass Home Assistant mit der alten Discovery keine gültigen Cover-Befehle gesendet hätte |
+| 2026-12-18 | Parallelarbeit auf Wunsch des Nutzers beendet, neue Arbeitsweise (Abschnitt 4). Entwürfe von A2 und C2 gesichert, B2 zusammengeführt |

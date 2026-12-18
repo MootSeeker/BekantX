@@ -668,6 +668,8 @@ The primary controller shall:
 - breaking frame-layout changes require a protocol major-version change
 - new commands may be added without changing the frame layout
 - defined but unimplemented commands return `STATUS_UNSUPPORTED`, undefined opcodes return `STATUS_INVALID_OPCODE`; both without side effects
+- `MEMORY_READ` of an empty slot and `GET_POSITION` without a valid position return `STATUS_OK` with the respective valid field set to `0`
+- a repeated `STOP` is executed again, every other repeated request is only answered again
 - the length of a request payload must match the opcode exactly, otherwise `STATUS_INVALID_LENGTH`
 - both controllers shall validate the reported protocol version during startup
 
