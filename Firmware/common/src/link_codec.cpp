@@ -82,7 +82,8 @@ private:
 
 template <typename Io, typename... V> constexpr void Fields(Io& io, V&... fields) { (io.Field(fields), ...); }
 
-// Field lists in wire order, section 11 of the protocol document.
+// Field lists in wire order, sections 11 and 13.2 of the protocol document.
+template <typename Io> constexpr void Transfer(Io& io, EventPayload& p) { Fields(io, p.fault_code); }
 template <typename Io> constexpr void Transfer(Io& io, PingPayload& p) { Fields(io, p.nonce); }
 template <typename Io> constexpr void Transfer(Io& io, ProtocolInfo& p) {
     Fields(io, p.major, p.minor, p.max_frame_size, p.caps0, p.caps1);
@@ -203,6 +204,9 @@ DecodeResult DecodeFrame(const uint8_t* data, size_t size, Frame& out) {
     const uint16_t crc = Crc16(data, crc_offset);
     if (data[crc_offset] != Byte(crc, 0) || data[crc_offset + 1] != Byte(crc, 1)) return DecodeResult::kBadCrc;
 
+    const uint8_t* const padding = data + crc_offset + kCrcSize;
+    if (std::any_of(padding, data + size, [](uint8_t b) { return b != 0; })) return DecodeResult::kBadPadding;
+
     out = Frame{};  // no bytes of an earlier frame behind the payload
     out.type = static_cast<FrameType>(data[kOffType]);
     out.flags = data[kOffFlags];
@@ -238,6 +242,7 @@ template <typename T> bool Get(const Frame& frame, T& out) {
     template bool Get<T>(const Frame&, T&)
 // NOLINTEND(bugprone-macro-parentheses)
 
+BEKANTX_INSTANTIATE(EventPayload);
 BEKANTX_INSTANTIATE(PingPayload);
 BEKANTX_INSTANTIATE(ProtocolInfo);
 BEKANTX_INSTANTIATE(StatusSummary);

@@ -1,7 +1,8 @@
-// Payload encoding against bytes written by hand from section 11 of Docs/inter-controller-protocol.md.
+// Payload encoding against bytes written by hand from sections 11 and 13.2 of Docs/inter-controller-protocol.md.
 #include <doctest/doctest.h>
 
 #include <algorithm>
+#include <iterator>
 #include <cstring>
 #include <limits>
 #include <random>
@@ -50,6 +51,7 @@ TEST_CASE("every payload has the documented wire layout") {
     // Every byte of a field differs from its neighbours, so a swapped byte or field shows up.
     g_types_checked = 0;
 
+    CheckWire<1>(EventPayload{0x0201}, {0x01, 0x02});
     CheckWire<1>(PingPayload{0x04030201u}, {0x01, 0x02, 0x03, 0x04});
     CheckWire<5>(ProtocolInfo{0x11, 0x12, 0x13, 0x14, 0x15}, {0x11, 0x12, 0x13, 0x14, 0x15, 0x00, 0x00},
                  {0x11, 0x12, 0x13, 0x14, 0x15, 0xAA, 0xBB});

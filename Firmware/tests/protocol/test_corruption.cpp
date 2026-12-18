@@ -2,6 +2,7 @@
 #include <doctest/doctest.h>
 
 #include <algorithm>
+#include <iterator>
 #include <cstring>
 #include <memory>
 #include <random>
@@ -35,7 +36,11 @@ DecodeResult ReferenceResult(const std::vector<uint8_t>& b) {
     if (b[7] > 54 || b.size() < 10u + b[7]) return DecodeResult::kBadLength;
     const uint16_t crc = ReferenceCrc(b.data(), 8u + b[7]);
     const bool good = b[8u + b[7]] == (crc & 0xFF) && b[9u + b[7]] == (crc >> 8);
-    return good ? DecodeResult::kOk : DecodeResult::kBadCrc;
+    if (!good) return DecodeResult::kBadCrc;
+    for (size_t i = 10u + b[7]; i < b.size(); ++i) {
+        if (b[i] != 0) return DecodeResult::kBadPadding;
+    }
+    return DecodeResult::kOk;
 }
 
 std::vector<uint8_t> Encode(const Frame& frame) {
@@ -63,7 +68,7 @@ TEST_CASE("200000 random and mutated frames behave like the reference decoder") 
     std::mt19937 rng(20261217);
     const auto below = [&rng](unsigned n) { return static_cast<unsigned>(rng() % n); };
     const uint8_t types[] = {0x10, 0x11, 0x20, 0x30, 0x40};
-    int seen[6] = {};
+    int seen[7] = {};
     int mismatches = 0;
     int touched = 0;
     int wrong_content = 0;
@@ -87,6 +92,7 @@ TEST_CASE("200000 random and mutated frames behave like the reference decoder") 
             bytes = Encode(f);
             // 0 to 3 damaged bytes in the used part, then sometimes a cut or a lost byte.
             for (unsigned n = below(4); n > 0; --n) bytes[below(10u + f.len)] = static_cast<uint8_t>(rng());
+            if (below(8) == 0) bytes[below(64)] = static_cast<uint8_t>(rng());  // anywhere, also in the padding
             if (below(4) == 0) bytes.resize(below(65));
             if (below(8) == 0 && !bytes.empty()) bytes.erase(bytes.begin() + below(static_cast<unsigned>(bytes.size())));
         }
@@ -113,14 +119,14 @@ TEST_CASE("200000 random and mutated frames behave like the reference decoder") 
     CHECK(mismatches == 0);
     CHECK(touched == 0);
     CHECK(wrong_content == 0);
-    for (int i = 0; i < 6; ++i) {
+    for (int i = 0; i < 7; ++i) {
         CAPTURE(i);
         CHECK(seen[i] > 1000);
     }
 }
 
-// Outside LEN the CRC guarantees this for every frame. For LEN it holds for these frames only, see the
-// next test.
+// Outside LEN the CRC guarantees this for every frame, in the padding the check for zeros does. For LEN
+// see the next test.
 TEST_CASE("a single flipped bit is always rejected") {
     std::mt19937 rng(4711);
     int accepted = 0;
@@ -134,7 +140,7 @@ TEST_CASE("a single flipped bit is always rejected") {
             f.code = static_cast<uint8_t>(rng());
             Put(f, Build<decltype(count)::value, T>([&rng](auto) { return rng(); }));
             const std::vector<uint8_t> good = Encode(f);
-            for (size_t bit = 0; bit < 8 * (kHeaderSize + f.len + kCrcSize); ++bit) {
+            for (size_t bit = 0; bit < 8 * kTransactionSize; ++bit) {
                 std::vector<uint8_t> bad = good;
                 Flip(bad, bit);
                 Frame out;
@@ -148,9 +154,9 @@ TEST_CASE("a single flipped bit is always rejected") {
 }
 
 // A flip in LEN moves the place where the CRC is read, so the CRC alone cannot promise to catch it:
-// about 1 in 65536 payloads looks like a shorter valid frame. The fixed payload length per opcode is the
-// second barrier. This test keeps both halves of that argument true.
-TEST_CASE("a flipped LEN bit that fools the CRC is stopped by the payload length") {
+// about 1 in 65536 payloads looks like a shorter valid frame. The bytes left over behind that frame
+// give it away, and the fixed payload length per opcode is one more barrier.
+TEST_CASE("a flipped LEN bit that fools the CRC is stopped by the padding and by the payload length") {
     Frame header_only = MoveTo(0x44, 0x1234, 0);
     header_only.len = 2;
     const std::vector<uint8_t> shorter = Encode(header_only);
@@ -160,7 +166,9 @@ TEST_CASE("a flipped LEN bit that fools the CRC is stopped by the payload length
     wire[kLenOffset] ^= 0x04;  // 6 -> 2
 
     Frame out;
-    REQUIRE(DecodeFrame(wire.data(), wire.size(), out) == DecodeResult::kOk);
+    CHECK(DecodeFrame(wire.data(), wire.size(), out) == DecodeResult::kBadPadding);
+    // Without the bytes behind it, the frame is valid in itself.
+    REQUIRE(DecodeFrame(wire.data(), kHeaderSize + 2 + kCrcSize, out) == DecodeResult::kOk);
     CHECK(out.code == static_cast<uint8_t>(Opcode::kMoveToPosition));
     MoveToRequest request{};
     CHECK_FALSE(Get(out, request));
@@ -169,10 +177,10 @@ TEST_CASE("a flipped LEN bit that fools the CRC is stopped by the payload length
 TEST_CASE("no damage of up to two bits turns a motion request into another valid one") {
     std::mt19937 rng(99);
     int survivors = 0;
-    for (int i = 0; i < 10; ++i) {
+    for (int i = 0; i < 3; ++i) {
         const std::vector<uint8_t> good =
             Encode(MoveTo(static_cast<uint8_t>(rng()), static_cast<uint16_t>(rng()), static_cast<int32_t>(rng() % 6500)));
-        const size_t bits = 8 * (kHeaderSize + kWireSize<MoveToRequest> + kCrcSize);
+        const size_t bits = 8 * kTransactionSize;
         for (size_t a = 0; a < bits; ++a) {
             for (size_t b = a; b < bits; ++b) {
                 std::vector<uint8_t> bad = good;

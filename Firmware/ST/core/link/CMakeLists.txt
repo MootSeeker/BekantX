@@ -1,0 +1,3 @@
+add_library(bekantx_link_server STATIC src/link_server.cpp)
+target_include_directories(bekantx_link_server PUBLIC include)
+target_link_libraries(bekantx_link_server PUBLIC bekantx_contracts PRIVATE bekantx_common)
