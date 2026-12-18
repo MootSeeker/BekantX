@@ -11,9 +11,9 @@ ESP-IDF, C++ (dünnes C `main.c` → `Application`). Pfad: `Firmware/ESP32C3/Bek
 | `bekantx_mqtt` | `MqttService`, CommandHandler, CredentialStore, StatePublisher, HA-Discovery | umgesetzt (PR #2) |
 | `bekantx_utils` | `CppWrapper` C/C++-Bridge | umgesetzt |
 | SPI-Slave + Protokoll | – | **fehlt** (Phase 2) |
-| Deep Sleep / Power | Kconfig-Defaults vorhanden | Logik offen |
+| Deep Sleep / Power | entfernt (2026-12-17) | Der ESP32-C3 wacht nur über GPIO 0–5 auf, auf der Platine liegt dort kein Wecksignal |
 
-`sdkconfig.defaults`: MQTT `mqtt://homeassistant.local`, Prefix `bekantx`, Device `desk001`, QoS 1, HA-Discovery an, Sleep an (Wake GPIO 9, Level 0).
+`sdkconfig.defaults`: MQTT `mqtt://homeassistant.local`, Prefix `bekantx`, Device `desk001`, QoS 1, HA-Discovery an, kein Deep Sleep. LED: `BEKANTX_LED_GPIO` = 8, `BEKANTX_LED_COUNT` = 1.
 
 ## Historie
 1. FTM-Wi-Fi-Beispiel als Ausgangsbasis (Reste: `README.md` ist noch das FTM-Beispiel → ersetzen)
@@ -22,6 +22,6 @@ ESP-IDF, C++ (dünnes C `main.c` → `Application`). Pfad: `Firmware/ESP32C3/Bek
 4. PR #2: WiFi-Manager + MQTT-Service
 
 ## Nächste Schritte
-Siehe [[Offene Punkte]]: SPI-Slave-Transport nach [[Protokolle]], Lease-/Safety-Filter, Sleep, README bereinigen.
+Siehe [[Offene Punkte]]: SPI-Slave-Transport nach [[Protokolle]], Lease-/Safety-Filter.
 
 Zurück: [[00 Index]]

@@ -45,6 +45,18 @@ This specification does not require an interrupt line. Event delivery is poll-ba
 
 Hardware note: the board routes one optional line `FSPI_INT` (primary PB5, open-drain, to secondary GPIO9 with pull-up). It is reserved for a future wake/event signal and carries no protocol meaning in this version. GPIO9 is an ESP32-C3 strapping pin, so the primary must leave the line released while the secondary resets.
 
+### 2.3 Transaction Rules
+
+- one chip-select period transfers exactly 64 bytes in both directions; a shorter frame is padded with `0x00`
+- each transaction carries one frame from the secondary (request or poll) and one frame from the primary (response, event or idle)
+- the primary prepares its frame before chip select falls, so the answer to a request appears in a later transaction
+- the secondary evaluates the received frame of every transaction, not only of polls
+- the primary removes its frame from the queue only after a complete 64-byte transaction
+- an incomplete transaction is discarded without side effects and counted as a transport error
+- the secondary leaves at least `2 ms` between two transactions
+- a frame followed by padding bytes other than `0x00` is invalid and treated like a CRC error
+- a first received byte other than `0xA5` means "no frame", for example when the primary is off
+
 ## 3. Link Model
 
 ### 3.1 Direction and Ownership
@@ -123,7 +135,7 @@ Every request except `POLL` shall use a non-zero sequence number.
 ### 5.2 Poll Frame
 
 - TYPE: `0x11`
-- CODE: `CMD_POLL`
+- CODE: `CMD_POLL` (`0x00`)
 - ARG: `0x00`
 - LEN: `0`
 
@@ -135,6 +147,7 @@ The secondary controller uses `POLL` to retrieve the next queued response or eve
 - CODE: status code
 - ARG: echoed command opcode for which this response was generated
 - SEQ: copied from the originating request
+- LEN: `0` for every error status (`0x10` and above)
 
 ### 5.4 Event Frame
 
@@ -195,9 +208,9 @@ If the secondary controller detects an invalid CRC on a received frame:
 
 ### 7.2 Duplicate Handling
 
-The primary controller shall cache the last successfully processed request and response for each active remote lease.
+The primary controller shall cache the last successfully processed request and its response, with or without a lease.
 
-If it receives the same sequence number again for the same lease and the request payload matches the previously accepted request, it shall:
+If it receives a request whose sequence number, opcode and payload all match the cached request, it shall:
 
 - not execute the command a second time
 - replay the cached response instead
@@ -212,16 +225,20 @@ Commands requiring a valid lease:
 
 - `MOVE_UP`
 - `MOVE_DOWN`
-- `STOP`
 - `MOVE_TO_POSITION`
 - `MEMORY_RECALL`
 - `CALIBRATE_START`
+
+`STOP` does not need a lease. It is always accepted, with any `lease_id` including `0`, because stopping is always safe (SR-005, SR-007).
 
 ### 8.1 Lease Principles
 
 - only one secondary-side lease may be active at a time
 - lease ownership is enforced by the primary controller
 - lease expiration shall stop any remote-initiated motion safely
+- releasing a lease stops any motion that was started under it
+- a new `ACQUIRE_LEASE` replaces an existing lease and first stops any motion started under it; this is the normal case after a secondary reset
+- lease IDs are never `0`, and a replaced or expired ID is not accepted again
 - local user commands may preempt remote motion at any time
 
 ### 8.2 Lease Timing
@@ -242,19 +259,19 @@ Commands requiring a valid lease:
 | `0x01` | `STATUS_ACCEPTED` | Request accepted and execution started |
 | `0x02` | `STATUS_PENDING` | Request accepted but result not yet final |
 | `0x03` | `STATUS_IDLE` | No response or event pending |
-| `0x04` | `STATUS_REPLAYED` | Cached response replayed for duplicate request |
+| `0x04` | `STATUS_REPLAYED` | Reserved. A duplicate request is answered with the cached response unchanged |
 
 ### 9.2 Error Status Codes
 
 | Code | Name | Meaning |
 | --- | --- | --- |
-| `0x10` | `STATUS_INVALID_OPCODE` | Unknown command |
+| `0x10` | `STATUS_INVALID_OPCODE` | Opcode not defined in this document |
 | `0x11` | `STATUS_INVALID_LENGTH` | Payload length invalid |
 | `0x12` | `STATUS_INVALID_STATE` | Command not allowed in current state |
 | `0x13` | `STATUS_ACCESS_DENIED` | Command denied by policy or ownership rules |
 | `0x14` | `STATUS_BUSY` | Controller temporarily busy |
 | `0x15` | `STATUS_RANGE_ERROR` | Numeric value out of range |
-| `0x16` | `STATUS_UNSUPPORTED` | Command recognized but not implemented |
+| `0x16` | `STATUS_UNSUPPORTED` | Opcode defined, but not implemented on this controller |
 | `0x17` | `STATUS_SAFETY_REJECTED` | Command blocked for safety reasons |
 | `0x18` | `STATUS_FAULT_ACTIVE` | Active fault prevents execution |
 | `0x19` | `STATUS_LEASE_REQUIRED` | Command requires valid lease |
@@ -329,12 +346,13 @@ Request payload: none
 
 Response payload:
 
-- `s32 lower_limit_0_1mm`
+- `s32 lower_limit_0_1mm` (always `0`, the origin of the coordinate system)
 - `s32 upper_limit_0_1mm`
-- `u16 supply_mv`
+- `u16 supply_mv` (`0xFFFF`: not measurable on this hardware)
 - `u16 transport_error_count`
 - `u16 last_fault_code`
 - `u16 status_flags`
+- `s32 lower_limit_height_0_1mm` (height of the lower limit above the floor)
 
 #### `CMD_GET_FAULTS` (`0x05`)
 
@@ -428,9 +446,13 @@ Request payload:
 
 Response payload:
 
-- `u8 stop_state`
+- `u8 stop_state`: `0` already stopped, `1` stopping
+
+`reason_code`: `0` user, `1` network lost, `2` link lost, `3` other.
 
 Notes:
+
+- `lease_id` is not checked
 
 - `STOP` has highest remote priority
 - the primary controller shall acknowledge `STOP` even if motion is already stopped
@@ -467,7 +489,7 @@ Response payload:
 Request payload:
 
 - `u16 lease_id`
-- `u8 mode`
+- `u8 mode`: `0` normal, other values return `STATUS_RANGE_ERROR`
 
 Response payload:
 
@@ -503,7 +525,7 @@ Response payload:
 Request payload:
 
 - `u8 slot_index`
-- `u8 mode`
+- `u8 mode`: `0` store the current position (the position field is ignored), `1` store the given position
 - `u16 reserved`
 - `s32 stored_position_0_1mm`
 
@@ -569,17 +591,38 @@ If a remote-initiated move is active and the lease expires because keepalives ar
 
 ## 13. Fault and State Flags
 
-The exact bit assignments may be finalized later, but the protocol shall reserve bitfields for:
+The values are defined in `Firmware/contracts/include/bekantx/` (`desk_api.hpp`, `link_protocol.hpp`):
 
-- motion state
-- calibration validity
-- upper-limit reached
-- lower-limit reached
-- remote control active
-- local override active
-- collision or obstruction active
-- transport error observed
-- active desk fault
+| Field | Values |
+| --- | --- |
+| `system_state` | `0` boot, `1` startup, `2` ready, `3` restricted, `4` calibrating, `5` fault |
+| `motion_state` | `0` idle, `1` up, `2` down, `3` stopping, `4` calibrating |
+| `calibration_state` | `0` unknown, `1` valid, `2` running, `3` failed |
+| `accepted_motion_source` | `0` none, `1` local, `2` remote |
+| `limit_flags` | bit 0 upper limit, bit 1 lower limit |
+| `fault_flags` | bit 0 obstruction, 1 motor error, 2 drift, 3 LIN lost, 4 startup failed, 5 storage invalid, 6 position implausible, 7 internal |
+| `last_fault_code` | `0` none, otherwise bit number + 1 |
+| `status_flags` | bit 0 remote motion active, 1 local override, 2 position valid, 3 restricted, 4 lease active |
+| `capabilities_bitmap_0` | bit 0 memory, 1 calibration, 2 events |
+
+After an obstruction or drift fault, remote and automatic motion is refused with `STATUS_FAULT_ACTIVE` until `CLEAR_FAULTS` or a new local key press acknowledges it.
+
+### 13.1 Mapping of Desk Results to Status Codes
+
+| Result of the desk controller | Status |
+| --- | --- |
+| accepted | `STATUS_ACCEPTED` |
+| already at the target | `STATUS_OK` |
+| boot, startup or calibration running | `STATUS_INVALID_STATE` |
+| restricted mode | `STATUS_CALIBRATION_REQUIRED` |
+| fault active | `STATUS_FAULT_ACTIVE` |
+| target out of range, or already at the limit | `STATUS_RANGE_ERROR` |
+| local key in use | `STATUS_SAFETY_REJECTED` |
+| empty memory slot, or no such slot | `STATUS_NOT_FOUND` |
+
+### 13.2 Event Payload
+
+Events carry `u16 fault_code` as payload (`0` if not applicable). `ARG` is `0x00`.
 
 ## 14. Expected Secondary Controller Behavior
 
@@ -624,15 +667,15 @@ The primary controller shall:
 
 - breaking frame-layout changes require a protocol major-version change
 - new commands may be added without changing the frame layout
-- unsupported but well-formed commands shall return `STATUS_UNSUPPORTED`
+- defined but unimplemented commands return `STATUS_UNSUPPORTED`, undefined opcodes return `STATUS_INVALID_OPCODE`; both without side effects
+- `MEMORY_READ` of an empty slot and `GET_POSITION` without a valid position return `STATUS_OK` with the respective valid field set to `0`
+- a repeated `STOP` is executed again, every other repeated request is only answered again
+- the length of a request payload must match the opcode exactly, otherwise `STATUS_INVALID_LENGTH`
 - both controllers shall validate the reported protocol version during startup
 
 ## 18. Open Protocol Details
 
 The following details may still be refined during implementation without changing the overall protocol model:
 
-- exact capability bitmap assignments
-- exact bit definitions for fault and status flags
-- final numeric values for system-state enumerations
 - validated maximum SPI clock rate on production hardware
 - whether event queue depth should exceed one frame
