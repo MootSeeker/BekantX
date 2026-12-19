@@ -1,5 +1,7 @@
 # Entscheidungen (Decision Log)
 
+> Einträge zu ESP32-C3, SPI-Link, Lease, MQTT und ESP-IDF sind seit 2026-12-19 Historie ([[Entscheid - Nur Tischsteuerung]]). Die genannten Dateien `Docs/inter-controller-protocol.md` und `Docs/mqtt-interface.md` gibt es nur noch im Tag `archive/with-esp32`.
+
 | Datum | Entscheidung | Begründung |
 |---|---|---|
 | früh | Dual-Controller, Primary autoritativ | Safety/Echtzeit von IoT trennen |
@@ -48,5 +50,20 @@
 | 2026-11-21 | Aussen-GND bleibt ganzflächig und möglichst zusammenhängend (Nutzer: grosse GND-Flächen, Bahnen so führen, dass sie wenig zerschneiden; Verkleinern war ein Missverständnis und wurde zurückgenommen). Bahnen rechtwinklig mit 45°-Fasen, Teardrops an Vias | Bahnen im Weg der Fläche zerschneiden sie; In2 bleibt die geschlossene GND-Referenz |
 | 2026-11-21 | Lange, langsame Signale dürfen teilweise auf In1 (Plane-Lage `+3V3`/VCC) laufen, wenn das die GND-Flächen aussen weniger zerschneidet; nie USB, HF, Quarz, Speisungen, LIN-Bus; nie unter einer USB-/HF-Leitung auf F.Cu; die In1-Flächen müssen je ein Stück bleiben | Wunsch des Nutzers. In2 bleibt geschlossene GND-Referenz; ein schmaler Schlitz in der `+3V3`-Plane kostet weniger als zerschnittene GND-Flächen aussen |
 | 2026-11-21 | **6 Lagen** statt 4: F.Cu senkrecht / In1 `+3V3`+VCC / In2 waagrecht / In3 senkrecht / In4 GND / B.Cu waagrecht; eine Leiterbahn-Richtung je Lage, Speisungsbahnen und Plane-Stummel bleiben wie sie sind | Nutzer: Bahnen je Lage nur senkrecht oder nur waagrecht, damit die Planes möglichst zusammenhängen; auf 4 Lagen nicht routbar (86 offen). GND bleibt direkt unter B.Cu (In4). Kosten höher; die bewährte Schaltregler-Zelle (Review-Befunde) bleibt unverändert |
+| 2026-12-17 | SPI-Link: `Docs/inter-controller-protocol.md` gilt (ESP = Master, STM32 = Slave, Abfrage ohne Interrupt), nicht der `APPLICATION_PLAN.md` | Entscheid des Nutzers; passt zu Schaltplan und `.ioc` |
+| 2026-12-17 | Toleranz der Memory-Positionen **± 10 mm**, als Parameter | Entscheid des Nutzers |
+| 2026-12-17 | **Stopp braucht keine Lease** und wird immer angenommen | Stoppen ist immer sicher (SR-005, SR-007); vom Nutzer mit dem Plan freigegeben |
+| 2026-12-17 | Bedienung: Hoch/Runter nur solange gedrückt, M1–M4 kurz = anfahren, 3 s = speichern, jede Taste stoppt eine Automatikfahrt; ohne gültige Position nur Handbetrieb; bei Hindernis nur Stopp, keine Gegenfahrt | Mit dem Plan freigegeben |
+| 2026-12-17 | STM32-Firmware von Hand auf der ST-HAL, ohne CubeMX-Code; `.ioc` bleibt Quelle der Pinbelegung und wird per Skript verglichen | CubeMX ist nicht per Skript nutzbar; mit dem Plan freigegeben |
+| 2026-12-17 | Build und Tests laufen in WSL-Ubuntu über `Firmware/tools/check.sh` (STM32CubeG0 v1.6.3, ESP-IDF v6.0.3, doctest) | Auf Windows ist kein Compiler installiert |
+| 2026-12-18 | Firmware in **kleinen Schritten**: ein Coder-Agent (Sonnet), Leser-Agents (Haiku), gemeinsames [[Team-Briefing Firmware]]; der Nutzer entscheidet das Verhalten vorab und sieht den Diff vor dem Commit | Parallele Umsetzer haben das Kontingent zu schnell verbraucht; der Nutzer will direkter mitentwickeln |
+| 2026-12-18 | Gegenrichtung während der Fahrt: **nur Stopp**, für die neue Richtung muss neu gedrückt werden | Entscheid des Nutzers; keine Bewegung startet von selbst |
+| 2026-12-18 | Jeder Stopp vom ESP32 **hält immer an**, auch eine Fahrt mit den Tasten und auch bei Grund «Netz weg» | Entscheid des Nutzers, einfachste Regel. Folge: Ein defektes Netz kann die Tastenbedienung unterbrechen |
+| 2026-12-18 | Nach einem Hindernis ist zuerst **nur die Gegenrichtung** erlaubt, bis sich der Tisch wirklich wegbewegt hat oder der Fehler gelöscht wurde | Entscheid des Nutzers; verhindert erneutes Drücken gegen das Hindernis |
+| 2026-12-18 | Schieflage: Stopp ab **15 mm** Unterschied, bis am echten Tisch gemessen ist | Entscheid des Nutzers |
+| 2026-12-18 | Motorfehler oder unbekannter Motorzustand: **gesperrt, auch für die Tasten**, solange der Motor ihn meldet | Entscheid des Nutzers |
+| 2026-12-19 | **Nur Tischsteuerung: ESP32-C3 entfällt ganz** (Schaltplan, Platine, Firmware, Anforderungen); ein Elko statt vier; J10 an die hintere Kante; zuerst 4 Lagen | Entscheid des Nutzers, siehe [[Entscheid - Nur Tischsteuerung]]. Ersetzt die Entscheide zu Dual-Controller, SPI-Link, Lease, MQTT und 6 Lagen (falls 4 reichen) |
+| 2026-12-19 | Platine Rev. B auf **4 Lagen**: F.Cu waagrecht / In1 `+3V3`+VCC / In2 GND / B.Cu senkrecht | Ohne ESP32 geht das Routing auf 4 Lagen vollständig auf, die Innenlagen bleiben frei von Leiterbahnen; 6 Lagen wären teurer. Löst den Entscheid vom 2026-11-21 ab |
+| 2026-12-19 | J10 = **JST PH S3B-PH-K-S** (seitlicher Einschub, verpolsicher), Öffnung bündig mit der hinteren Kante | Hinter der Kante sind nur 4.5 mm frei; 2 A je Kontakt reichen für die 1-A-Sicherung. Der Stecker am Tisch selbst ist damit nicht festgelegt, das Kabel wird konfektioniert |
 
 Neue Einträge hier ergänzen. Zurück: [[00 Index]]

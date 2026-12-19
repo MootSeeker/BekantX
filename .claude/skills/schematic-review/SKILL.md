@@ -15,9 +15,9 @@ Read-only. Inputs: the root `.kicad_sch` (or a diff), the datasheets in `Docs/`,
 
 ## Checklist
 - **Power**: every supply pin connected, decoupling per pin, rail current budget vs regulator rating, regulator input/output caps per datasheet, protection (reverse polarity, OV, ESD), PWR_FLAGs, sequencing.
-- **MCU**: boot/strapping pins in safe state, reset circuit, clock source/load caps, unused pins handled, pin functions match `.ioc` / sdkconfig.
-- **Interfaces**: SPI roles (STM32 slave, ESP master) and direction of each line; CS_N pull-up; level compatibility (3.3 V everywhere?); LIN transceiver wiring/termination; USB D+/D- with ESD and series resistors; I2C pull-ups once.
-- **Safety**: nothing lets the secondary drive the desk bus; behaviour with the secondary unpowered/DNP (floating inputs? back-powering through SPI pins?).
+- **MCU**: boot/strapping pins in safe state, reset circuit, clock source/load caps, unused pins handled, pin functions match `.ioc`.
+- **Interfaces**: display SPI and I2C directions; level compatibility (3.3 V everywhere?); LIN transceiver wiring/termination; USB D+/D- with ESD and series resistors; I2C pull-ups once.
+- **Safety**: LIN stays recessive while the MCU is in reset; behaviour when only USB or only the desk supplies the board; no back-powering of the desk.
 - **Completeness**: footprint, value, MPN on every part; polarity/orientation notes; test points on rails and key signals; programming header; connector pinouts documented.
 - **Assumptions**: unverified desk interface items are labelled and tracked.
 

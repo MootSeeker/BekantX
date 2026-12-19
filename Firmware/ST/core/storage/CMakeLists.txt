@@ -1,0 +1,3 @@
+add_library(bekantx_storage STATIC src/settings_store.cpp)
+target_include_directories(bekantx_storage PUBLIC include)
+target_link_libraries(bekantx_storage PUBLIC bekantx_contracts PRIVATE bekantx_common)

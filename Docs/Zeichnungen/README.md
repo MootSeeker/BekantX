@@ -1,4 +1,4 @@
-# Gehäusezeichnungen (Rev. r3)
+# Gehäusezeichnungen (Rev. r4)
 
 Bemasste 2D-Konstruktionszeichnungen des Gehäuses, A3 quer, Masse in mm, deutsch. Sie werden aus dem parametrischen
 Modell `CAD/src/bekantx_enclosure.py` erzeugt (Ansichten per Projektion mit Verdeckt-Linien-Entfernung, Schnitte mit
@@ -24,7 +24,7 @@ Neu erzeugen (braucht Microsoft Edge für das PDF):
 Ein einzelnes Blatt (`assembly`, `case_views`, `case_sections`, `lid`, `keypad`) landet in `build/drawings/`, nicht hier.
 
 ## Grenzen
-- Allgemeintoleranz ± 0.2 mm ist ein Richtwert für den FDM-Druck, nicht gemessen. Die Spiele (Deckel 0.3, Schnapper, USB-C) sind Rechenwerte; gedruckt und für passend befunden ist nur Rev. 3 als Ganzes.
+- Allgemeintoleranz ± 0.2 mm ist ein Richtwert für den FDM-Druck, nicht gemessen. Die Spiele (Deckel 0.3, Schnapper, USB-C) sind Rechenwerte; gedruckt und für passend befunden ist nur Rev. 3 als Ganzes (r4 ist gleich bis auf das weggefallene zweite LED-Fenster).
 - Platine und Bauteile im Zusammenbau sind Hüllkörper des Gehäuse-Skripts, nicht das Layout.
 - Die Ansichten sind nach Beschriftung angeordnet, nicht streng nach der Projektionsmethode.
 - DXF-Dateien sind mit `ezdxf` gelesen und geprüft, aber nicht in einem CAD-Programm geöffnet.

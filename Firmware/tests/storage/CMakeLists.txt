@@ -1,0 +1,1 @@
+bekantx_add_test(test_storage LABEL storage SOURCES test_settings_store.cpp LIBS bekantx_storage bekantx_common)

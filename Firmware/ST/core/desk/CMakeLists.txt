@@ -1,0 +1,3 @@
+add_library(bekantx_desk STATIC src/desk_controller.cpp)
+target_include_directories(bekantx_desk PUBLIC include)
+target_link_libraries(bekantx_desk PUBLIC bekantx_lin bekantx_contracts)

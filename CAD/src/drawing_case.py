@@ -11,7 +11,7 @@ from drawing_common import (  # noqa: F401
 def sheet_case_views(parts) -> Sheet:
     case = parts["case"]
     sh = Sheet("case_views")
-    sh.frame(sheet_fields("Gehäuse – Ansichten", "Case r3 – Frontblock mit Arm (Druckteil 1 von 3)", "BX-ENC-110", 2,
+    sh.frame(sheet_fields("Gehäuse – Ansichten", "Case r4 – Frontblock mit Arm (Druckteil 1 von 3)", "BX-ENC-110", 2,
                           "PLA (Prototyp), PETG (Endteil)", "1:1"))
 
     # ---- front view: camera on the -Z side, the user's right is -X
@@ -136,7 +136,7 @@ def sheet_case_views(parts) -> Sheet:
          f"{fmt(ox_c)} (Mitte)", f"{fmt(P.ui_y)} (Mitte)"],
         ["OLED-Tasche (von innen)", "1", f"{fmt(oled_w)} × {fmt(oled_h)}, Boden {fmt(P.oled_bezel_t)}",
          f"{fmt(P.oled_glass_cx)} (Mitte)", f"{fmt(P.ui_y)} (Mitte)"],
-        ["LED-Fenster / -Schacht L1, L2", "2", f"Ø{fmt(P.led_window_d)} / Ø{fmt(P.led_tube_od)} aussen",
+        ["LED-Fenster / -Schacht L1", str(len(P.led_xy)), f"Ø{fmt(P.led_window_d)} / Ø{fmt(P.led_tube_od)} aussen",
          fmt(P.led_xy[0][0]), " / ".join(fmt(y) for _, y in P.led_xy)],
         ["Platinen-Dom S1–S3", "3", f"Ø{fmt(P.boss_d)}, Kernloch Ø{fmt(P.screw_pilot_d)}",
          " / ".join(fmt(x) for x, _ in P.pcb_boss_xy[:3]), fmt(P.pcb_boss_xy[0][1])],
@@ -178,7 +178,7 @@ def detail(sh, half, plane_dirs, axis, value, centre, half_size, paper_centre, s
 def sheet_case_sections(parts) -> Sheet:
     case = parts["case"]
     sh = Sheet("case_sections")
-    sh.frame(sheet_fields("Gehäuse – Schnitte und Details", "Case r3 – Frontblock mit Arm (Druckteil 1 von 3)",
+    sh.frame(sheet_fields("Gehäuse – Schnitte und Details", "Case r4 – Frontblock mit Arm (Druckteil 1 von 3)",
                           "BX-ENC-111", 3, "PLA (Prototyp), PETG (Endteil)", "2:1 / 5:1"))
     H, T = P.block_height, P.arm_thickness
     LZ = E.LEDGE_Z

@@ -1,11 +1,11 @@
 # Renderings and photos (README, blog posts, assembly guide)
 
-Board: `Pcb_Controller/BekantX.kicad_pcb` (6 layers, 2026-11-21). Enclosure: r3 (`CAD/src/bekantx_enclosure.py`).
+Board: `Pcb_Controller/BekantX.kicad_pcb` (Rev. B, 4 layers, 2026-12-19). Enclosure: r4 (`CAD/src/bekantx_enclosure.py`).
 About 2400 × 1350 px (kicad-cli delivers 2384 × 1320), transparent background (PNG).
 
 | File | Shows | Made with |
 |---|---|---|
-| `pcb_top.png` | board, front side (keys, OLED connector, LEDs) | kicad-cli |
+| `pcb_top.png` | board, front side (keys, OLED connector, LED) | kicad-cli |
 | `pcb_bottom.png` | board, back side (all other parts) | kicad-cli |
 | `pcb_iso_top.png` | board, front side, perspective | kicad-cli |
 | `pcb_iso_bottom.png` | board, back side, perspective | kicad-cli |
