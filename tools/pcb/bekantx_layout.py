@@ -35,7 +35,7 @@ NETCLASSES = {
     "Default": (0.15, 0.15, 0.5, 0.3, []),
     # 0.3 mm is the widest track that leaves a 0.5 mm pitch pad (QFN, FPC) straight with 0.2 mm clearance;
     # +3V3 is distributed by the plane on In1, the tracks are only the stubs to the vias
-    "Power": (0.3, 0.2, 0.6, 0.3, ["+3.3VA", "VCC_SPI"]),
+    "Power": (0.3, 0.2, 0.6, 0.3, []),
     # plane nets: every SMD pad gets its own via by drop_plane_vias(); the autorouter ignores this class
     # clearance 0.15 like Default (2026-11-18): 0.2 blocked the escape of fine-pitch pins next to decoupling pads
     "Planes": (0.3, 0.15, 0.6, 0.3, ["GND", "+3V3"]),
@@ -45,8 +45,7 @@ NETCLASSES = {
                                       "Net-(U20-CB)", "Net-(U9-~{SHDN})", "Net-(U20-~{SHDN})"]),
     "LIN": (0.3, 0.3, 0.6, 0.3, ["LINBUS", "Net-(D70-K)"]),
     # USB 2.0 full speed only (12 Mbit/s): no impedance control, 0.15 mm clearance is enough
-    "USB": (0.25, 0.15, 0.6, 0.3, ["USB*", "Net-(J1-D*", "Net-(U8-D*"]),
-    "RF": (0.35, 0.2, 0.6, 0.3, ["Net-(U2-LNA_IN)", "Net-(AE1-FEED)"]),
+    "USB": (0.25, 0.15, 0.6, 0.3, ["USB*", "Net-(J1-D*"]),
 }
 
 
