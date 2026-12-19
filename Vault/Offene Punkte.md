@@ -17,7 +17,7 @@ Siehe [[Entscheid - Nur Tischsteuerung]]. **Alle Punkte weiter unten, die ESP32,
 - [ ] **J10 nur bei ausgebauter Platine steckbar**: der schräge Armboden lässt dem Stecker 2.7 von 7.6 mm Weg. Reihenfolge in der Montageanleitung umgestellt (zuerst Kabel stecken, dann Platine). Wer das Kabel im eingebauten Zustand wechseln will, braucht eine Öffnung im Armboden oder einen anderen Platz für J10.
 - [ ] **Adern hinter J10**: Platz für rund 3 mm Biegeradius, also nur dünne Litzen. Steckergehäuse (4.8 mm) geht knapp durch den Kabelaustritt (5 mm). Masse von PHR-3 am echten Stecker nachmessen.
 - [ ] Gehäuse r4 drucken.
-- [ ] Import in Fusion 360
+- [x] (2026-12-19) Import in Fusion 360: Konstruktion «BekantX Gehäuse r4» im neuen Ordner «BekantX» (Projekt «Smart Home») mit Gehäuse, Deckel, Tastenmatte und Platine in Einbaulage, siehe [[Toolchain]].
 - [ ] ESP-Teil aus der Firmware entfernen
 - [ ] **Vor der Bestellung am Tisch messen**: Spannung, Steckerbelegung, LIN-Pegel. Zusätzlich fehlt das Datenblatt des LV2862 (12-V-Regler) in `Docs/datasheets/`.
 
