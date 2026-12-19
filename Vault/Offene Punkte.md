@@ -10,7 +10,8 @@ Siehe [[Entscheid - Nur Tischsteuerung]]. **Alle Punkte weiter unten, die ESP32,
 - [ ] Platine
 - [ ] Gehäuse r4
 - [ ] Import in Fusion 360
-- [ ] ESP-Teil aus der Firmware entfernen
+- [x] (2026-12-19) ESP-Teil aus der Firmware entfernt: ESP32-Projekt, SPI-Link, MQTT samt Tests und Specs; `Crc16` ist jetzt ein eigener Baustein in `Firmware/common`
+- [ ] Firmware-Prüfung mit echtem doctest, clang-tidy und cppcheck nachholen (fehlen in der WSL dieses Rechners, siehe [[Changelog Vault]])
 - [ ] **Vor der Bestellung am Tisch messen**: Spannung, Steckerbelegung, LIN-Pegel. Zusätzlich fehlt das Datenblatt des LV2862 (12-V-Regler) in `Docs/datasheets/`.
 
 ## Inkonsistenzen in den Docs

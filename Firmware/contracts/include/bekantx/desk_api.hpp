@@ -1,5 +1,4 @@
-// API of the desk controller (STM32). Implemented by desk::DeskController (package A2); used by the
-// local UI (A3), the link server (B2), the target (B3) and the end-to-end tests (C3).
+// API of the desk controller. Implemented by desk::DeskController; used by the local UI and the target.
 #pragma once
 
 #include <cstdint>
@@ -8,9 +7,11 @@ namespace bekantx::desk {
 
 // Positions are int32 in 0.1 mm above the lower limit of the desk.
 
+// kRemote: a caller that is not a key of the board, with the stricter rules below. Nothing uses it since the
+// ESP32 was removed (2026-12-19); it stays tested for a later service command over USB.
 enum class Source : uint8_t { kNone = 0, kLocal = 1, kRemote = 2 };
 
-enum class StopReason : uint8_t { kUser = 0, kNetworkLost = 1, kLinkLost = 2, kOther = 3 };
+enum class StopReason : uint8_t { kUser = 0, kOther = 1 };
 
 enum class SystemState : uint8_t {
     kBoot = 0,         // no LIN traffic yet
@@ -123,7 +124,7 @@ public:
     virtual bool PopEvent(DeskEvent& out) = 0;
 };
 
-// Stored desk positions. Implemented by storage::SettingsStore (package B2).
+// Stored desk positions. Implemented by storage::SettingsStore.
 class IMemorySlots {
 public:
     virtual ~IMemorySlots() = default;

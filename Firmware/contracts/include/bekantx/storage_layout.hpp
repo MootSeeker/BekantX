@@ -22,6 +22,6 @@ inline constexpr size_t kOffValidBitmap = 3;  // u8, bit n = slot n is used
 inline constexpr size_t kOffGeneration = 4;   // u16, newer = (int16_t)(a - b) > 0
 inline constexpr size_t kOffSlots = 8;        // 4 x s32, 0.1 mm above the lower limit
 inline constexpr size_t kOffReserved = 24;    // zero
-inline constexpr size_t kOffCrc = 62;         // u16, link::Crc16 over bytes 0..61, written last
+inline constexpr size_t kOffCrc = 62;         // u16, Crc16 over bytes 0..61, written last
 
 }  // namespace bekantx::storage

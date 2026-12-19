@@ -136,15 +136,15 @@ TEST_CASE("desk: the opposite direction only stops, nothing starts by itself") {
     CHECK(rig.sim.Violations() == 0);
 }
 
-TEST_CASE("desk: a remote stop with kNetworkLost ends a local motion") {
+TEST_CASE("desk: a remote stop ends a local motion") {
     DeskRig rig;
     StartMoving(rig, true, Source::kLocal);
-    CHECK(rig.ctl.Stop(Source::kRemote, StopReason::kNetworkLost));
+    CHECK(rig.ctl.Stop(Source::kRemote, StopReason::kOther));
     rig.RunHeld(Source::kLocal, 100);  // the local key keeps refreshing, to no effect
     REQUIRE(rig.Idle());
     rig.Run(600);
     CHECK_FALSE(rig.sim.Moving());
-    CHECK_FALSE(rig.ctl.Stop(Source::kRemote, StopReason::kNetworkLost));  // nothing moving: still allowed
+    CHECK_FALSE(rig.ctl.Stop(Source::kRemote, StopReason::kOther));  // nothing moving: still allowed
     CHECK(rig.sim.Violations() == 0);
 }
 
