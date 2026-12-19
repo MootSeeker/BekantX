@@ -1,4 +1,4 @@
-"""Fit check of the real board (STEP from KiCad) against the enclosure r3.
+"""Fit check of the real board (STEP from KiCad) against the enclosure r4.
 
   %USERPROFILE%/.venvs/bekantx-cad/Scripts/python.exe CAD/src/check_board_fit.py [CAD/BekantX_PCB.step]
 
@@ -64,6 +64,21 @@ def main() -> None:
         v = sum(volume(case & s) for s in moved.solids())
         worst = max(worst, v)
         print(f"  dx {dx:5.2f}  dz {dz:4.1f}   {v:8.3f}")
+    # J10: the sloping arm floor is behind the plug, so the cable must be plugged in before the board goes into the case
+    plug = env["desk_connector"]               # mated plug and the first bend of the wires
+    print("the same path with the cable plugged into J10 (plug and wire space, against the case):")
+    for dx, dz in ((-enc.USB_SLIDE, 16.0), (-enc.USB_SLIDE, 8.0), (-enc.USB_SLIDE, 4.0), (-enc.USB_SLIDE, 1.0),
+                   (-enc.USB_SLIDE, 0.0), (-enc.USB_SLIDE * 0.5, 0.0), (0.0, 0.0)):
+        v = volume(case & (Pos(dx, 0, dz) * plug))
+        worst = max(worst, v)
+        print(f"  dx {dx:5.2f}  dz {dz:4.1f}   {v:8.3f}")
+    back, rear = 0.0, enc.PCB_Y1 + P.j10_plug_out
+    while back < P.j10_depth and volume(case & enc.box(
+            P.j10_x - P.j10_w / 2, P.j10_x + P.j10_w / 2, enc.PCB_Y1, rear + back + 0.1,
+            enc.PCB_BOTTOM_Z, enc.PCB_BOTTOM_Z + P.j10_h)) < 1e-3:
+        back += 0.1
+    print(f"  board in place: the plug can move back {back:.1f} of {P.j10_depth} mm "
+          f"({'free' if back >= P.j10_depth else 'plug in or out only with the board out of the case'}; information)")
     print("RESULT:", "PASS" if worst < 1e-2 else f"FAIL (worst {worst:.3f} mm3)")
 
 

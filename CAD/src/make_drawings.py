@@ -1,4 +1,4 @@
-"""2D manufacturing drawings of the enclosure r3 (assembly, case, lid, keypad).
+"""2D manufacturing drawings of the enclosure r4 (assembly, case, lid, keypad).
 
 Reads the parametric model from bekantx_enclosure.py, projects it (hidden line removal) and writes dimensioned
 A3 sheets to Docs/Zeichnungen/: one PDF with all sheets, one SVG and one DXF per sheet.

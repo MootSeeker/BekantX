@@ -1,6 +1,6 @@
 # Renderings and photos (README, blog posts, assembly guide)
 
-Board: `Pcb_Controller/BekantX.kicad_pcb` (Rev. B, 4 layers, 2026-12-19). Enclosure: r3 (`CAD/src/bekantx_enclosure.py`).
+Board: `Pcb_Controller/BekantX.kicad_pcb` (Rev. B, 4 layers, 2026-12-19). Enclosure: r4 (`CAD/src/bekantx_enclosure.py`).
 About 2400 × 1350 px (kicad-cli delivers 2384 × 1320), transparent background (PNG).
 
 | File | Shows | Made with |

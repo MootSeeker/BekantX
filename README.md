@@ -24,7 +24,6 @@ positions, limits, obstruction detection and a small OLED display. It works on i
 > [!IMPORTANT]
 > On 2026-12-19 the optional ESP32-C3 (Wi-Fi, MQTT, Home Assistant) was removed to focus on desk control. The last
 > state with it is in the tag [`archive/with-esp32`](https://github.com/MootSeeker/BekantX/tree/archive/with-esp32).
-> Pictures and PDFs may still show Rev. A of the board until Rev. B is finished.
 
 The project is also an **experiment**: how far can an AI model take real hardware design? The schematic changes,
 the component placement, the PCB layout, the parametric 3D-printed enclosure and the fit checks between
@@ -183,7 +182,7 @@ wsl -d Ubuntu -- bash Firmware/tools/check.sh lint
 | Requirements and architecture | done, see `Docs/` |
 | Schematic | done; ERC 0 errors (28 old warnings) |
 | PCB layout Rev. B (4 layers) | done and reviewed in KiCad; DRC 0 errors, 0 unconnected, schematic parity OK; not yet manufactured |
-| Enclosure r3 | printed (PLA); case and lid fit; fit check against the 6-layer board passes in CAD; final print in PETG pending |
+| Enclosure r4 | same outer shape as r3 (printed in PLA, case and lid fit), one LED window less; fit check against board Rev. B passes in CAD; r4 not printed yet |
 | Bill of materials | 87 placements, 81 to populate; no supplier part numbers yet |
 | Assembly guide | written (German and English PDF); not yet tried with a populated board |
 | STM32 firmware | LIN master, manual motion, fault handling and settings storage, tested on a PC only; target code, display and buttons are missing |

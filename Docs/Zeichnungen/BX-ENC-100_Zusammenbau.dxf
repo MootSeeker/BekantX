@@ -489,7 +489,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461368.7809837963
+2461394.7321064817
   9
 $TDUCREATE
  40
@@ -497,7 +497,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461368.7809837963
+2461394.7321064817
   9
 $TDUUPDATE
  40
@@ -929,11 +929,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{692EC436-B834-411F-8D1E-A6C6AE828DD6}
+{BFFB4CF7-851F-49CE-86E1-4CB8E1304458}
   9
 $VERSIONGUID
   2
-{7F02580F-908A-47BE-936F-C51F30B696D2}
+{F8713EDF-793F-4CB4-AD9B-D457AC9B3882}
   9
 $EXTNAMES
 290
@@ -5571,7 +5571,7 @@ AcDbText
  40
 3.2
   1
-BekantX-Gehäuse r3 mit Platine (Zeichnungssatz)
+BekantX-Gehäuse r4 mit Platine (Zeichnungssatz)
  11
 233.0
  21
@@ -5887,7 +5887,7 @@ AcDbText
  40
 3.0
   1
-r3
+r4
  11
 326.5
  21
@@ -5971,7 +5971,7 @@ AcDbText
  40
 3.0
   1
-2026-11-23
+2026-12-19
  11
 351.5
  21
@@ -36927,7 +36927,7 @@ AcDbText
  40
 2.3
   1
-Gehäuse (Case r3)
+Gehäuse (Case r4)
  11
 46.2
  21
@@ -37101,7 +37101,7 @@ AcDbText
  40
 2.3
   1
-Deckel (Lid r3)
+Deckel (Lid r4)
  11
 46.2
  21
@@ -37275,7 +37275,7 @@ AcDbText
  40
 2.3
   1
-Tastenmatte (Keypad r3)
+Tastenmatte (Keypad r4)
  11
 46.2
  21
@@ -37449,7 +37449,7 @@ AcDbText
  40
 2.3
   1
-Platine BekantX, 6 Lagen
+Platine BekantX Rev. B, 4 Lagen
  11
 46.2
  21
@@ -40313,7 +40313,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-11-23T17:44:37.935129+00:00
+1.4.5 @ 2026-12-19T16:34:14.480798+00:00
   0
 VISUALSTYLE
   5
@@ -41025,7 +41025,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-11-23T17:44:37.977807+00:00
+1.4.5 @ 2026-12-19T16:34:14.512380+00:00
   0
 ENDSEC
   0

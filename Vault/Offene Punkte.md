@@ -10,7 +10,10 @@ Siehe [[Entscheid - Nur Tischsteuerung]]. **Alle Punkte weiter unten, die ESP32,
 - [x] (2026-12-19) Platine Rev. B auf **4 Lagen**: DRC mit Parität 0 Fehler / 0 offen, 8 Warnungen (Bestückungsdruck von J1/J10 an der Kante), siehe [[Hardware]].
 - [ ] **ASSUMPTION Lagenaufbau 4 Lagen** (JLC04161H-7628: 0.2104 mm Prepreg, 1.065 mm Kern): beim Bestellen mit dem Formular abgleichen.
 - [ ] **Fertigungsdaten neu erzeugen**: Gerber, Stückliste und Bestückungsdatei vom 2026-11-23 gehören zur Rev. A.
-- [ ] Gehäuse r4
+- [x] (2026-12-19) Gehäuse r4: Fenster und Lichtschacht der weggefallenen LED D1 entfernt, sonst gleich wie r3. Passprüfung mit der Platine Rev. B: 0 mm³. `cad-reviewer`: ein Major zur Montage von J10, gelöst durch die Reihenfolge.
+- [ ] **J10 nur bei ausgebauter Platine steckbar**: der schräge Armboden lässt dem Stecker 2.7 von 7.6 mm Weg. Reihenfolge in der Montageanleitung umgestellt (zuerst Kabel stecken, dann Platine). Wer das Kabel im eingebauten Zustand wechseln will, braucht eine Öffnung im Armboden oder einen anderen Platz für J10.
+- [ ] **Adern hinter J10**: Platz für rund 3 mm Biegeradius, also nur dünne Litzen. Steckergehäuse (4.8 mm) geht knapp durch den Kabelaustritt (5 mm). Masse von PHR-3 am echten Stecker nachmessen.
+- [ ] Gehäuse r4 drucken.
 - [ ] Import in Fusion 360
 - [ ] ESP-Teil aus der Firmware entfernen
 - [ ] **Vor der Bestellung am Tisch messen**: Spannung, Steckerbelegung, LIN-Pegel. Zusätzlich fehlt das Datenblatt des LV2862 (12-V-Regler) in `Docs/datasheets/`.

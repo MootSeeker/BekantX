@@ -60,7 +60,7 @@ Details and workflow: `Vault/Toolchain.md`. Output of generated artifacts (rende
 
 **Mechanical**
 - Units are millimetres. The enclosure is parametric (`build123d`), every dimension a named parameter; the PCB outline and mounting holes come from the board (`pcbnew`/STEP), not typed by hand.
-- Keep the existing enclosure style (r3: `CAD/BekantX_Case_r3`, `BekantX_Lid_r3`, `BekantX_Keypad_r3`; the original STLs are in tag `archive/pre-cleanup`). Export STEP **and** STL; check wall thickness, tolerances (printer clearance), and PCB-vs-enclosure collision before calling a part done.
+- Keep the existing enclosure style (current revision r4: `CAD/BekantX_Case_r4`, `BekantX_Lid_r4`, `BekantX_Keypad_r4`; r3 is the printed and approved one with the same outer shape; the original STLs are in tag `archive/pre-cleanup`). Export STEP **and** STL; check wall thickness, tolerances (printer clearance), and PCB-vs-enclosure collision before calling a part done.
 
 **Firmware**
 - C++17 without exceptions, RTTI and heap in the STM32 core; nothing blocking; hardware only through the ports in `Firmware/contracts`.

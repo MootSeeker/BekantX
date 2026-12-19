@@ -46,7 +46,7 @@ def isometric(sh: Sheet, shape, paper, scale):
 def sheet_assembly(parts) -> Sheet:
     case, lid, keypad, env = parts["case"], parts["lid"], parts["keypad"], parts["env"]
     sh = Sheet("assembly")
-    sh.frame(sheet_fields("Zusammenbau", "BekantX-Gehäuse r3 mit Platine (Zeichnungssatz)", "BX-ENC-100", 1,
+    sh.frame(sheet_fields("Zusammenbau", "BekantX-Gehäuse r4 mit Platine (Zeichnungssatz)", "BX-ENC-100", 1,
                           "siehe Stückliste", "2:1 / 5:1 / 1:2"))
     LZ, LT, T, H = E.LEDGE_Z, E.LEDGE_T, P.arm_thickness, P.block_height
 
@@ -112,10 +112,10 @@ def sheet_assembly(parts) -> Sheet:
     # ---- parts list and stack heights
     rows = [
         ["Pos.", "Anz.", "Benennung", "Bemerkung", "Zeichnung"],
-        ["1", "1", "Gehäuse (Case r3)", "gedruckt, PLA / PETG", "BX-ENC-110, -111"],
-        ["2", "1", "Deckel (Lid r3)", "gedruckt, PLA / PETG", "BX-ENC-120"],
-        ["3", "1", "Tastenmatte (Keypad r3)", "gedruckt, 6 Kappen", "BX-ENC-130"],
-        ["4", "1", "Platine BekantX, 6 Lagen", f"{fmt(P.pcb_width)} × {fmt(P.pcb_depth)} × {fmt(P.pcb_t)} mm", "Pcb_Controller/"],
+        ["1", "1", "Gehäuse (Case r4)", "gedruckt, PLA / PETG", "BX-ENC-110, -111"],
+        ["2", "1", "Deckel (Lid r4)", "gedruckt, PLA / PETG", "BX-ENC-120"],
+        ["3", "1", "Tastenmatte (Keypad r4)", "gedruckt, 6 Kappen", "BX-ENC-130"],
+        ["4", "1", "Platine BekantX Rev. B, 4 Lagen", f"{fmt(P.pcb_width)} × {fmt(P.pcb_depth)} × {fmt(P.pcb_t)} mm", "Pcb_Controller/"],
         ["5", "1", "OLED-Modul ER-OLED1.29-2", "Glas in die Tasche kleben", "Docs/datasheets/"],
         ["6", "8", f"Schraube M2.5 × {fmt(P.screw_len)}, Linsenkopf", "6 Platine (S1–S6), 2 Deckel; ISO 7045/14583", "–"],
         ["7", "2", "Senkholzschraube", f"Loch Ø{fmt(P.ear_hole_d)}, Senkung Ø{fmt(P.ear_cs_d)}; Länge nach Tischplatte", "–"],

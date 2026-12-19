@@ -28,9 +28,9 @@ EDGE = Path("C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe")
 
 # Parts outside the PCB, as in the assembly guide (Docs/Montageanleitung.md): qty, part, details, note
 EXTRA = [
-    ("1", "Enclosure case", "<code>BekantX_Case_r3</code> – printed, PLA (prototype) or PETG (final)", ""),
-    ("1", "Enclosure lid", "<code>BekantX_Lid_r3</code> – printed", ""),
-    ("1", "Keypad", "<code>BekantX_Keypad_r3</code> – printed, six button caps on one spine", ""),
+    ("1", "Enclosure case", "<code>BekantX_Case_r4</code> – printed, PLA (prototype) or PETG (final)", ""),
+    ("1", "Enclosure lid", "<code>BekantX_Lid_r4</code> – printed", ""),
+    ("1", "Keypad", "<code>BekantX_Keypad_r4</code> – printed, six button caps on one spine", ""),
     ("1", "OLED display module", "EastRising ER-OLED1.29-2, 1.29\" 128 × 64, 16-pin FPC", "mates with J3"),
     ("8", "Screw M2.5 × 6, pan head", "ISO 7045 or ISO 14583; 6 for the board, 2 for the lid; self-tapping into the plastic", ""),
     ("2", "Countersunk wood screw", "hole 4.5 mm, countersink 8.5 mm; length to suit the desktop", ""),
