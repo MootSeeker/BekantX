@@ -1,5 +1,15 @@
 # Offene Punkte
 
+## Umbau Rev. B: nur Tischsteuerung (seit 2026-12-19)
+Siehe [[Entscheid - Nur Tischsteuerung]]. **Alle Punkte weiter unten, die ESP32, Antenne, Quarz Y1, Flash U3, SK6812 (D1), USB-Umschalter U8, SPI-Link, MQTT oder WLAN betreffen, sind damit hinfällig**; sie bleiben als Historie stehen.
+- [x] Anforderungen, Architektur, Spec, README, Skills angepasst
+- [ ] Schaltplan und `.ioc`
+- [ ] Platine
+- [ ] Gehäuse r4
+- [ ] Import in Fusion 360
+- [ ] ESP-Teil aus der Firmware entfernen
+- [ ] **Vor der Bestellung am Tisch messen**: Spannung, Steckerbelegung, LIN-Pegel. Zusätzlich fehlt das Datenblatt des LV2862 (12-V-Regler) in `Docs/datasheets/`.
+
 ## Inkonsistenzen in den Docs
 - [x] SPI: `inter-controller-protocol.md` gilt (ESP = Master, kein IRQ), siehe [[Entscheidungen]] (2026-12-17). `APPLICATION_PLAN.md` wird mit Paket C2 angepasst.
 - [ ] `architecture.md` nennt HA-Modell (MQTT/native/custom) als offen, Code nutzt MQTT.

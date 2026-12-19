@@ -13,7 +13,7 @@ Read-only. Input: a branch/PR/diff. Use `git diff main...HEAD --stat` first, the
 - **Concurrency**: shared state protected or atomic, queues bounded, no blocking call in an ISR or in the SPI/LIN servicing path, priority inversion, watchdog fed from the right place.
 - **Resources**: stack sizes, heap use (no steady-state allocation on the primary), buffer bounds, integer overflow/underflow/sign (positions are s32 in 0.1 mm), string handling.
 - **Errors**: every `esp_err_t`/HAL return checked; failure leaves a consistent state; invalid persisted data handled.
-- **Security**: no credentials in logs or repo; MQTT/portal input validated; no unbounded input.
+- **Security**: no credentials in logs or repo; input over USB/UART validated; no unbounded input.
 - **Config**: pins and topics via Kconfig; consistent with `.ioc`/schematic.
 - **Tests**: pure logic covered; the change's edge cases (timeout, duplicate, corrupt frame, reset) are tested or listed as gaps.
 - **Maintainability**: naming, size of functions, dead code, comments that explain why, docs updated.

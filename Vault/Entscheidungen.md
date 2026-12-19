@@ -60,5 +60,6 @@
 | 2026-12-18 | Nach einem Hindernis ist zuerst **nur die Gegenrichtung** erlaubt, bis sich der Tisch wirklich wegbewegt hat oder der Fehler gelöscht wurde | Entscheid des Nutzers; verhindert erneutes Drücken gegen das Hindernis |
 | 2026-12-18 | Schieflage: Stopp ab **15 mm** Unterschied, bis am echten Tisch gemessen ist | Entscheid des Nutzers |
 | 2026-12-18 | Motorfehler oder unbekannter Motorzustand: **gesperrt, auch für die Tasten**, solange der Motor ihn meldet | Entscheid des Nutzers |
+| 2026-12-19 | **Nur Tischsteuerung: ESP32-C3 entfällt ganz** (Schaltplan, Platine, Firmware, Anforderungen); ein Elko statt vier; J10 an die hintere Kante; zuerst 4 Lagen | Entscheid des Nutzers, siehe [[Entscheid - Nur Tischsteuerung]]. Ersetzt die Entscheide zu Dual-Controller, SPI-Link, Lease, MQTT und 6 Lagen (falls 4 reichen) |
 
 Neue Einträge hier ergänzen. Zurück: [[00 Index]]

@@ -19,8 +19,8 @@ description: Choose and verify electronic components (MPN, package, footprint, a
 5. Add open verification items (e.g. "LIN transceiver voltage range vs desk bus: unmeasured") to `Vault/Offene Punkte.md`.
 
 ## BOM
-Export from KiCad: `kicad-cli sch export bom` (root sheet) with fields `Reference,Value,Footprint,MPN,LCSC,Quantity`. Check for missing MPN/footprint, DNP flags (the secondary-controller section stays DNP-able, see `Vault/Entscheidungen.md`).
+Export from KiCad: `kicad-cli sch export bom` (root sheet) with fields `Reference,Value,Footprint,MPN,LCSC,Quantity`. Check for missing MPN/footprint, DNP flags.
 
 ## Project-specific
-- Primary: STM32G0B1KBU (UFQFPN32, see `Firmware/ST/Bekanntx/Bekanntx.ioc`). Secondary: ESP32-C3 module (use a certified module with antenna, keep antenna keep-out).
+- MCU: STM32G0B1KBU (UFQFPN32, see `Firmware/ST/Bekanntx/Bekanntx.ioc`).
 - Desk-facing parts (LIN PHY, supply, connector) depend on unmeasured desk values: design for a wide input range and mark `ASSUMPTION`.
