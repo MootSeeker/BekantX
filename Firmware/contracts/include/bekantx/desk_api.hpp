@@ -7,7 +7,7 @@ namespace bekantx::desk {
 
 // Positions are int32 in 0.1 mm above the lower limit of the desk.
 
-// kRemote: a caller that is not a key of the board, with the stricter rules below. Nothing uses it since the
+// kRemote: a caller that is not a key of the board, with stricter rules (see IDeskController). Nothing uses it since the
 // ESP32 was removed (2026-12-19); it stays tested for a later service command over USB.
 enum class Source : uint8_t { kNone = 0, kLocal = 1, kRemote = 2 };
 

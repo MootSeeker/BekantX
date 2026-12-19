@@ -95,7 +95,8 @@ Alle Befehle laufen über ein Skript, das in Paket V entsteht. `CHECK` steht fü
 | A1 LIN-Master und Tischsimulator | A | V | **fertig** |
 | A2 Bewegung und Sicherheit | A | A1 | in Arbeit: Schritte 1 (Hoch, Runter, Stopp) und 2 (Hindernis, Motorfehler, Schieflage) **fertig**, es folgen seltene Fehlerfälle, Zielfahrt, Kalibrierung |
 | A3 Bedienung: Tasten und Anzeige | A | A2 | offen |
-| B2 Link-Server und Speicher | B | B3 STM32-Zielsystem | B | A3, B2 | offen |
+| B2 Speicher (bis 2026-12-19 auch der Link-Server) | B | V | **fertig** |
+| B3 STM32-Zielsystem | B | A3, B2 | offen |
 | R Review und Gesamtprüfung | Reviewer, Lead | B3 | offen |
 | D Doku und Vault | Lead | R | offen |
 
@@ -202,7 +203,7 @@ Die Hersteller-Pakete liegen ausserhalb des Repos. Die Versionen stehen im Prüf
 | --- | --- |
 | 2026-12-17 | Plan erstellt |
 | 2026-12-17 | Plan vom Nutzer freigegeben, Phase 2 begonnen |
-| 2026-12-17 | Paket V fertig: Werkzeuge in WSL, Schnittstellen, Build-Gerüst, Protokoll-Spec ergänzt, `Docs/mqtt-interface.md` neu. Die LYFT-Quellen liefern 5-ms-Raster, 100 ms Zyklus, rund 100 Schritte pro Zentimeter (nicht selbst gemessen) |
+| 2026-12-17 | Paket V fertig: Werkzeuge in WSL, Schnittstellen, Build-Gerüst, Protokoll-Spec ergänzt, `Docs/mqtt-interface.md` neu (beide am 2026-12-19 wieder entfernt). Die LYFT-Quellen liefern 5-ms-Raster, 100 ms Zyklus, rund 100 Schritte pro Zentimeter (nicht selbst gemessen) |
 | 2026-12-17 | B1, A1 und C1 zusammengeführt. B1 fand eine Lücke: Ein gekipptes Bit im Längenfeld kann die CRC-Prüfung überstehen, deshalb müssen Füllbytes jetzt null sein. C1 fand, dass Home Assistant mit der alten Discovery keine gültigen Cover-Befehle gesendet hätte |
 | 2026-12-18 | Parallelarbeit auf Wunsch des Nutzers beendet, neue Arbeitsweise (Abschnitt 4). Entwürfe von A2 und C2 gesichert, B2 zusammengeführt |
 | 2026-12-19 | Entscheid des Nutzers: ESP32-C3 entfällt. ESP-Firmware, SPI-Link, MQTT und ihre Tests entfernt, Plan auf den STM32 gekürzt |
