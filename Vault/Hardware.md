@@ -11,16 +11,16 @@ Sheets: `BekantX` (Root), `microcontroller`, `powerSupply`, `Connector`, `hmi`.
 ## Layout Rev. B (2026-12-19)
 `Pcb_Controller/BekantX.kicad_pcb`: 104 Teile und Testpunkte + 6 Bohrungen, 129 × 38 mm mit USB-Nase, **4 Lagen**. Umriss, Bohrungen, Tasten, OLED, D5 und USB-C liegen wie bei Rev. A. Der Umbau ist als Skript festgehalten (`tools/pcb/bekantx_rev_b.py`, Ablauf in [[Toolchain]]).
 
-- **Lagen** (1.6 mm, ASSUMPTION Aufbau JLC04161H-7628): F.Cu Signale **waagrecht** / In1 `+3V3`-Plane und VCC-Fläche / In2 GND-Plane / B.Cu Signale **senkrecht** und alle übrigen Teile. Beide Innenlagen tragen keine Leiterbahn, `+3V3`, VCC und GND sind dort je ein Stück. Gemessen: F.Cu 709 mm in Richtung, 62 mm dagegen; B.Cu 524 / 286 mm (dagegen sind vor allem Speisung und Pad-Ausfahrten).
-- **GND aussen:** F.Cu 1 Stück (82 % der Fläche), B.Cu 4 Stücke (75 %). Stitching-Vias im 5-mm-Raster.
+- **Lagen** (1.6 mm, ASSUMPTION Aufbau JLC04161H-7628): F.Cu Signale **waagrecht** / In1 `+3V3`-Plane und VCC-Fläche / In2 GND-Plane / B.Cu Signale **senkrecht** und alle übrigen Teile. Beide Innenlagen tragen keine Leiterbahn, `+3V3`, VCC und GND sind dort je ein Stück. Gemessen: F.Cu 709 mm in Richtung, 62 mm dagegen; B.Cu 526 / 280 mm (dagegen sind vor allem Speisung und Pad-Ausfahrten).
+- **GND aussen:** F.Cu 1 Stück (82 % der Fläche), B.Cu 4 Stücke (74 %). Stitching-Vias im 5-mm-Raster.
 - **J10** (JST PH S3B-PH-K-S, seitlicher Einschub) sitzt auf der Rückseite, Öffnung bündig mit der hinteren Kante. Belegung: 1 VDESK, 2 GND, 3 LIN (**ASSUMPTION**). Sicherung F1, TVS D6, C28 und die LIN-ESD-Diode D7 liegen direkt davor. Dafür verschoben: F1, C28, D6, D7, R20, R21, R37.
 - **VIN** läuft von der TVS als 0.5-mm-Leitung auf F.Cu zur Diode D4.
 - **Ein Elko** (C40, 22 µF/63 V) statt vier. Höchstes Teil der Rückseite 6.3 mm (Grenze 7.0 mm).
-- **USB** direkt von J1 über U4 zum STM32; D+/D− als Paar auf F.Cu (Full Speed, keine Impedanzvorgabe).
+- **USB** direkt von J1 über U4 zum STM32; D+/D− als Paar auf F.Cu (Full Speed, keine Impedanzvorgabe). Darunter liegt auf ganzer Länge die `+3V3`-Plane: die VCC-Fläche endet seit dem Review bei y 22.8, U20 und R40 bekommen VCC über eigene 0.5-mm-Leitungen auf B.Cu.
 - **UART-Testpunkte** TP14 (TXD) und TP15 (RXD) ersetzen die Verbindung zum ESP. SWD über J2 (Tag-Connect TC2030).
 - **Netzklassen** (`BekantX.kicad_pro`): Default 0.15/0.15 mm, Via 0.5/0.3; `+12V`/`VBUS` 0.4; Hochvolt (`VDESK`, `VIN`, `VCC`, Schaltknoten, bis 53 V an der TVS) 0.5 mm mit 0.3 mm Abstand; LIN 0.3/0.3; USB 0.25/0.15; GND/`+3V3` 0.15 mm Abstand.
-- **Layout-Regeln des Nutzers** eingehalten: keine Ecke mit 90° oder spitzer, Leiterbahnen ≥ 0.15 mm, Teardrops an 305 Übergängen, Referenzen und Titelblock im Bestückungsdruck. 27 Leiterbahnenden liegen mehr als 0.02 mm neben der Pad- oder Via-Mitte.
-- **Zahlen**: 361 Vias. DRC mit Schaltplan-Parität: 0 Fehler, 0 offen, 0 Paritätsfehler, 8 Warnungen (Bestückungsdruck von J1 und J10 an der Platinenkante).
+- **Layout-Regeln des Nutzers** eingehalten: keine Ecke mit 90° oder spitzer, Leiterbahnen ≥ 0.15 mm, Teardrops an 299 Übergängen, Referenzen und Titelblock im Bestückungsdruck. 27 Leiterbahnenden liegen mehr als 0.02 mm neben der Pad- oder Via-Mitte.
+- **Zahlen**: 365 Vias. DRC mit Schaltplan-Parität: 0 Fehler, 0 offen, 0 Paritätsfehler, 8 Warnungen (Bestückungsdruck von J1 und J10 an der Platinenkante).
 - **Nicht geprüft**: EMV, Erwärmung, reale Fertigungsregeln beim Bestellen, jede Messung an Hardware.
 
 ## Speisung und Schutz (Stand 2026-11-13)

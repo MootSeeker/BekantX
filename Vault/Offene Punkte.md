@@ -8,6 +8,9 @@ Siehe [[Entscheid - Nur Tischsteuerung]]. **Alle Punkte weiter unten, die ESP32,
 - [ ] USB ohne Quarz: in CubeMX prüfen, dass der USB-Takt aus HSI48 mit CRS kommt.
 - [ ] Nur USB, kein Tisch: `+12V` erreicht nur etwa 4 V und hält LIN über R71 auf diesem Pegel. J10 erst an den Tisch stecken, wenn USB getrennt ist, bis das Verhalten gemessen ist.
 - [x] (2026-12-19) Platine Rev. B auf **4 Lagen**: DRC mit Parität 0 Fehler / 0 offen, 8 Warnungen (Bestückungsdruck von J1/J10 an der Kante), siehe [[Hardware]].
+- [x] (2026-12-19) `pcb-reviewer` zu Rev. B: PASS WITH NOTES, kein Blocker. Major behoben: das USB-Paar kreuzte auf In1 zweimal die Trennung `+3V3`/VCC. Ebenfalls behoben: je ein GND-Via mehr an D20, C17, C18, zwei an der TVS D6; Labels TXD/SDA eindeutig; doppelte Leiterstücke entfernt.
+- [ ] Review Rev. B, bewusst so gelassen: USB-Paar rechnerisch rund 100 Ω statt 90 Ω (nur Full Speed); Leitungen unter den Bohrungsrändern H2/H5 auf F.Cu (dort liegt der Kunststoffdom, der Schraubenkopf sitzt hinten); Text zur J10-Belegung hinten 39 mm vom Stecker weg (kein Platz, vorne steht sie direkt an den Stiften); elf Referenzen mit 0.8 mm Schrift; keine Passermarken. QR-Code (0.22 mm je Modul) am Muster scannen.
+- [ ] Footprint J10 gegen das JST-Datenblatt prüfen (liegt nicht im Repo).
 - [ ] **ASSUMPTION Lagenaufbau 4 Lagen** (JLC04161H-7628: 0.2104 mm Prepreg, 1.065 mm Kern): beim Bestellen mit dem Formular abgleichen.
 - [ ] **Fertigungsdaten neu erzeugen**: Gerber, Stückliste und Bestückungsdatei vom 2026-11-23 gehören zur Rev. A.
 - [ ] Gehäuse r4
