@@ -4,8 +4,7 @@ Interfaces between the firmware packages. Owned by the lead (see `PLAN.md`): req
 
 | Header | Content | Implemented by |
 | --- | --- | --- |
-| `link_protocol.hpp` | Opcodes, codes, payload types of the SPI link | - |
-| `link_codec.hpp` | CRC, frame and payload encoding | `Firmware/common` |
+| `crc16.hpp` | CRC-16 of the stored settings | `Firmware/common` |
 | `desk_api.hpp` | `IDeskController`, `IMemorySlots`, states and faults | `core/desk`, `core/storage` |
 | `ports.hpp` | Clock, LIN, EEPROM, display, keys, LED | `ST/target`, fakes in tests |
 | `storage_layout.hpp` | EEPROM record | `core/storage` |
@@ -31,16 +30,6 @@ class bekantx::ui::UiController final {
     void Tick();
 };
 
-// core/link/include/link/link_server.hpp   (B)
-class bekantx::link::LinkServer final {
-    LinkServer(desk::IDeskController&, desk::IMemorySlots&, port::IClock&);
-    // One chip-select period. `rx` holds kTransactionSize bytes if `complete`, otherwise it is ignored.
-    void OnTransaction(const uint8_t* rx, bool complete);
-    // Frame for the next chip-select period. It is consumed when OnTransaction(.., true) follows.
-    void PrepareTx(uint8_t (&tx)[kTransactionSize]);
-    void Tick();                 // lease expiry, events
-};
-
 // core/storage/include/storage/settings_store.hpp   (B)
 class bekantx::storage::SettingsStore final : public desk::IMemorySlots {
     SettingsStore(port::IByteStore&, port::IClock&);
@@ -48,13 +37,9 @@ class bekantx::storage::SettingsStore final : public desk::IMemorySlots {
     void Tick();                 // writes pending changes page by page
     bool WriteFailed() const;
 };
-
-// ESP32C3/BekantX/components/bekantx_link/include/bekantx_link/link_client.hpp   (C)
-// Hardware-independent, no ESP-IDF include, so the end-to-end tests can run it on the PC.
 ```
 
 ## Threading on the STM32
 
 Single main loop, no RTOS. Interrupts only move bytes and set flags. Every class above is called from
-the main loop only. The SPI slave interrupt swaps prepared buffers; the main loop calls `OnTransaction`
-and then `PrepareTx`. The master leaves at least 2 ms between transactions.
+the main loop only.

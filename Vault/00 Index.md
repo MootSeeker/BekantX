@@ -30,7 +30,7 @@ Die normativen Specs bleiben in `Docs/`. Der Vault fasst zusammen, hält Entsche
 
 ## Repo-Struktur
 ```
-CAD/            Gehäuse r3 (STEP/STL), Board-STEP, board_interface.json; Quellen in CAD/src
+CAD/            Gehäuse r4 (STEP/STL; r3 = gedruckter Stand), Board-STEP, board_interface.json; Quellen in CAD/src
 Docs/           Specs, drawio, Montageanleitung (de), Assembly Guide (en, PDF), Stückliste (PDF); bilder/ (Renderings, Fotos), datasheets/
 Firmware/ST/Bekanntx       STM32CubeMX (.ioc, Quelle der Pinbelegung)
 Firmware/ST/core, contracts, tests   Firmware-Logik, Schnittstellen, Tests am PC

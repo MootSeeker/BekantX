@@ -8,7 +8,7 @@ def sheet_keypad(parts) -> Sheet:
     kp = E.keypad_for_print(parts["keypad"])
     bb = kp.bounding_box()
     sh = Sheet("keypad")
-    sh.frame(sheet_fields("Tastenmatte", "Keypad r3 – Tastenkappen (Druckteil 3 von 3)",
+    sh.frame(sheet_fields("Tastenmatte", "Keypad r4 – Tastenkappen (Druckteil 3 von 3)",
                           "BX-ENC-130", 5, "PLA (Prototyp), PETG (Endteil)", "2:1 / 5:1"))
     yp = lambda y: 2 * P.ui_y - y                                   # noqa: E731  case Y -> print Y
     zp = lambda z: E.KEYPAD_BASE_Z - z                              # noqa: E731  case Z -> print Z

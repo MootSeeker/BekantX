@@ -110,6 +110,10 @@ Das Board Rev. 1 ist: Lauf mit 0.15-mm-Regeln (4 offen nach Freerouting) + `beka
 
 **`build/` ist reiner Arbeitsraum** (git-ignoriert, alles neu erzeugbar). Am 2026-11-22 von 1.4 GB geleert; nichts davon wird gebraucht. Freerouting-JAR und JDK liegen in `~/tools`, nicht in `build/`.
 
+**Fusion 360 (2026-12-19)**: Die Konstruktion «BekantX Gehäuse r4» ist ein **Abzug zum Ansehen und Messen**, Quelle bleibt `CAD/src/bekantx_enclosure.py`. Änderungen in Fusion fliessen nicht zurück, nach einer neuen Revision neu importieren.
+- Teile in Einbaulage: `CAD/src/export_board_frame.py build/blog/asm` (Gehäuse, Deckel, Tastenmatte) und `CAD/BekantX_PCB.step` haben dasselbe Koordinatensystem, also ohne Verschieben importieren. Die Dateien `CAD/BekantX_*_r4.step` liegen dagegen in Drucklage.
+- Der MCP-Server von Fusion läuft lokal (`http://127.0.0.1:27182/mcp`), Importe gehen per Skript über `importManager.importToTarget`.
+
 ## Schaltplan-Edits per Skript
 - `tools/sch/sch_edit.py`: editiert `.kicad_sch` auf Textebene (Blöcke klonen/löschen, Symbole, Labels, Drähte setzen), ohne die Datei neu zu serialisieren. Pin-Positionen werden aus `lib_symbols` berechnet; die Transformation ist gegen alle bestehenden Sheets geprüft. Nach jedem Lauf ERC, Netzliste und PDF über `kicad-cli` auf dem Root-Sheet.
 

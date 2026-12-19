@@ -13,9 +13,13 @@ Siehe [[Entscheid - Nur Tischsteuerung]]. **Alle Punkte weiter unten, die ESP32,
 - [ ] Footprint J10 gegen das JST-Datenblatt prüfen (liegt nicht im Repo).
 - [ ] **ASSUMPTION Lagenaufbau 4 Lagen** (JLC04161H-7628: 0.2104 mm Prepreg, 1.065 mm Kern): beim Bestellen mit dem Formular abgleichen.
 - [ ] **Fertigungsdaten neu erzeugen**: Gerber, Stückliste und Bestückungsdatei vom 2026-11-23 gehören zur Rev. A.
-- [ ] Gehäuse r4
-- [ ] Import in Fusion 360
-- [ ] ESP-Teil aus der Firmware entfernen
+- [x] (2026-12-19) Gehäuse r4: Fenster und Lichtschacht der weggefallenen LED D1 entfernt, sonst gleich wie r3. Passprüfung mit der Platine Rev. B: 0 mm³. `cad-reviewer`: ein Major zur Montage von J10, gelöst durch die Reihenfolge.
+- [ ] **J10 nur bei ausgebauter Platine steckbar**: der schräge Armboden lässt dem Stecker 2.7 von 7.6 mm Weg. Reihenfolge in der Montageanleitung umgestellt (zuerst Kabel stecken, dann Platine). Wer das Kabel im eingebauten Zustand wechseln will, braucht eine Öffnung im Armboden oder einen anderen Platz für J10.
+- [ ] **Adern hinter J10**: Platz für rund 3 mm Biegeradius, also nur dünne Litzen. Steckergehäuse (4.8 mm) geht knapp durch den Kabelaustritt (5 mm). Masse von PHR-3 am echten Stecker nachmessen.
+- [ ] Gehäuse r4 drucken.
+- [x] (2026-12-19) Import in Fusion 360: Konstruktion «BekantX Gehäuse r4» im neuen Ordner «BekantX» (Projekt «Smart Home») mit Gehäuse, Deckel, Tastenmatte und Platine in Einbaulage, siehe [[Toolchain]].
+- [x] (2026-12-19) ESP-Teil aus der Firmware entfernt: ESP32-Projekt, SPI-Link, MQTT samt Tests und Specs; `Crc16` ist jetzt ein eigener Baustein in `Firmware/common`
+- [ ] Firmware-Prüfung mit echtem doctest, clang-tidy und cppcheck nachholen (fehlen in der WSL dieses Rechners, siehe [[Changelog Vault]])
 - [ ] **Vor der Bestellung am Tisch messen**: Spannung, Steckerbelegung, LIN-Pegel. Zusätzlich fehlt das Datenblatt des LV2862 (12-V-Regler) in `Docs/datasheets/`.
 
 ## Inkonsistenzen in den Docs
@@ -55,7 +59,7 @@ Erledigt: HMI integriert, eine Rail `+3V3`, LPUART gekreuzt, CS_N-Pull-up, `FSPI
   - [x] Behoben mit R45 (10k an +3V3); Firmware muss PB6 beim Init hoch setzen. Befund: `LIN_TX` ohne Pull-up: TLIN1027 hat keinen Dominant-Timeout, TXD hat internen Pull-down. Im Reset des STM32 bleibt der Bus dominant. Pull-up ca. 10k an +3V3, PB6 beim Init hoch (bestand schon auf main, sicherheitsrelevant).
   - [ ] SK6812MINI an 3.3 V ausserhalb der Spezifikation (siehe oben).
   - [x] Behoben (`.ioc`: PB5 Open-Drain, Startpegel high; in CubeMX noch nicht geöffnet). Befund: PB5 (`FSPI_INT`) war Push-Pull/low. GPIO9 low beim ESP-Reset = Download-Modus, und SW9 wirkt gegen Push-Pull-high nicht. Auf Open-Drain oder hochohmig stellen.
-  - [x] Firmware: `LED_GPIO` korrigiert (siehe oben). Hardware-Hinweis zu `FSPI_INT` steht in `Docs/inter-controller-protocol.md`.
+  - [x] Firmware: `LED_GPIO` korrigiert (siehe oben). Hardware-Hinweis zu `FSPI_INT` stand in `Docs/inter-controller-protocol.md` (entfernt, siehe Tag `archive/with-esp32`).
   - [x] Behoben: Netze heissen jetzt `FSPI_MISO` (PA6 ↔ GPIO2/FSPIQ) und `FSPI_MOSI` (PA7 ↔ GPIO7/FSPID) und sind entsprechend verdrahtet. Befund: ESP-IOMUX: `FSPI_DI` (STM MISO) liegt auf GPIO7 (Default MOSI), `FSPI_DO` auf GPIO2 (Default MISO). Geht nur über die GPIO-Matrix; in Kconfig/Protokoll dokumentieren, Netze umbenennen (schon auf main so).
   - [x] U9: C49 (100 nF 100 V) an VIN ergänzt; L4/L20 SRN6045TA-220M: Isat 3.3 A, Irms 2.3 A (Distributor-Angabe) gegen max. 1.95 A Stromgrenze.
   - [ ] USB-only: +12 V regelt nicht, J10 dann nicht an den Tisch; C40 (100 µF) über dem USB-Einschaltstrom-Limit.

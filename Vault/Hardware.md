@@ -55,6 +55,8 @@ CubeMX `Firmware/ST/Bekanntx/Bekanntx.ioc`: **STM32G0B1KBUx**, die SPI1-Pins PA4
 Hinweise für die Firmware (nicht verifiziert): PA8/PA9/PA10 liegen im UCPD-Umfeld des G0 (Dead-Battery-Pull-downs über `SYSCFG` abschalten); PC14/PC15 sind schwache Pins, deshalb nur Tasteneingänge. Die SPI2- und GPIO-Einträge im `.ioc` sind von Hand ergänzt und noch nicht in CubeMX geöffnet worden.
 
 ## Gehäuse
+**Rev. 4 (2026-12-19, Branch `cad/enclosure-r4`):** wie Rev. 3, aber ohne Fenster und Lichtschacht der weggefallenen LED D1. Exporte `CAD/BekantX_Case_r4`, `BekantX_Lid_r4`, `BekantX_Keypad_r4`; Deckel und Tastenmatte sind geometrisch gleich wie r3. Die r3-Dateien bleiben, bis r4 gedruckt ist. `check_board_fit.py` prüft neu auch den gesteckten J10-Stecker auf dem Einbauweg: **Kabel zuerst stecken, dann die Platine absenken.** Noch nicht gedruckt.
+
 **Rev. 3 (2026-11-14, Branch `cad/enclosure-single-pcb`):** parametrisch in build123d, Quelle `CAD/src/bekantx_enclosure.py` (alle Masse im Block `Params`). Exporte: `CAD/BekantX_Case_r3`, `BekantX_Lid_r3`, `BekantX_Keypad_r3` (je STEP + STL). Rev. 3 ersetzt Rev. 2 und ist die Stil-Referenz. Die alten `BekantX_Case.stl` / `BekantX_Lid.stl` sind seit 2026-11-19 nur noch im Git-Tag `archive/pre-cleanup`.
 
 Anlass war der erste Probedruck von Rev. 2: der Deckel liess sich nur mit Gewalt eindrücken und stand am Armende und an den Schrägen über. Ursache war nicht die Toleranz, sondern die Geometrie (Falzwände senkrecht zum Arm, der Deckel war gefangen; der Review hatte das vor dem Druck als Blocker gemeldet).

@@ -30,7 +30,7 @@ function(bekantx_add_test name)
 endfunction()
 
 # Libraries: target name bekantx_<module>, public include directory <module>/include.
-foreach(dir common ST/core/lin ST/core/desk ST/core/hmi ST/core/link ST/core/storage)
+foreach(dir common ST/core/lin ST/core/desk ST/core/hmi ST/core/storage)
     if(EXISTS "${FW_ROOT}/${dir}/CMakeLists.txt")
         string(REPLACE "/" "_" bin "${dir}")
         add_subdirectory("${FW_ROOT}/${dir}" "${CMAKE_BINARY_DIR}/lib_${bin}")
@@ -38,7 +38,7 @@ foreach(dir common ST/core/lin ST/core/desk ST/core/hmi ST/core/link ST/core/sto
 endforeach()
 
 # Tests, one directory per owner and module. sim comes first: others link against it.
-foreach(dir smoke sim protocol lin desk hmi link storage secondary e2e)
+foreach(dir smoke common sim lin desk hmi storage e2e)
     if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${dir}/CMakeLists.txt")
         add_subdirectory(${dir})
     endif()

@@ -1,9 +1,13 @@
-"""BekantX enclosure, revision 3: one PCB behind the front panel.
+"""BekantX enclosure, revision 4: one PCB behind the front panel.
 
 Parametric rebuild of the original enclosure style (CAD/BekantX_Case.stl,
 CAD/BekantX_Lid.stl, removed 2026-11-19, kept in git tag archive/pre-cleanup): a front block with buttons and display, and an arm
 angled by 55 degrees that is screwed under the table top. The front block is
 deeper than the original so that the single PCB fits.
+
+Revision 4 (2026-12-19, board Rev. B without the ESP32): only one status LED window
+(D5); the mated desk connector J10 at the back board edge is part of the fit check.
+The outer shape is the one of r3.
 
 Revision 3 (after the first test print of r2, whose lid was captive):
   * Lid: hinges on two tongues at the arm end and snaps under two lips of the
@@ -58,7 +62,7 @@ from build123d import (
     extrude,
 )
 
-REVISION = "r3"
+REVISION = "r4"
 CAD_DIR = Path(__file__).resolve().parent.parent
 BIG = 300.0  # "infinite" extent for masks
 
@@ -154,8 +158,8 @@ class Params:
     oled_bezel_t: float = 0.8          # face left in front of the glass
     oled_window_margin: float = 0.3    # window smaller than the visual area, per side
 
-    # --- status LED windows (thinned face) with light baffles
-    led_xy: tuple = ((33.5, 14.5), (33.5, 29.5))   # D5 (STM32), D1 (ESP)
+    # --- status LED window (thinned face) with light baffle
+    led_xy: tuple = ((33.5, 14.5),)    # D5
     led_window_d: float = 3.5
     led_skin_t: float = 0.6
     led_tube_od: float = 6.5
@@ -216,6 +220,16 @@ class Params:
     ear_xs: tuple = (63.0, 33.5)       # (|x|, s)
     ear_hole_d: float = 4.5
     ear_cs_d: float = 8.5
+
+    # --- desk connector J10 (JST PH side entry S3B-PH-K-S with housing PHR-3, JST datasheet ePH):
+    #     header 7.6 deep, 4.8 high, 7.9 wide; mated 9.6 deep, so the plug sticks out 2.0 mm.
+    #     The arm floor leaves no room to pull the plug: plug in first, then lower the board (check_board_fit.py)
+    j10_x: float = 7.5                 # centre of the header (board x 72), right beside the centre screw
+    j10_w: float = 7.9
+    j10_h: float = 4.8
+    j10_depth: float = 7.6
+    j10_plug_out: float = 2.0
+    j10_wire_bend: float = 2.0         # free space for the wires behind the plug
 
     # --- desk cable (ASSUMPTION: diameter and plug not measured)
     cable_d: float = 5.0
@@ -765,6 +779,8 @@ def build_board_envelope():
         "oled": box(OLED_X0, OLED_X1, OLED_Y0, OLED_Y1, P.oled_bezel_t, P.oled_bezel_t + P.oled_glass_t),
         "usb": xslot(USB_FRONT_X - P.usb_shell_len, USB_FRONT_X, P.usb_y, USB_Z, P.usb_shell_w, P.usb_shell_h),
     }
+    parts["desk_connector"] = box(P.j10_x - P.j10_w / 2, P.j10_x + P.j10_w / 2, PCB_Y1 - P.j10_depth,
+                                  PCB_Y1 + P.j10_plug_out + P.j10_wire_bend, PCB_BOTTOM_Z, PCB_BOTTOM_Z + P.j10_h)
     sw = None
     for x in P.button_x:
         b = P.switch_body / 2
@@ -825,10 +841,13 @@ def board_interface() -> dict:
         "status_leds": [{"ref_hint": r, "x": bx(x), "y": by(y), "side": "F",
                          "baffle_keepout_d": P.led_tube_od + 0.5,
                          "max_part_height": round(P.pcb_top_z - P.led_tube_end_z - 0.3, 2)}
-                        for r, (x, y) in zip(("D5", "D1"), P.led_xy)],
+                        for r, (x, y) in zip(("D5",), P.led_xy)],
         "usb_c": {"ref_hint": "J1", "side": "B", "edge": "end of the tab on the edge x = board width",
                   "centre_y": by(P.usb_y), "tab_end_x": bx(USB_TAB_X1), "tab_width": P.usb_tab_w,
                   "shell_front_x": bx(USB_FRONT_X), "shell_front_beyond_tab_edge": P.usb_overhang},
+        "desk_connector": {"ref_hint": "J10", "side": "B", "edge": "back edge y = board depth, mouth flush",
+                           "centre_x": bx(P.j10_x), "width": P.j10_w, "height": P.j10_h,
+                           "plug_beyond_edge": P.j10_plug_out},
         "keypad_keepout_front": {"note": "printed keypad between front panel and board: spine along the front "
                                          "edge, one arm from the spine to every button",
                                  "spine": {"x0": bx(min(P.button_x) - P.keypad_spine_overhang),
