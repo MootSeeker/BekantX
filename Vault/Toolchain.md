@@ -87,6 +87,12 @@ Das Board Rev. 1 ist: Lauf mit 0.15-mm-Regeln (4 offen nach Freerouting) + `beka
 - Messen: `layout_audit.py --dirs=...` (mm in/gegen Richtung je Lage), `copper_view.py ... I2|I3`.
 - Erkenntnisse: Ohne Fanout füllt Freerouting den Raum vor 0.5-mm-Pin-Reihen mit Vias anderer Netze, die letzten Pins kommen nicht mehr raus (USB an U1/U8). Der Nachrouter hält eine In2-Bahn über einem B.Cu-Pad für verbunden (Bug; DRC prüft). `prune_dangling.py` trennte hier eine Verbindung ab: `drop_dangling.py` entfernt einzeln mit DRC-Gegenprobe. Die Option `_rules` in `autoroute.py` hat nie gewirkt (überschrieb das falsche Argument, behoben 2026-11-21); Freerouting liest `<dsn>+<rules>` in `-de`, der Entwurfsname im Rules-Kopf muss dem DSN-Dateinamen ohne Endung entsprechen.
 
+**Rev. B, 4 Lagen (2026-12-19)**: `tools/pcb/bekantx_rev_b.py` führt die Schritte `strip`, `place`, `usb`, `pours`, `corners` und `silk` einzeln aus, dazwischen laufen die allgemeinen Werkzeuge (Reihenfolge im Kopf des Skripts). Gegenprobe: Leiterbahnen, Footprints und Texte stimmen mit den Zwischenständen überein, aus denen die Platine entstand. `corners` enthält feste Koordinaten und gilt nur für dieses Routing-Ergebnis; nach einem neuen Autorouter-Lauf sind die letzten Ecken neu zu suchen.
+- Freerouting mit `--dirs=F.Cu:H,B.Cu:V --against=10 --via-costs=30`, danach `touchup_router.py --layers=FB`. Ohne ESP32 gehen 4 Lagen auf, mit ihm blieben 86 Verbindungen offen (2026-11-21).
+- **Flächen füllen, bevor die Platine nach dem Setzen freier Vias gespeichert wird.** Sonst übernehmen die Vias beim Laden das Netz einer alten Füllung (42 GND-Vias hingen so an `+3V3`/VCC).
+- Nach `board.Remove()` sind die übrigen Objekte in Python unbrauchbar: zuletzt entfernen, speichern, neuer Prozess.
+- DRC nach Skripten immer mit `--refill-zones`, sonst meldet er Abstände zu alten Füllungen.
+
 **Renderings für Blogposts (2026-11-21)**, Ablage `Docs/bilder` (Beschreibung und Befehle in `Docs/bilder/README.md`):
 - `CAD/src/export_board_frame.py` (venv `bekantx-cad`): Gehäuse, Deckel, Tastenmatte ins Koordinatensystem des Board-STEP (180° um x, Verschiebung (64.5, 5.5, 9.6) mm, bei jedem Lauf gegen die Gehäuse-Hülle geprüft), optional Deckel abgehoben (`--lid-lift`). Schreibt nichts in `CAD/`.
 - `tools/pcb/blog_renders.py` (KiCad-Python): hängt die Teile als 3D-Modelle an eine Kopie der Platine (Footprint im Platinen-Ursprung, Versatz z −1.6) und rendert mit `kicad-cli pcb render`.

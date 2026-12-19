@@ -7,7 +7,9 @@ Siehe [[Entscheid - Nur Tischsteuerung]]. **Alle Punkte weiter unten, die ESP32,
 - [ ] **Beim ersten Prototyp messen:** VCC beim Einstecken des Tischkabels (Elko zu Keramik nominal nur 3.3 : 1, ESR von C40 nicht geprüft) und Einschaltstrom an USB (rund 29 µF nach D3, vorher rund 95 µF).
 - [ ] USB ohne Quarz: in CubeMX prüfen, dass der USB-Takt aus HSI48 mit CRS kommt.
 - [ ] Nur USB, kein Tisch: `+12V` erreicht nur etwa 4 V und hält LIN über R71 auf diesem Pegel. J10 erst an den Tisch stecken, wenn USB getrennt ist, bis das Verhalten gemessen ist.
-- [ ] Platine
+- [x] (2026-12-19) Platine Rev. B auf **4 Lagen**: DRC mit Parität 0 Fehler / 0 offen, 8 Warnungen (Bestückungsdruck von J1/J10 an der Kante), siehe [[Hardware]].
+- [ ] **ASSUMPTION Lagenaufbau 4 Lagen** (JLC04161H-7628: 0.2104 mm Prepreg, 1.065 mm Kern): beim Bestellen mit dem Formular abgleichen.
+- [ ] **Fertigungsdaten neu erzeugen**: Gerber, Stückliste und Bestückungsdatei vom 2026-11-23 gehören zur Rev. A.
 - [ ] Gehäuse r4
 - [ ] Import in Fusion 360
 - [ ] ESP-Teil aus der Firmware entfernen

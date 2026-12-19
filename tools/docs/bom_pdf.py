@@ -36,7 +36,7 @@ EXTRA = [
     ("2", "Countersunk wood screw", "hole 4.5 mm, countersink 8.5 mm; length to suit the desktop", ""),
     ("1", "Double-sided tape, thin", "holds the display glass", ""),
     ("1–2", "Cable tie, max. 3.2 mm wide", "strain relief of the desk cable", ""),
-    ("1", "Desk cable with 3-pin plug, 2.54 mm pitch", "mates with J10", "unverified"),
+    ("1", "Desk cable with JST PH plug, 3-pin, 2 mm pitch", "JST <code>PHR-3</code> housing with PH crimp contacts; mates with J10", "unverified"),
 ]
 
 
@@ -150,6 +150,9 @@ def build_html(rows, excluded, groups_):
             f'<td class="f">{esc(g["footprint"])}</td><td>{esc(g["manufacturer"])}</td>'
             f'<td class="m">{esc(g["mpn"]) or "–"}</td><td>{note}</td></tr>')
 
+    no_mpn_li = (f'<li><b>{len(no_mpn)} parts have no MPN:</b> '
+                 + esc(", ".join(g["refs"][0] + " (" + g["value"] + ")" for g in no_mpn))
+                 + " – choose parts that match the footprint.</li>") if no_mpn else ""
     open_badge = '<span class="badge open">unverified</span>'
     extra = "".join(
         f'<tr><td class="q">{q}</td><td><b>{esc(p)}</b></td><td>{d}</td>'
@@ -201,7 +204,7 @@ tr:nth-child(even):not(.dnp) td {{ background:#fafcfd; }}
 .pb {{ break-before:page; }}
 </style></head><body>
 
-<div class="kicker">BekantX controller · 6-layer board</div>
+<div class="kicker">BekantX controller rev B · 4-layer board</div>
 <h1>Bill of Materials</h1>
 <p class="sub">Controller board <code>Pcb_Controller/BekantX</code> and the parts around it. Generated from the schematic on {today}
   (repository commit <code>{rev}</code>, KiCad 10); schematic and board were compared automatically and agree on references,
@@ -217,9 +220,8 @@ tr:nth-child(even):not(.dnp) td {{ background:#fafcfd; }}
 <div class="warn"><b class="t">Before you order.</b>
   <ul>
     <li><b>No supplier part numbers (e.g. LCSC) are assigned yet</b>; availability and prices have not been checked.</li>
-    <li><b>{len(no_mpn)} parts have no MPN:</b> {esc(", ".join(g["refs"][0] + " (" + g["value"] + ")" for g in no_mpn))} – choose parts that match the footprint.</li>
-    <li><b>J10 / desk cable:</b> the desk's connector and pinout have not been measured; the 3-pin header is an assumption.</li>
-    <li>U2 is listed as <code>ESP32-C3</code> (chip family name) – confirm the exact ordering code with the supplier.</li>
+    {no_mpn_li}
+    <li><b>J10 / desk cable:</b> the desk's connector and pinout have not been measured; connector type and pin order are assumptions.</li>
   </ul></div>
 
 <h2>Parts outside the PCB</h2>

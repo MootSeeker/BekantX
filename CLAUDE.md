@@ -23,7 +23,7 @@ Firmware/ST/Bekanntx         STM32CubeMX project (source of the pin assignment)
 Firmware/ST/core             hardware-independent STM32 logic (LIN, desk, storage)
 Firmware/contracts           shared interfaces and parameters
 Firmware/tests               host tests with a simulated desk
-Pcb_Controller/              KiCad: the single controller board (6 layers, hierarchical sheets)
+Pcb_Controller/              KiCad: the single controller board (4 layers, hierarchical sheets)
 LICENSES/                    licence texts and the mapping of licences to paths
 tools/                       pcb (layout pipeline), sch (scripted schematic edits), docs (PDF builders: BOM, assembly guide)
 Vault/                       project memory
