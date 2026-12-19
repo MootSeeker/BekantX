@@ -13,7 +13,7 @@ def sheet_lid(parts) -> Sheet:
     LZ, LT, T, H = E.LEDGE_Z, E.LEDGE_T, P.arm_thickness, P.block_height
     lid_hw = HW - P.rim - P.lid_clearance
     sh = Sheet("lid")
-    sh.frame(sheet_fields("Deckel", "Lid r3 – Schnappdeckel (Druckteil 2 von 3)", "BX-ENC-120", 4,
+    sh.frame(sheet_fields("Deckel", "Lid r4 – Schnappdeckel (Druckteil 2 von 3)", "BX-ENC-120", 4,
                           "PLA (Prototyp), PETG (Endteil)", "1:1 / 2:1"))
     y_front = P.rim + P.lid_clearance                       # front edge of the lid at the top surface
     y_tab = -P.tab_overhang

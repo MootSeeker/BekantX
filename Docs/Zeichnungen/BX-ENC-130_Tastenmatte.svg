@@ -11,7 +11,7 @@
 <path d="M230.000,287.000 L410.000,287.000 L410.000,240.000 L230.000,240.000 Z" fill="none" stroke="#000" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M230.000,257.000 L410.000,257.000" fill="none" stroke="#000" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
 <text transform="translate(233.000,246.800)" font-size="8.380" text-anchor="start" font-weight="bold" fill="#000">Tastenmatte</text>
-<text transform="translate(233.000,253.400)" font-size="4.469" text-anchor="start" fill="#000">Keypad r3 – Tastenkappen (Druckteil 3 von 3)</text>
+<text transform="translate(233.000,253.400)" font-size="4.469" text-anchor="start" fill="#000">Keypad r4 – Tastenkappen (Druckteil 3 von 3)</text>
 <text transform="translate(407.000,246.800)" font-size="6.285" text-anchor="end" font-weight="bold" fill="#000">BekantX</text>
 <text transform="translate(407.000,253.400)" font-size="3.911" text-anchor="end" fill="#000">IKEA-BEKANT-Steuerung</text>
 <path d="M230.000,267.000 L410.000,267.000" fill="none" stroke="#000" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
@@ -22,10 +22,10 @@
 <text transform="translate(301.500,264.800)" font-size="4.190" text-anchor="start" fill="#000">5 / 5</text>
 <path d="M325.000,267.000 L325.000,257.000" fill="none" stroke="#000" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
 <text transform="translate(326.500,260.000)" font-size="2.793" text-anchor="start" fill="#000">Revision</text>
-<text transform="translate(326.500,264.800)" font-size="4.190" text-anchor="start" fill="#000">r3</text>
+<text transform="translate(326.500,264.800)" font-size="4.190" text-anchor="start" fill="#000">r4</text>
 <path d="M350.000,267.000 L350.000,257.000" fill="none" stroke="#000" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
 <text transform="translate(351.500,260.000)" font-size="2.793" text-anchor="start" fill="#000">Datum</text>
-<text transform="translate(351.500,264.800)" font-size="4.190" text-anchor="start" fill="#000">2026-11-23</text>
+<text transform="translate(351.500,264.800)" font-size="4.190" text-anchor="start" fill="#000">2026-12-19</text>
 <path d="M230.000,277.000 L410.000,277.000" fill="none" stroke="#000" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
 <text transform="translate(231.500,270.000)" font-size="2.793" text-anchor="start" fill="#000">Werkstoff</text>
 <text transform="translate(231.500,274.800)" font-size="4.190" text-anchor="start" fill="#000">PLA (Prototyp), PETG (Endteil)</text>

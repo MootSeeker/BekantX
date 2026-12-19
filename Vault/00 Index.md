@@ -26,11 +26,11 @@ Die normativen Specs bleiben in `Docs/`. Der Vault fasst zusammen, hält Entsche
 - `Docs/Montageanleitung.md` (Zusammenbau, deutsch) und `Docs/BekantX_Assembly_Guide.pdf` (englisch, für MakerWorld)
 - `Docs/BekantX_Bill_of_Materials.pdf` – Stückliste
 - `Docs/Zeichnungen/` – bemasste Gehäusezeichnungen (PDF, SVG, DXF)
-- `Docs/Schaltplan/` – Schaltplan-Dossier (PDF, 6 Blätter BX-SCH-100 bis 150)
+- `Docs/Schaltplan/` – Schaltplan-Dossier (PDF, 5 Blätter BX-SCH-100 bis 140)
 
 ## Repo-Struktur
 ```
-CAD/            Gehäuse r3 (STEP/STL), Board-STEP, board_interface.json; Quellen in CAD/src
+CAD/            Gehäuse r4 (STEP/STL; r3 = gedruckter Stand), Board-STEP, board_interface.json; Quellen in CAD/src
 Docs/           Specs, drawio, Montageanleitung (de), Assembly Guide (en, PDF), Stückliste (PDF); bilder/ (Renderings, Fotos), datasheets/
 Firmware/ST/Bekanntx       STM32CubeMX (.ioc, Quelle der Pinbelegung)
 Firmware/ST/core, contracts, tests   Firmware-Logik, Schnittstellen, Tests am PC

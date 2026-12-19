@@ -11,7 +11,7 @@
 <path d="M230.000,287.000 L410.000,287.000 L410.000,240.000 L230.000,240.000 Z" fill="none" stroke="#000" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M230.000,257.000 L410.000,257.000" fill="none" stroke="#000" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
 <text transform="translate(233.000,246.800)" font-size="8.380" text-anchor="start" font-weight="bold" fill="#000">Gehäuse – Schnitte und Details</text>
-<text transform="translate(233.000,253.400)" font-size="4.469" text-anchor="start" fill="#000">Case r3 – Frontblock mit Arm (Druckteil 1 von 3)</text>
+<text transform="translate(233.000,253.400)" font-size="4.469" text-anchor="start" fill="#000">Case r4 – Frontblock mit Arm (Druckteil 1 von 3)</text>
 <text transform="translate(407.000,246.800)" font-size="6.285" text-anchor="end" font-weight="bold" fill="#000">BekantX</text>
 <text transform="translate(407.000,253.400)" font-size="3.911" text-anchor="end" fill="#000">IKEA-BEKANT-Steuerung</text>
 <path d="M230.000,267.000 L410.000,267.000" fill="none" stroke="#000" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
@@ -22,10 +22,10 @@
 <text transform="translate(301.500,264.800)" font-size="4.190" text-anchor="start" fill="#000">3 / 5</text>
 <path d="M325.000,267.000 L325.000,257.000" fill="none" stroke="#000" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
 <text transform="translate(326.500,260.000)" font-size="2.793" text-anchor="start" fill="#000">Revision</text>
-<text transform="translate(326.500,264.800)" font-size="4.190" text-anchor="start" fill="#000">r3</text>
+<text transform="translate(326.500,264.800)" font-size="4.190" text-anchor="start" fill="#000">r4</text>
 <path d="M350.000,267.000 L350.000,257.000" fill="none" stroke="#000" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
 <text transform="translate(351.500,260.000)" font-size="2.793" text-anchor="start" fill="#000">Datum</text>
-<text transform="translate(351.500,264.800)" font-size="4.190" text-anchor="start" fill="#000">2026-11-23</text>
+<text transform="translate(351.500,264.800)" font-size="4.190" text-anchor="start" fill="#000">2026-12-19</text>
 <path d="M230.000,277.000 L410.000,277.000" fill="none" stroke="#000" stroke-width="0.25" stroke-linejoin="round" stroke-linecap="round"/>
 <text transform="translate(231.500,270.000)" font-size="2.793" text-anchor="start" fill="#000">Werkstoff</text>
 <text transform="translate(231.500,274.800)" font-size="4.190" text-anchor="start" fill="#000">PLA (Prototyp), PETG (Endteil)</text>
@@ -282,15 +282,12 @@
 <path d="M310.800,177.085 L310.800,182.000" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M41.200,177.085 L41.669,176.932" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M37.600,182.000 L37.600,176.932" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M249.500,217.000 L249.500,210.000" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M236.500,210.000 L237.222,210.000 L237.944,210.000 L238.667,210.000 L239.389,210.000 L240.111,210.000 L240.833,210.000 L241.556,210.000 L242.278,210.000 L243.000,210.000 L243.722,210.000 L244.444,210.000 L245.167,210.000 L245.889,210.000 L246.611,210.000 L247.333,210.000 L248.056,210.000 L248.778,210.000 L249.500,210.000" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M285.500,217.000 L285.500,205.000" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M274.500,205.000 L275.233,205.000 L275.967,205.000 L276.700,205.000 L277.433,205.000 L278.167,205.000 L278.900,205.000 L279.633,205.000 L280.367,205.000 L281.100,205.000 L281.833,205.000 L282.567,205.000 L283.300,205.000 L284.033,205.000 L284.767,205.000 L285.500,205.000" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M181.500,217.000 L181.500,205.000" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M170.500,205.000 L171.233,205.000 L171.967,205.000 L172.700,205.000 L173.433,205.000 L174.167,205.000 L174.900,205.000 L175.633,205.000 L176.367,205.000 L177.100,205.000 L177.833,205.000 L178.567,205.000 L179.300,205.000 L180.033,205.000 L180.767,205.000 L181.500,205.000" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M77.500,217.000 L77.500,205.000" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M66.500,205.000 L67.233,205.000 L67.967,205.000 L68.700,205.000 L69.433,205.000 L70.167,205.000 L70.900,205.000 L71.633,205.000 L72.367,205.000 L73.100,205.000 L73.833,205.000 L74.567,205.000 L75.300,205.000 L76.033,205.000 L76.767,205.000 L77.500,205.000" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M236.500,217.000 L236.500,210.000" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M274.500,217.000 L274.500,205.000" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M170.500,217.000 L170.500,205.000" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M66.500,217.000 L66.500,205.000" fill="none" stroke="#000" stroke-width="0.5" stroke-linejoin="round" stroke-linecap="round"/>

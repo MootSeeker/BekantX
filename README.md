@@ -24,10 +24,9 @@ positions, limits, obstruction detection and a small OLED display. It works on i
 > [!IMPORTANT]
 > On 2026-12-19 the optional ESP32-C3 (Wi-Fi, MQTT, Home Assistant) was removed to focus on desk control. The last
 > state with it is in the tag [`archive/with-esp32`](https://github.com/MootSeeker/BekantX/tree/archive/with-esp32).
-> Pictures and PDFs may still show Rev. A of the board until Rev. B is finished.
 
 The project is also an **experiment**: how far can an AI model take real hardware design? The schematic changes,
-the component placement, the 6-layer PCB layout, the parametric 3D-printed enclosure and the fit checks between
+the component placement, the PCB layout, the parametric 3D-printed enclosure and the fit checks between
 board and case were done by [Claude](https://www.anthropic.com/claude) through
 [Claude Code](https://claude.com/claude-code). It worked with scripts and the KiCad and build123d APIs, not
 through a GUI. A human set the requirements, made the decisions, reviewed every pull request, and printed and
@@ -42,10 +41,10 @@ tested the parts.
 
 - **One controller, safety first.** An STM32G0B1 owns the LIN bus to the desk, motion, every safety rule, the
   buttons and the display. When in doubt it stops.
-- **One 6-layer board.** 129 × 38 mm, one track direction per layer: F.Cu vertical, In1 (+3V3 and VCC area),
-  In2 horizontal, In3 vertical, In4 (solid GND), B.Cu horizontal. Routed with Freerouting, tuned by parameter
-  sweeps, then finished by scripts: tracks through pad and via centres, only 45° corners, via teardrops, short
-  supply stubs to the planes and large GND pours on the outer layers that are cut as little as possible.
+- **One 4-layer board.** 129 × 38 mm: F.Cu (horizontal tracks), In1 (+3V3 and VCC area), In2 (solid GND), B.Cu
+  (vertical tracks and most parts). Routed with Freerouting, then finished by scripts: tracks through pad and via
+  centres, only 45° corners, via teardrops, short supply stubs to the planes and large GND pours on the outer layers
+  that are cut as little as possible. Rev. A with the ESP32 needed 6 layers.
 - **Parametric enclosure.** Built in [build123d](https://github.com/gumyr/build123d), with every dimension a
   named parameter. The board outline, mounting holes, buttons and display position are exported from the
   enclosure model to the PCB (`CAD/board_interface.json`), and the board STEP is checked against the case for
@@ -58,8 +57,8 @@ tested the parts.
 
 <table>
   <tr>
-    <td align="center"><img src="Docs/bilder/pcb_iso_top.png" alt="Board front side: six buttons, OLED connector, status LEDs" width="100%"><br><sub>Front side: six buttons, OLED connector, status LEDs, title block with QR code</sub></td>
-    <td align="center"><img src="Docs/bilder/pcb_iso_bottom.png" alt="Board back side: input protection, regulators, STM32G0B1, ESP32-C3, USB-C" width="100%"><br><sub>Back side: input protection and regulators, STM32G0B1, ESP32-C3 with chip antenna, USB-C</sub></td>
+    <td align="center"><img src="Docs/bilder/pcb_iso_top.png" alt="Board front side: six buttons, OLED connector, status LED" width="100%"><br><sub>Front side: six buttons, OLED connector, status LED, title block with QR code</sub></td>
+    <td align="center"><img src="Docs/bilder/pcb_iso_bottom.png" alt="Board back side: desk connector, input protection, regulators, STM32G0B1, USB-C" width="100%"><br><sub>Back side: desk connector at the board edge, input protection, regulators, STM32G0B1, USB-C</sub></td>
   </tr>
   <tr>
     <td align="center"><img src="Docs/bilder/assembly_exploded.png" alt="Board in the case with the lid lifted off (render)" width="100%"><br><sub>Board, case and lid (render of the CAD models)</sub></td>
@@ -87,7 +86,7 @@ flowchart TB
 | [Architecture](Docs/architecture.md) | Responsibilities, state ownership, interfaces |
 | [BEKANT LIN protocol](Docs/bekant-lin-protocol.md) | What is known about the desk's LIN bus |
 | [Assembly guide](Docs/Montageanleitung.md) | Printing, keypad, display, board, lid and mounting under the desktop (German); English PDF: [BekantX_Assembly_Guide.pdf](Docs/BekantX_Assembly_Guide.pdf) |
-| [Bill of materials](Docs/BekantX_Bill_of_Materials.pdf) | 127 board placements (6 not populated) and the parts outside the PCB |
+| [Bill of materials](Docs/BekantX_Bill_of_Materials.pdf) | 87 board placements (6 not populated) and the parts outside the PCB |
 | [Enclosure drawings](Docs/Zeichnungen/README.md) | Dimensioned 2D drawings of the enclosure (A3, German): assembly, case, lid, keypad; PDF and DXF |
 | [Renderings and photos](Docs/bilder/README.md) | Board and enclosure renders, photos of the printed case |
 | [`Docs/datasheets/`](Docs/datasheets) | Third-party datasheets (display, LMR51610), see [LICENSES](LICENSES/README.md) |
@@ -101,7 +100,7 @@ flowchart TB
 | Power | LV2862 buck to 12 V (LIN VSUP), LMR51610 buck to 3.3 V, USB-C supply as an alternative |
 | USB | USB-C with ESD protection (USBLC6), directly to the STM32 |
 | User interface | 6 × 6 mm tactile buttons, 1.29" OLED (CH1115) on a 16-pin FPC, RGB LED |
-| Board | 6 layers, 1.6 mm (stackup ASSUMPTION, JLC06161H-2116 pattern, not yet checked with the fab), 0.15 / 0.15 mm rules, ENIG |
+| Board | 4 layers, 1.6 mm (stackup ASSUMPTION, JLC04161H-7628 pattern, not yet checked with the fab), 0.15 / 0.15 mm rules, ENIG |
 
 > [!WARNING]
 > The desk's electrical interface (supply voltage, LIN levels, connector pinout) has **not been measured** on a
@@ -128,8 +127,8 @@ All the work happens in [Claude Code](https://claude.com/claude-code) against th
   3. a custom A* touch-up router;
   4. plane rework, pad-entry straightening and corner chamfering;
   5. supply stubs to the planes, GND pour stitching, the board outline, and the silkscreen with labels, logo and QR code;
-  6. the move to 6 layers with one track direction per layer (fan-out, direction-constrained routing runs), 45°
-     chamfers instead of 90° corners, via teardrops.
+  6. Rev. B without the ESP32: back to 4 layers with one track direction per outer layer, 45° chamfers instead of
+     90° corners, via teardrops.
 
   Details: [`Vault/Toolchain.md`](Vault/Toolchain.md).
 - **Mechanics**: [`CAD/src/bekantx_enclosure.py`](CAD/src/bekantx_enclosure.py) builds the case, lid and keypad,
@@ -147,7 +146,7 @@ Firmware/
   ST/             STM32 core logic and CubeMX project (pin assignment)
   contracts/      interfaces and parameters
   tests/          host tests with a simulated desk
-Pcb_Controller/   KiCad 10 project: hierarchical schematic and 6-layer board
+Pcb_Controller/   KiCad 10 project: hierarchical schematic and 4-layer board
 tools/pcb/        layout pipeline (placement, routing, touch-up, post-processing)
 tools/sch/        scripted schematic edits
 tools/docs/       PDF builders (bill of materials, assembly guide)
@@ -182,9 +181,9 @@ wsl -d Ubuntu -- bash Firmware/tools/check.sh lint
 | --- | --- |
 | Requirements and architecture | done, see `Docs/` |
 | Schematic | done; ERC 0 errors (28 old warnings) |
-| PCB layout (6 layers) | done and reviewed in KiCad; DRC 0 errors, 0 unconnected, schematic parity OK; not yet manufactured |
-| Enclosure r3 | printed (PLA); case and lid fit; fit check against the 6-layer board passes in CAD; final print in PETG pending |
-| Bill of materials | 127 placements, 121 to populate; no supplier part numbers yet, J10 and Y1 without MPN |
+| PCB layout Rev. B (4 layers) | done and reviewed in KiCad; DRC 0 errors, 0 unconnected, schematic parity OK; not yet manufactured |
+| Enclosure r4 | same outer shape as r3 (printed in PLA, case and lid fit), one LED window less; fit check against board Rev. B passes in CAD; r4 not printed yet |
+| Bill of materials | 87 placements, 81 to populate; no supplier part numbers yet |
 | Assembly guide | written (German and English PDF); not yet tried with a populated board |
 | STM32 firmware | LIN master, manual motion, fault handling and settings storage, tested on a PC only; target code, display and buttons are missing |
 | Desk interface | **unverified**: to be measured on a real BEKANT |

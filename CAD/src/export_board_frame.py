@@ -1,4 +1,4 @@
-"""Export case, lid and keypad of enclosure r3 in the frame of the KiCad board STEP (for renders with the board).
+"""Export case, lid and keypad of enclosure r4 in the frame of the KiCad board STEP (for renders with the board).
 
   "%USERPROFILE%/.venvs/bekantx-cad/Scripts/python.exe" CAD/src/export_board_frame.py <out_dir> [--lid-lift=0]
 

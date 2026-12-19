@@ -23,7 +23,7 @@ Firmware/ST/Bekanntx         STM32CubeMX project (source of the pin assignment)
 Firmware/ST/core             hardware-independent STM32 logic (LIN, desk, storage)
 Firmware/contracts           shared interfaces and parameters
 Firmware/tests               host tests with a simulated desk
-Pcb_Controller/              KiCad: the single controller board (6 layers, hierarchical sheets)
+Pcb_Controller/              KiCad: the single controller board (4 layers, hierarchical sheets)
 LICENSES/                    licence texts and the mapping of licences to paths
 tools/                       pcb (layout pipeline), sch (scripted schematic edits), docs (PDF builders: BOM, assembly guide)
 Vault/                       project memory
@@ -60,7 +60,7 @@ Details and workflow: `Vault/Toolchain.md`. Output of generated artifacts (rende
 
 **Mechanical**
 - Units are millimetres. The enclosure is parametric (`build123d`), every dimension a named parameter; the PCB outline and mounting holes come from the board (`pcbnew`/STEP), not typed by hand.
-- Keep the existing enclosure style (r3: `CAD/BekantX_Case_r3`, `BekantX_Lid_r3`, `BekantX_Keypad_r3`; the original STLs are in tag `archive/pre-cleanup`). Export STEP **and** STL; check wall thickness, tolerances (printer clearance), and PCB-vs-enclosure collision before calling a part done.
+- Keep the existing enclosure style (current revision r4: `CAD/BekantX_Case_r4`, `BekantX_Lid_r4`, `BekantX_Keypad_r4`; r3 is the printed and approved one with the same outer shape; the original STLs are in tag `archive/pre-cleanup`). Export STEP **and** STL; check wall thickness, tolerances (printer clearance), and PCB-vs-enclosure collision before calling a part done.
 
 **Firmware**
 - C++17 without exceptions, RTTI and heap in the STM32 core; nothing blocking; hardware only through the ports in `Firmware/contracts`.
@@ -72,7 +72,7 @@ Details and workflow: `Vault/Toolchain.md`. Output of generated artifacts (rende
 
 1. **Never commit or push directly to `main`.** One branch per topic → pull request. A hook enforces this.
 2. Branch names: `feature/<topic>`, `fix/<topic>`, `chore/<topic>`, `docs/<topic>`, `pcb/<topic>`, `cad/<topic>`.
-3. Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`, `ci:`); scopes such as `pcb`, `sch`, `cad`, `esp`, `stm`, `vault`.
+3. Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`, `ci:`); scopes such as `pcb`, `sch`, `cad`, `stm`, `vault`.
 4. One PR = one topic. No unrelated files along the way.
 5. Merge only after the user's explicit OK and green CI. Do not wait for CI: after the push say that CI is running and continue or stop; the user reports the result. Check once with `gh pr checks` when asked to merge.
 6. No force-push, no `--no-verify`, no bypassing hooks or signing, no history rewriting without asking.

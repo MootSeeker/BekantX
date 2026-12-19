@@ -8,7 +8,7 @@
 #include <optional>
 #include <vector>
 
-#include "bekantx/link_codec.hpp"
+#include "bekantx/crc16.hpp"
 #include "storage/settings_store.hpp"
 
 using namespace bekantx;
@@ -144,7 +144,7 @@ std::array<uint8_t, 64> Record(uint16_t generation, int32_t slot0, uint8_t versi
     r[4] = static_cast<uint8_t>(generation & 0xFF);
     r[5] = static_cast<uint8_t>(generation >> 8);
     for (size_t i = 0; i < 4; ++i) r[8 + i] = static_cast<uint8_t>((static_cast<uint32_t>(slot0) >> (8 * i)) & 0xFF);
-    const uint16_t crc = link::Crc16(r.data(), 62);
+    const uint16_t crc = bekantx::Crc16(r.data(), 62);
     r[62] = static_cast<uint8_t>(crc & 0xFF);
     r[63] = static_cast<uint8_t>(crc >> 8);
     return r;

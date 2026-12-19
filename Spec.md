@@ -75,7 +75,7 @@ commands) were withdrawn with the ESP32-C3; the numbers stay free. Criteria 7 to
 | --- | --- |
 | Requirements, architecture, protocols | Written |
 | Schematic and PCB | Rev. A (with ESP32-C3) was routed and reviewed but never manufactured. Rev. B without it is in progress, see `Vault/Offene Punkte.md` |
-| Enclosure r3 | Test print in PLA fits; not yet tried with an assembled board, final PETG print pending |
+| Enclosure r4 | r3 was printed in PLA and fits; r4 (same outer shape, one LED window less) is not printed yet, nor tried with an assembled board |
 | Firmware | LIN master, manual motion, fault handling and settings storage exist and are tested against a simulated desk; target, buttons and display are missing |
 | Desk interface | **Not measured**: supply voltage, LIN levels, connector pinout and protocol are assumptions |
 

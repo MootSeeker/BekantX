@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>BekantX – Assembly Guide</title>
 <meta name="author" content="BekantX project">
-<meta name="description" content="Assembly guide for the BekantX controller enclosure r3">
+<meta name="description" content="Assembly guide for the BekantX controller enclosure r4">
 <!--
   English assembly guide for MakerWorld. Source of the PDF built by tools/docs/makerworld_pdf.py.
   The German original is Docs/Montageanleitung.md; keep both in step. Images come from Docs/bilder
@@ -14,7 +14,7 @@
   @page {
     size: A4;
     margin: 16mm 16mm 18mm 16mm;
-    @bottom-left { content: "BekantX · Assembly guide · enclosure r3"; font: 8pt "Segoe UI", sans-serif; color: #7a8790; }
+    @bottom-left { content: "BekantX · Assembly guide · enclosure r4"; font: 8pt "Segoe UI", sans-serif; color: #7a8790; }
     @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Segoe UI", sans-serif; color: #7a8790; }
   }
   @page cover {
@@ -117,7 +117,7 @@
 <div class="cover">
   <img src="img/cover.jpg" alt="Printed BekantX controller enclosure">
   <div class="body">
-    <div class="kicker">BekantX · enclosure r3</div>
+    <div class="kicker">BekantX · enclosure r4</div>
     <h1>Assembly Guide</h1>
     <div class="sub">A custom controller for the IKEA BEKANT standing desk: printed enclosure, keypad, OLED display and an
       open-source controller board – mounted under the desktop.</div>
@@ -127,7 +127,7 @@
       <div class="fact"><b>7 steps</b><span>keypad to table mounting</span></div>
     </div>
     <div class="foot">
-      <span>Enclosure revision r3 · November 2026</span>
+      <span>Enclosure revision r4 · December 2026</span>
       <span>Source: <a href="https://github.com/MootSeeker/BekantX">github.com/MootSeeker/BekantX</a></span>
     </div>
   </div>
@@ -137,11 +137,11 @@
 <section>
   <h2>Before you start</h2>
   <p class="lead">This guide shows how to assemble the BekantX controller: the controller board, the OLED display, the
-    keypad and the printed enclosure (revision r3), and how to mount the finished unit under the desktop.</p>
+    keypad and the printed enclosure (revision r4), and how to mount the finished unit under the desktop.</p>
 
   <div class="warn">
     <p><b class="t">Status of this design.</b> The enclosure r3 has been printed and case and lid fit together (photos
-      below). The fit of the controller board has only been checked in CAD: no collisions, and the insertion path is
+      below). r4 only drops the second status LED window and has not been printed yet. The fit of the controller board has only been checked in CAD: no collisions, and the insertion path is
       free. <strong>A complete assembly with a populated board has not been done yet</strong> – the board has not been
       manufactured. Steps that rest on unverified assumptions are marked with an orange <b class="t">!</b> box like this
       one.</p>
@@ -168,16 +168,16 @@
 
   <table>
     <tr><th style="text-align:right">Qty</th><th>Part</th><th>Notes</th></tr>
-    <tr><td class="n">1</td><td>Case – <code>BekantX_Case_r3</code></td><td>printed part</td></tr>
-    <tr><td class="n">1</td><td>Lid – <code>BekantX_Lid_r3</code></td><td>printed part</td></tr>
-    <tr><td class="n">1</td><td>Keypad – <code>BekantX_Keypad_r3</code></td><td>printed part: six button caps joined by a spine</td></tr>
+    <tr><td class="n">1</td><td>Case – <code>BekantX_Case_r4</code></td><td>printed part</td></tr>
+    <tr><td class="n">1</td><td>Lid – <code>BekantX_Lid_r4</code></td><td>printed part</td></tr>
+    <tr><td class="n">1</td><td>Keypad – <code>BekantX_Keypad_r4</code></td><td>printed part: six button caps joined by a spine</td></tr>
     <tr><td class="n">1</td><td>Controller board, populated</td><td>open-source KiCad design (<code>Pcb_Controller</code> on GitHub)</td></tr>
     <tr><td class="n">1</td><td>OLED 1.29" 128 × 64 (EastRising ER-OLED1.29-2)</td><td>with 16-pin FPC</td></tr>
     <tr><td class="n">8</td><td>Screw M2.5 × 6, pan head (ISO 7045 or ISO 14583)</td><td>6 for the board, 2 for the lid; they cut their own thread in the plastic</td></tr>
     <tr><td class="n">2</td><td>Countersunk wood screw</td><td>for the desktop; hole 4.5 mm, countersink 8.5 mm; length to suit the desktop</td></tr>
     <tr><td class="n">1</td><td>Thin double-sided tape</td><td>for the display glass</td></tr>
     <tr><td class="n">1–2</td><td>Cable tie, max. 3.2 mm wide</td><td>strain relief for the desk cable</td></tr>
-    <tr><td class="n">1</td><td>Desk cable with a 3-pin plug, 2.54 mm pitch</td><td><b style="color:var(--warn)">!</b> unverified, see step 5</td></tr>
+    <tr><td class="n">1</td><td>Desk cable with a 3-pin JST PH plug (housing PHR-3, 2 mm pitch)</td><td><b style="color:var(--warn)">!</b> unverified, see step 3</td></tr>
   </table>
   <p><strong>Tools:</strong> Phillips screwdriver PH1 (for M2.5), tweezers for the FPC.</p>
 
@@ -197,8 +197,8 @@
 <section class="page">
   <h2>The controller board at a glance</h2>
   <div class="grid2 board">
-    <figure class="render"><img src="img/pcb_iso_top.jpg" alt=""><figcaption><span class="pill render">Render</span> <b>Front side</b> (faces the front of the case): six push buttons, connector <b>J3</b> for the display FPC, status LEDs.</figcaption></figure>
-    <figure class="render"><img src="img/pcb_iso_bottom.jpg" alt=""><figcaption><span class="pill render">Render</span> <b>Back side</b> (faces the lid): all other parts, the USB-C socket on the tab, desk connector <b>J10</b>, RST and BOOT buttons, USB SEL switch, SWD port.</figcaption></figure>
+    <figure class="render"><img src="img/pcb_iso_top.jpg" alt=""><figcaption><span class="pill render">Render</span> <b>Front side</b> (faces the front of the case): six push buttons, connector <b>J3</b> for the display FPC, status LED.</figcaption></figure>
+    <figure class="render"><img src="img/pcb_iso_bottom.jpg" alt=""><figcaption><span class="pill render">Render</span> <b>Back side</b> (faces the lid): all other parts, the USB-C socket on the tab, desk connector <b>J10</b> at the rear edge, SWD port <b>J2</b>.</figcaption></figure>
   </div>
   <p>The board measures 129 × 38 × 1.6 mm. On its right short edge it has a small tab (3.8 × 11 mm) carrying the USB-C
     socket; this tab brings the socket flush with the side wall of the case.</p>
@@ -240,41 +240,13 @@
   <div class="step">
     <div class="num">3</div>
     <div class="body">
-      <h3>Fit the board</h3>
-      <figure class="render fig-m"><img src="img/assembly_open.jpg" alt=""><figcaption><span class="pill render">Render</span> Board in the open case, back side up.</figcaption></figure>
+      <h3>Plug the desk cable into the board</h3>
+      <p>Do this <strong>before</strong> the board goes into the case: the sloping floor of the arm sits right behind
+        connector J10. Once the board is screwed down, the plug can be neither inserted nor removed.</p>
       <ol>
-        <li>Put a piece of thin double-sided tape on the front of the display glass, outside the viewing area.</li>
-        <li>Hold the board with its front side (buttons, display) down towards the front. The glass goes into the pocket behind the display window.</li>
-        <li><strong>Insertion path:</strong> lower the board offset by about 1.4 mm away from the USB side, so the tab with the USB socket passes through the cut-out in the rim. Then slide the board towards the USB side until the socket sits in the wall pocket, flush with the outside of the wall. The buttons now sit under the caps of the keypad.</li>
-        <li>Fix the board on the bosses with six M2.5 × 6 screws. Hand-tight only – they cut their thread directly into the plastic.</li>
-        <li>Quick check: all six caps can be pressed and spring back, the USB-C socket is reachable from outside.</li>
-      </ol>
-      <div class="warn"><p>The FPC folds between the edge of the glass and button SW5 on its way to the connector. This fold
-        is <strong>not</strong> modelled in CAD: on the first assembly make sure nothing is kinked or pinched.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- step 4 + 5 -->
-<section class="page">
-  <div class="step">
-    <div class="num">4</div>
-    <div class="body">
-      <h3>Flash the firmware (case still open)</h3>
-      <p>The RST and BOOT buttons, the USB SEL switch (selects which controller is connected to the USB-C socket) and the
-        SWD port are on the back side of the board. They can only be reached with the lid off, so flash the firmware
-        before closing the lid.</p>
-    </div>
-  </div>
-
-  <div class="step">
-    <div class="num">5</div>
-    <div class="body">
-      <h3>Connect the desk cable</h3>
-      <ol>
-        <li><strong>Disconnect the desk from mains first.</strong></li>
-        <li>Lead the desk cable through the cable exit (9 × 5 mm) in the arm and plug it onto connector J10. The pinout is printed on the board: LIN, GND, VDESK.</li>
-        <li>Secure the cable with a cable tie through the slots in the arm.</li>
+        <li>Leave the other end of the cable unplugged and the desk disconnected from mains.</li>
+        <li>Thread the desk cable from outside through the cable exit (9 × 5 mm) in the arm and pull about 10 cm into the case. The plug housing (7.9 × 4.8 mm) only just passes; if it jams, click the contacts in after threading.</li>
+        <li>Push the plug sideways into J10 at the rear edge of the board. The pinout is printed on the board: 1 VDESK, 2 GND, 3 LIN.</li>
       </ol>
       <div class="warn"><p><b class="t">The desk's electrical interface has not been measured yet.</b> The pinout of the desk
         connector, the supply voltage and the LIN levels are assumptions. The input protection is designed for continuous
@@ -283,7 +255,42 @@
     </div>
   </div>
 
-  <!-- step 6 -->
+</section>
+
+<!-- step 4 + 5 -->
+<section class="page">
+  <div class="step">
+    <div class="num">4</div>
+    <div class="body">
+      <h3>Fit the board</h3>
+      <figure class="render fig-m"><img src="img/assembly_open.jpg" alt=""><figcaption><span class="pill render">Render</span> Board in the open case, back side up.</figcaption></figure>
+      <ol>
+        <li>Put a piece of thin double-sided tape on the front of the display glass, outside the viewing area.</li>
+        <li>Hold the board with its front side (buttons, display) down towards the front. The glass goes into the pocket behind the display window.</li>
+        <li><strong>Insertion path:</strong> lower the board offset by about 1.4 mm away from the USB side, so the tab with the USB socket passes through the cut-out in the rim. Then slide the board towards the USB side until the socket sits in the wall pocket, flush with the outside of the wall. The buttons now sit under the caps of the keypad.</li>
+        <li>Fix the board on the bosses with six M2.5 × 6 screws. Hand-tight only – they cut their thread directly into the plastic.</li>
+        <li>Pull the spare cable back out until the wires bend up right behind J10 without tension, and secure the cable with a cable tie through the slots in the arm.</li>
+        <li>Quick check: all six caps can be pressed and spring back, the USB-C socket is reachable from outside.</li>
+      </ol>
+      <div class="warn"><p>The FPC folds between the edge of the glass and button SW5 on its way to the connector. This fold
+        is <strong>not</strong> modelled in CAD: on the first assembly make sure nothing is kinked or pinched.</p></div>
+    </div>
+  </div>
+
+  <!-- step 5 -->
+  <div class="step">
+    <div class="num">5</div>
+    <div class="body">
+      <h3>Flash the firmware (case still open)</h3>
+      <p>The SWD port J2 (pads for a Tag-Connect TC2030 cable) is on the back side of the board. It can only be reached
+        with the lid off, so flash the firmware before closing the lid. The board has no reset or boot button.</p>
+    </div>
+  </div>
+
+</section>
+
+<!-- step 6 -->
+<section class="page">
   <div class="step">
     <div class="num">6</div>
     <div class="body">
@@ -319,7 +326,7 @@
       <p>The arm is angled at 55° and rests against the underside of the desktop; the front block with buttons and display
         faces forward. Screw the enclosure to the underside of the desktop with two countersunk wood screws through the two
         ears on the arm (hole 4.5 mm, countersink 8.5 mm). Choose the screw length so the screws cannot come through the
-        desktop.</p>
+        desktop. Connect the cable to the desk only after that.</p>
     </div>
   </div>
 
