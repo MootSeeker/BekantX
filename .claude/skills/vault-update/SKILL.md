@@ -8,7 +8,7 @@ description: Keep the BekantX Obsidian vault (Vault/) current after relevant wor
 The vault is the project memory (German, Swiss spelling, `[[wikilinks]]`). It records the **why** and the current status; it links to `Docs/` and the code instead of copying them.
 
 ## Steps
-1. Decide which notes are affected: `Architektur`, `Hardware`, `Firmware ESP32-C3`, `Firmware STM32`, `Protokolle`, `Toolchain`, `Entscheidungen`, `Offene Punkte`.
+1. Decide which notes are affected: `Architektur`, `Hardware`, `Firmware STM32`, `Protokolle`, `Toolchain`, `Entscheidungen`, `Offene Punkte`.
 2. New decision → row in `Entscheidungen.md` (date, decision, reason). Superseded decisions are marked, not deleted.
 3. Done items → tick or remove in `Offene Punkte.md`; add newly discovered open items, assumptions and risks (e.g. unmeasured desk values).
 4. Add one line to `Changelog Vault.md` with the date.

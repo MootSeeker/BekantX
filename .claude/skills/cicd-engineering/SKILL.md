@@ -1,6 +1,6 @@
 ---
 name: cicd-engineering
-description: Design and maintain GitHub Actions CI/CD for BekantX (KiCad ERC/DRC, fab/CAD artifacts, ESP-IDF build, host unit tests, release packaging). Use when adding or changing anything in .github/ or defining what must be green before merge.
+description: Design and maintain GitHub Actions CI/CD for BekantX (KiCad ERC/DRC, fab/CAD artifacts, host unit tests, release packaging). Use when adding or changing anything in .github/ or defining what must be green before merge.
 ---
 
 # CI/CD engineering
@@ -10,7 +10,7 @@ Workflows live in `.github/workflows/`. Keep jobs small, cached and independent;
 ## Jobs to provide
 1. **kicad-checks** (paths: `Pcb_*/**`): container `kicad/kicad:10.0` (check the tag exists) → `kicad-cli sch erc` and `pcb drc --schematic-parity` with `--exit-code-violations`, upload JSON reports and a rendered PNG/PDF as artifacts. Start with a baseline: record current violation counts, fail only on **new** violations until the board is clean.
 2. **fab-artifacts** (on tag/release): Gerbers, drill, BOM, CPL, STEP, schematic PDF zipped as release assets (`fab-export` skill).
-3. **firmware-esp** (paths: `Firmware/ESP32C3/**`): `espressif/idf` container, `idf.py build` for `esp32c3`, cache `~/.espressif` and managed components; upload `.bin`.
+3. **firmware-host** (paths: `Firmware/**`): `Firmware/tools/check.sh host` and `lint` on Ubuntu.
 4. **firmware-stm32** (when code exists): `arm-none-eabi-gcc` build; host unit tests via CMake/ctest.
 5. **host-tests**: protocol/state unit tests + `node --test .claude/hooks/*.test.mjs`.
 6. **cad** (paths: `CAD/**`): run the build123d scripts, check watertight/bounds with `trimesh`, upload STEP/STL.

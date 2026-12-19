@@ -8,7 +8,6 @@
 [![Software: GPL-3.0](https://img.shields.io/badge/software-GPL--3.0-blue)](LICENSES/GPL-3.0-or-later.txt)
 [![Docs: CC BY-SA 4.0](https://img.shields.io/badge/docs-CC%20BY--SA%204.0-blue)](LICENSES/CC-BY-SA-4.0.txt)
 [![KiCad 10](https://img.shields.io/badge/KiCad-10-314cb0)](https://www.kicad.org/)
-[![ESP-IDF](https://img.shields.io/badge/ESP--IDF-C%2B%2B-e7352c)](https://github.com/espressif/esp-idf)
 [![Status: prototype](https://img.shields.io/badge/status-prototype%2C%20not%20yet%20built-orange)](#status)
 
 <img src="Docs/bilder/assembly_open.png" alt="BekantX controller board in the open 3D-printed enclosure (render of the CAD models)" width="860">
@@ -20,8 +19,12 @@
 ## What this is
 
 BekantX replaces the button box of an IKEA BEKANT sit/stand desk with a custom controller. It provides memory
-positions, limits, obstruction detection, a small OLED display, and an optional Wi-Fi link to Home Assistant
-that works locally, without a cloud.
+positions, limits, obstruction detection and a small OLED display. It works on its own: no network, no cloud, no app.
+
+> [!IMPORTANT]
+> On 2026-12-19 the optional ESP32-C3 (Wi-Fi, MQTT, Home Assistant) was removed to focus on desk control. The last
+> state with it is in the tag [`archive/with-esp32`](https://github.com/MootSeeker/BekantX/tree/archive/with-esp32).
+> Pictures and PDFs may still show Rev. A of the board until Rev. B is finished.
 
 The project is also an **experiment**: how far can an AI model take real hardware design? The schematic changes,
 the component placement, the 6-layer PCB layout, the parametric 3D-printed enclosure and the fit checks between
@@ -37,9 +40,8 @@ tested the parts.
 
 ## Highlights
 
-- **Dual controller, safety first.** An STM32G0B1 owns the LIN bus to the desk, motion and every safety rule.
-  An optional ESP32-C3 adds Wi-Fi, MQTT and Home Assistant discovery. The desk keeps working without the ESP,
-  and the ESP can never move the desk without the STM32's validation.
+- **One controller, safety first.** An STM32G0B1 owns the LIN bus to the desk, motion, every safety rule, the
+  buttons and the display. When in doubt it stops.
 - **One 6-layer board.** 129 × 38 mm, one track direction per layer: F.Cu vertical, In1 (+3V3 and VCC area),
   In2 horizontal, In3 vertical, In4 (solid GND), B.Cu horizontal. Routed with Freerouting, tuned by parameter
   sweeps, then finished by scripts: tracks through pad and via centres, only 45° corners, via teardrops, short
@@ -48,8 +50,7 @@ tested the parts.
   named parameter. The board outline, mounting holes, buttons and display position are exported from the
   enclosure model to the PCB (`CAD/board_interface.json`), and the board STEP is checked against the case for
   collisions.
-- **Local smart home.** ESP-IDF C++ firmware with a Wi-Fi captive portal, MQTT, Home Assistant auto discovery
-  and a status LED.
+- **Tested logic.** The firmware core runs on a PC against a simulated desk with switchable faults.
 - **Reproducible.** Every layout step is a script in [`tools/pcb/`](tools/pcb). The design rules, decisions
   and open points are documented in the vault.
 
@@ -71,15 +72,11 @@ tested the parts.
 ```mermaid
 flowchart TB
     desk["IKEA BEKANT motor controller"]
-    ha["Home Assistant"]
     subgraph board["BekantX controller board"]
         direction TB
-        esp["ESP32-C3 (secondary, optional)<br/>Wi-Fi, MQTT"]
-        stm["STM32G0B1 (primary)<br/>LIN, motion, limits, safety, memory"]
-        hmi["6 buttons, 1.29 in OLED, LEDs"]
+        hmi["6 buttons, 1.29 in OLED, RGB LED"]
+        stm["STM32G0B1<br/>LIN, motion, limits, safety, memory"]
     end
-    ha <-- "MQTT + discovery" --> esp
-    esp <-- "SPI mailbox, validated by the primary" --> stm
     hmi --- stm
     stm <-- "LIN (TLIN1027)" --> desk
 ```
@@ -87,25 +84,23 @@ flowchart TB
 | Document | Content |
 | --- | --- |
 | [Requirements](Docs/description.md) | Goals, functional and safety requirements (SR-001 … SR-007) |
-| [Architecture](Docs/architecture.md) | Controller split, responsibilities, state ownership |
-| [Inter-controller protocol](Docs/inter-controller-protocol.md) | SPI frames between ESP32-C3 and STM32 |
+| [Architecture](Docs/architecture.md) | Responsibilities, state ownership, interfaces |
 | [BEKANT LIN protocol](Docs/bekant-lin-protocol.md) | What is known about the desk's LIN bus |
 | [Assembly guide](Docs/Montageanleitung.md) | Printing, keypad, display, board, lid and mounting under the desktop (German); English PDF: [BekantX_Assembly_Guide.pdf](Docs/BekantX_Assembly_Guide.pdf) |
 | [Bill of materials](Docs/BekantX_Bill_of_Materials.pdf) | 127 board placements (6 not populated) and the parts outside the PCB |
 | [Enclosure drawings](Docs/Zeichnungen/README.md) | Dimensioned 2D drawings of the enclosure (A3, German): assembly, case, lid, keypad; PDF and DXF |
 | [Renderings and photos](Docs/bilder/README.md) | Board and enclosure renders, photos of the printed case |
-| [`Docs/datasheets/`](Docs/datasheets) | Third-party datasheets (display, ESP32, LMR51610), see [LICENSES](LICENSES/README.md) |
+| [`Docs/datasheets/`](Docs/datasheets) | Third-party datasheets (display, LMR51610), see [LICENSES](LICENSES/README.md) |
 
 ## Hardware at a glance
 
 | Block | Parts |
 | --- | --- |
-| Primary MCU | STM32G0B1KB (QFN-32) |
-| Secondary MCU | ESP32-C3 + W25Q32 flash, Johanson 2450AT18A100 chip antenna |
+| MCU | STM32G0B1KB (QFN-32) |
 | Desk interface | 3-pin connector (supply, GND, LIN), TLIN1027 LIN transceiver, fuse, TVS SMBJ33CA, reverse-polarity protection |
 | Power | LV2862 buck to 12 V (LIN VSUP), LMR51610 buck to 3.3 V, USB-C supply as an alternative |
-| USB | USB-C with ESD protection (USBLC6), TS3USB30 switch: USB goes to the ESP32-C3 or to the STM32 |
-| User interface | 6 × 6 mm tactile buttons, 1.29" OLED (CH1115) on a 16-pin FPC, SK6812 status LED, RGB LED |
+| USB | USB-C with ESD protection (USBLC6), directly to the STM32 |
+| User interface | 6 × 6 mm tactile buttons, 1.29" OLED (CH1115) on a 16-pin FPC, RGB LED |
 | Board | 6 layers, 1.6 mm (stackup ASSUMPTION, JLC06161H-2116 pattern, not yet checked with the fab), 0.15 / 0.15 mm rules, ENIG |
 
 > [!WARNING]
@@ -149,8 +144,9 @@ Docs/             requirements, architecture, protocols, assembly guide, bill of
   bilder/         renderings and photos
   datasheets/     third-party datasheets
 Firmware/
-  ESP32C3/        ESP-IDF C++ firmware of the secondary controller
-  ST/             STM32CubeMX project of the primary controller (no code yet)
+  ST/             STM32 core logic and CubeMX project (pin assignment)
+  contracts/      interfaces and parameters
+  tests/          host tests with a simulated desk
 Pcb_Controller/   KiCad 10 project: hierarchical schematic and 6-layer board
 tools/pcb/        layout pipeline (placement, routing, touch-up, post-processing)
 tools/sch/        scripted schematic edits
@@ -175,8 +171,9 @@ python CAD/src/check_board_fit.py
 "C:/Program Files/KiCad/10.0/bin/python.exe" tools/docs/bom_pdf.py
 python tools/docs/makerworld_pdf.py
 
-# ESP32-C3 firmware (ESP-IDF environment)
-cd Firmware/ESP32C3/BekantX && idf.py set-target esp32c3 && idf.py build
+# Firmware tests and lint (WSL Ubuntu)
+wsl -d Ubuntu -- bash Firmware/tools/check.sh host
+wsl -d Ubuntu -- bash Firmware/tools/check.sh lint
 ```
 
 ## Status
@@ -189,12 +186,11 @@ cd Firmware/ESP32C3/BekantX && idf.py set-target esp32c3 && idf.py build
 | Enclosure r3 | printed (PLA); case and lid fit; fit check against the 6-layer board passes in CAD; final print in PETG pending |
 | Bill of materials | 127 placements, 121 to populate; no supplier part numbers yet, J10 and Y1 without MPN |
 | Assembly guide | written (German and English PDF); not yet tried with a populated board |
-| ESP32-C3 firmware | Wi-Fi provisioning, MQTT, Home Assistant discovery, status LED; developed on an ESP32-S2-Saola board until the controller board exists |
-| STM32 firmware | not started (CubeMX pin configuration only) |
+| STM32 firmware | LIN master, manual motion, fault handling and settings storage, tested on a PC only; target code, display and buttons are missing |
 | Desk interface | **unverified**: to be measured on a real BEKANT |
 
-The next steps are measuring the desk interface, ordering the first boards, writing the STM32 firmware with the
-LIN and motion logic, and the inter-controller SPI link. The full list is in
+The next steps are finishing Rev. B of the board, measuring the desk interface, ordering the first boards and writing
+the hardware part of the STM32 firmware. The full list is in
 [`Vault/Offene Punkte.md`](Vault/Offene%20Punkte.md).
 
 ## Safety and disclaimer
@@ -217,9 +213,9 @@ Details and exceptions (third-party datasheets) are in [`LICENSES/README.md`](LI
 
 ## Acknowledgements
 
-- [LYFT mk2](https://github.com/mgkoenig/lyft_mk2) by mgkoenig: the idea of a LIN controller plus an ESP for
+- [LYFT mk2](https://github.com/mgkoenig/lyft_mk2) by mgkoenig: the idea of a custom LIN controller for
   the BEKANT.
 - [KiCad](https://www.kicad.org/), [Freerouting](https://github.com/freerouting/freerouting),
-  [build123d](https://github.com/gumyr/build123d) and [ESP-IDF](https://github.com/espressif/esp-idf).
+  and [build123d](https://github.com/gumyr/build123d).
 - Designed with [Claude Code](https://claude.com/claude-code) by Anthropic, reviewed and built by
   [MootSeeker](https://github.com/MootSeeker).

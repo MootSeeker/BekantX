@@ -6,11 +6,11 @@
 	(paper "A4")
 	(title_block
 		(title "BekantX Controller - HMI")
-		(date "2026-11-28")
-		(rev "A")
+		(date "2026-12-19")
+		(rev "B")
 		(company "Brinilo Labs")
 		(comment 1 "BX-SCH-140")
-		(comment 2 "Primary STM32G0B1, secondary ESP32-C3 (optional)")
+		(comment 2 "Single controller STM32G0B1, desk control only")
 		(comment 3 "LIN voltage and desk connector pinout: ASSUMPTION, unverified")
 	)
 	(lib_symbols

@@ -6,11 +6,11 @@
 	(paper "A4")
 	(title_block
 		(title "BekantX Controller - Uebersicht (Root)")
-		(date "2026-11-28")
-		(rev "A")
+		(date "2026-12-19")
+		(rev "B")
 		(company "Brinilo Labs")
 		(comment 1 "BX-SCH-100")
-		(comment 2 "Primary STM32G0B1, secondary ESP32-C3 (optional)")
+		(comment 2 "Single controller STM32G0B1, desk control only")
 		(comment 3 "LIN voltage and desk connector pinout: ASSUMPTION, unverified")
 	)
 	(lib_symbols)
@@ -147,52 +147,6 @@
 		(instances
 			(project "BekantX"
 				(path "/3102d4aa-3e52-4c94-9248-6f9890a5b267"
-					(page "5")
-				)
-			)
-		)
-	)
-	(sheet
-		(at 123.19 40.64)
-		(size 62.23 35.56)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0)
-		)
-		(uuid "7a2fded6-9a89-4fce-9fed-e2734fce16b6")
-		(property "Sheetname" "WiFi"
-			(at 123.19 39.9284 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "wifi.kicad_sch"
-			(at 123.19 76.7846 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "BekantX"
-				(path "/3102d4aa-3e52-4c94-9248-6f9890a5b267"
 					(page "4")
 				)
 			)
@@ -239,7 +193,7 @@
 		(instances
 			(project "BekantX"
 				(path "/3102d4aa-3e52-4c94-9248-6f9890a5b267"
-					(page "6")
+					(page "5")
 				)
 			)
 		)
