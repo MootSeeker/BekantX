@@ -15,6 +15,8 @@ of Pcb_Controller/BekantX.kicad_pro next to it. Order, with the other tools in b
   corners  the last corners by hand (fixed coordinates: only valid for this routing result), old texts, title block
   silk     references and labels of the moved and new parts, GND stitching, 4-layer stackup
            teardrops.py, gnd_pour.py
+  review   findings of the board review (2026-12-19, fixed coordinates), then
+           chamfer_corners.py, teardrops.py and gnd_pour.py again
 """
 import json, math, os, sys
 
@@ -325,6 +327,101 @@ def silk(b):
     pcbnew.ZONE_FILLER(b).Fill(b.Zones())      # before saving: free vias on an old fill would change their net
 
 
+def review(b):
+    """Findings of the board review: unbroken +3V3 plane under the USB pair, more GND vias, labels, double segments."""
+    nm = pcbnew.FromMM
+    z = next(z for z in b.Zones() if z.GetZoneName() == "VCC area")
+    o = z.Outline()                            # in place: SetOutline() with an own SHAPE_POLY_SET crashes
+    o.RemoveAllContours()
+    o.NewOutline()
+    for p in ((84.0, 7.0), (96.4, 7.0), (96.4, 10.4), (98.6, 10.4), (98.6, 7.0), (121.0, 7.0), (121.0, 22.8),
+              (108.5, 22.8), (108.5, 21.0), (104.6, 21.0), (104.6, 22.8), (84.0, 22.8)):
+        o.Append(P(*p))
+    dead, gone_vias = [], ((82.324, 28.75), (80.525, 30.05), (92.0, 26.35))
+    for t in b.GetTracks():
+        if t.GetNetname() != "VCC":
+            continue
+        a, e = unP(t.GetStart()), unP(t.GetEnd())
+        if t.GetClass() == "PCB_VIA":
+            if any(near(a, v) for v in gone_vias):
+                dead.append(t)
+        elif 91.9 < a[0] < 93.2 and 91.9 < e[0] < 93.2 and min(a[1], e[1]) > 25.2:
+            dead.append(t)                     # stub from R40 to the old via
+    if len(dead) != 7:
+        raise SystemExit(f"VCC: {len(dead)} items found instead of 7; another routing result?")
+    # U20 and R40 get their VCC by a track across the USB corridor instead of the plane
+    add_via(b, "VCC", (88.4, 19.95))
+    add_track(b, "VCC", [(88.4, 19.95), (88.4, 27.6), (87.5, 28.5), (82.574, 28.5), (82.324, 28.75)], 0.5, B, locked=False)
+    add_via(b, "VCC", (93.088, 20.95))
+    add_track(b, "VCC", [(93.088, 20.95), (93.088, 25.25)], 0.5, B, locked=False)
+    add_via(b, "GND", (87.35, 26.1), 0.8, 0.4)  # TVS D6
+    add_track(b, "GND", [(87.35, 25.1), (87.35, 26.1)], 0.8, B, locked=False)
+    add_via(b, "GND", (86.25, 27.3), 0.8, 0.4)
+    add_track(b, "GND", [(85.15, 27.3), (86.25, 27.3)], 0.8, B, locked=False)
+
+    def free(x, y, r=0.3):
+        v = P(x, y)
+        for f in b.GetFootprints():
+            for p in f.Pads():
+                gap = 0.1 if p.GetNetname() == "GND" else 0.3
+                if any(p.IsOnLayer(la) and p.GetEffectiveShape(la).Collide(v, nm(r + gap)) for la in (F, B)):
+                    return False
+        for t in b.GetTracks():
+            via = t.GetClass() == "PCB_VIA"
+            if via and math.dist(unP(t.GetStart()), (x, y)) < 0.65:
+                return False
+            if t.GetNetname() != "GND" and t.GetEffectiveShape(t.GetLayer()).Collide(v, nm(r + 0.3)):
+                return False
+        return True
+
+    fps = {f.GetReference(): f for f in b.GetFootprints()}
+    for ref in ("D20", "C17", "C18"):          # one more GND via next to the pad, straight out of it
+        pad = next(p for p in fps[ref].Pads() if p.GetNetname() == "GND")
+        (x, y), s = unP(pad.GetPosition()), pad.GetBoundingBox().GetSize()
+        hx, hy = mm(s.x) / 2 + 0.42, mm(s.y) / 2 + 0.42
+        spots = [(x + sx * hx, y + d) for sx in (1, -1) for d in (0, 0.4, -0.4)] + \
+                [(x + d, y + sy * hy) for sy in (1, -1) for d in (0, 0.5, -0.5)]
+        for q in spots:
+            if 0.8 < q[1] < 37.2 and free(*q):
+                add_via(b, "GND", q)
+                add_track(b, "GND", [(x, q[1]) if abs(abs(q[0] - x) - hx) < 1e-6 else (q[0], y), q], 0.5, B, locked=False)
+                print("GND via", ref, [round(v, 2) for v in q])
+                break
+        else:
+            print("no room for a GND via at", ref)
+
+    def key(t):                                # == compares the content of tracks, copies would count as the same
+        return t.m_Uuid.AsString()
+
+    gone = {key(t) for t in dead}
+    tr = [t for t in b.GetTracks() if t.GetClass() == "PCB_TRACK" and key(t) not in gone]
+    for i, t in enumerate(tr):                 # segments that lie completely on another one of the same net
+        a, e = unP(t.GetStart()), unP(t.GetEnd())
+        for j, u in enumerate(tr):
+            if i == j or key(u) in gone or u.GetNetname() != t.GetNetname() or u.GetLayer() != t.GetLayer() \
+                    or u.GetWidth() < t.GetWidth():
+                continue
+            c, d = unP(u.GetStart()), unP(u.GetEnd())
+            if seg_dist(a, c, d) < 0.001 and seg_dist(e, c, d) < 0.001:
+                dead.append(t)
+                gone.add(key(t))
+                break
+    for t in tr:                               # knot of 0.06 mm pieces beside R18: one 45 degree step instead
+        ends = (unP(t.GetStart()), unP(t.GetEnd()))
+        if t.GetNetname() != "BTN_2" or key(t) in gone:
+            continue
+        if any(near(q, (32.162, 17.706)) for q in ends):
+            dead.append(t)
+        elif near(ends[0], (33.838, 17.75)) and near(ends[1], (31.994, 17.75)):
+            t.SetEnd(P(32.206, 17.75))
+            add_track(b, "BTN_2", [(32.206, 17.75), (32.118, 17.662)], mm(t.GetWidth()), B, locked=False)
+    txt = {d.GetText(): d for d in b.GetDrawings() if d.GetClass() == "PCB_TEXT"}
+    txt["TXD"].SetPosition(P(50.8, 32.5))      # below TP14, SDA below TP18
+    txt["SDA"].SetPosition(P(50.0, 36.6))
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones())
+    return dead
+
+
 def stackup(path):
     t = open(path, encoding="utf-8").read()
     i = t.index("\t\t(stackup")
@@ -332,7 +429,7 @@ def stackup(path):
     open(path, "w", encoding="utf-8", newline="\n").write(t[:i] + STACKUP.rstrip("\n") + t[j:])
 
 
-STEPS = {"strip": strip, "place": place, "usb": usb, "pours": pours, "corners": corners, "silk": silk}
+STEPS = {"strip": strip, "place": place, "usb": usb, "pours": pours, "corners": corners, "silk": silk, "review": review}
 
 if __name__ == "__main__":
     step, src, dst = sys.argv[1:4]
