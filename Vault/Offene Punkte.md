@@ -3,7 +3,10 @@
 ## Umbau Rev. B: nur Tischsteuerung (seit 2026-12-19)
 Siehe [[Entscheid - Nur Tischsteuerung]]. **Alle Punkte weiter unten, die ESP32, Antenne, Quarz Y1, Flash U3, SK6812 (D1), USB-Umschalter U8, SPI-Link, MQTT oder WLAN betreffen, sind damit hinfällig**; sie bleiben als Historie stehen.
 - [x] Anforderungen, Architektur, Spec, README, Skills angepasst
-- [ ] Schaltplan und `.ioc`
+- [x] (2026-12-19) Schaltplan und `.ioc`: 43 Bauteile weniger (145 → 102, dazu zwei UART-Testpunkte), J10 = JST PH S3B-PH-K-S, ERC 0 Fehler / 14 alte Warnungen. `schematic-reviewer`: PASS WITH NOTES, keine Blocker und keine Majors.
+- [ ] **Beim ersten Prototyp messen:** VCC beim Einstecken des Tischkabels (Elko zu Keramik nominal nur 3.3 : 1, ESR von C40 nicht geprüft) und Einschaltstrom an USB (rund 29 µF nach D3, vorher rund 95 µF).
+- [ ] USB ohne Quarz: in CubeMX prüfen, dass der USB-Takt aus HSI48 mit CRS kommt.
+- [ ] Nur USB, kein Tisch: `+12V` erreicht nur etwa 4 V und hält LIN über R71 auf diesem Pegel. J10 erst an den Tisch stecken, wenn USB getrennt ist, bis das Verhalten gemessen ist.
 - [ ] Platine
 - [ ] Gehäuse r4
 - [ ] Import in Fusion 360
