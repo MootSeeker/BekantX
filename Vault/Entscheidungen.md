@@ -1,5 +1,7 @@
 # Entscheidungen (Decision Log)
 
+> Einträge zu ESP32-C3, SPI-Link, Lease, MQTT und ESP-IDF sind seit 2026-12-19 Historie ([[Entscheid - Nur Tischsteuerung]]). Die genannten Dateien `Docs/inter-controller-protocol.md` und `Docs/mqtt-interface.md` gibt es nur noch im Tag `archive/with-esp32`.
+
 | Datum | Entscheidung | Begründung |
 |---|---|---|
 | früh | Dual-Controller, Primary autoritativ | Safety/Echtzeit von IoT trennen |
