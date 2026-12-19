@@ -72,7 +72,7 @@ Details and workflow: `Vault/Toolchain.md`. Output of generated artifacts (rende
 
 1. **Never commit or push directly to `main`.** One branch per topic → pull request. A hook enforces this.
 2. Branch names: `feature/<topic>`, `fix/<topic>`, `chore/<topic>`, `docs/<topic>`, `pcb/<topic>`, `cad/<topic>`.
-3. Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`, `ci:`); scopes such as `pcb`, `sch`, `cad`, `esp`, `stm`, `vault`.
+3. Commits follow Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`, `refactor:`, `test:`, `ci:`); scopes such as `pcb`, `sch`, `cad`, `stm`, `vault`.
 4. One PR = one topic. No unrelated files along the way.
 5. Merge only after the user's explicit OK and green CI. Do not wait for CI: after the push say that CI is running and continue or stop; the user reports the result. Check once with `gh pr checks` when asked to merge.
 6. No force-push, no `--no-verify`, no bypassing hooks or signing, no history rewriting without asking.
