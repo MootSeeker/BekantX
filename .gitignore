@@ -37,3 +37,6 @@ venv/
 # Plugin output of kicad-jlcpcb-tools (regenerable); only project.db is versioned
 Pcb_Controller/jlcpcb/gerber/
 Pcb_Controller/jlcpcb/production_files/
+
+# Local leftovers of the removed ESP32 project (build output, sdkconfig, managed components)
+Firmware/ESP32C3/

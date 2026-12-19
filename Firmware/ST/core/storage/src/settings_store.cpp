@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <iterator>
 
-#include "bekantx/link_codec.hpp"
+#include "bekantx/crc16.hpp"
 
 namespace bekantx::storage {
 namespace {
@@ -34,7 +34,7 @@ bool SettingsStore::Same(const Content& a, const Content& b) {
 
 bool SettingsStore::Parse(const uint8_t (&record)[kRecordSize], Content& content, uint16_t& generation) {
     if (LoadLe(record + kOffMagic, 2) != kMagic || record[kOffVersion] != kLayoutVersion) return false;
-    if (LoadLe(record + kOffCrc, 2) != link::Crc16(record, kOffCrc)) return false;
+    if (LoadLe(record + kOffCrc, 2) != Crc16(record, kOffCrc)) return false;
     generation = static_cast<uint16_t>(LoadLe(record + kOffGeneration, 2));
     content = Content{};
     content.valid_bitmap = record[kOffValidBitmap] & kAllSlots;
@@ -138,7 +138,7 @@ void SettingsStore::StartRecord() {
     for (size_t i = 0; i < kMemorySlotCount; ++i) {
         StoreLe(record_ + kOffSlots + 4 * i, static_cast<uint32_t>(writing_.slots[i]), 4);
     }
-    StoreLe(record_ + kOffCrc, link::Crc16(record_, kOffCrc), 2);
+    StoreLe(record_ + kOffCrc, Crc16(record_, kOffCrc), 2);
 
     (void)store_.TakeError();  // may still report a write that was given up after a timeout
     offset_ = 0;
